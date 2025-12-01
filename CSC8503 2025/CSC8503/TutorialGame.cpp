@@ -132,6 +132,18 @@ void TutorialGame::UpdateGame(float dt) {
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F8)) {
 		world.ShuffleObjects(false);
 	}
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F)) {
+		cameraFollowPlayer = !cameraFollowPlayer;
+
+		if (cameraFollowPlayer) {
+			lockedObject = playerObject;
+			lockedOffset = Vector3(0, 5, 15);   // camera offset behind player
+		}
+		else {
+			lockedObject = nullptr;
+		}
+	}
+
 
 	if (lockedObject) {
 		LockedObjectMovement();
@@ -197,6 +209,7 @@ void TutorialGame::InitCamera() {
 void TutorialGame::InitWorld() {
 	world.ClearAndErase();
 	physics.Clear();
+	playerObject = nullptr;
 
 	CreatedMixedGrid(15, 15, 3.5f, 3.5f);
 
@@ -215,7 +228,7 @@ void TutorialGame::InitLevel_01() {
 
 	AddFloorToWorld(Vector3(0, -2.85, 0));
 	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
-	AddPlayerToWorld(Vector3(0, 5, 0));
+	playerObject = AddPlayerToWorld(Vector3(0, 5, 0));
 	
 
 	/*CreatedMixedGrid(15, 15, 3.5f, 3.5f);
@@ -542,16 +555,34 @@ void TutorialGame::LockedObjectMovement() {
 	fwdAxis.y = 0.0f;
 	fwdAxis = Vector::Normalise(fwdAxis);
 
+	// Forward movement - much faster
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::UP)) {
-		selectionObject->GetPhysicsObject()->AddForce(fwdAxis);
+		lockedObject->GetPhysicsObject()->AddForce(fwdAxis * 100.0f);
 	}
 
+	// Backward movement
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::DOWN)) {
-		selectionObject->GetPhysicsObject()->AddForce(-fwdAxis);
+		lockedObject->GetPhysicsObject()->AddForce(-fwdAxis * 100.0f);
 	}
 
+	// Turn left
+	if (Window::GetKeyboard()->KeyDown(KeyCodes::LEFT)) {
+		lockedObject->GetPhysicsObject()->AddTorque(Vector3(0, -50, 0));
+	}
+
+	// Turn right
+	if (Window::GetKeyboard()->KeyDown(KeyCodes::RIGHT)) {
+		lockedObject->GetPhysicsObject()->AddTorque(Vector3(0, 50, 0));
+	}
+
+	// Down force
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::NEXT)) {
-		selectionObject->GetPhysicsObject()->AddForce(Vector3(0, -10, 0));
+		lockedObject->GetPhysicsObject()->AddForce(Vector3(0, -100, 0));
+	}
+
+	// Jump
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::SPACE)) {
+		lockedObject->GetPhysicsObject()->AddForce(Vector3(0, 500, 0));
 	}
 }
 
