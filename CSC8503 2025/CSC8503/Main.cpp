@@ -359,7 +359,7 @@ int main() {
 	WindowInitialisation initInfo;
 	initInfo.width		= 1280;
 	initInfo.height		= 720;
-	initInfo.windowTitle = "CSC8503 Game technology!";
+	initInfo.windowTitle = "CSC8503 Coursework!";
 
 	Window*w = Window::CreateGameWindow(initInfo);
 
@@ -367,7 +367,7 @@ int main() {
 		return -1;
 	}	
 
-	TestPushdownAutomata(w);
+	// TestPushdownAutomata(w);
 
 	w->ShowOSPointer(false);
 	w->LockMouseToWindow(true);
@@ -382,16 +382,16 @@ int main() {
 #endif
 
 	TutorialGame* g = new TutorialGame(*world, *renderer, *physics);
-	TestBehaviourTree();
+	/*TestBehaviourTree();
 	TestPathfinding();
-	TestNetworking();
+	TestNetworking();*/
 	
 
 	w->GetTimer().GetTimeDeltaSeconds(); //Clear the timer so we don't get a larget first dt!
 
 	while (w->UpdateWindow() && !Window::GetKeyboard()->KeyDown(KeyCodes::ESCAPE)) {
 
-		DisplayPathfinding();
+		// DisplayPathfinding();
 
 		float dt = w->GetTimer().GetTimeDeltaSeconds();
 		if (dt > 0.1f) {
@@ -409,7 +409,7 @@ int main() {
 			w->SetWindowPosition(0, 0);
 		}
 
-		w->SetTitle("Gametech frame time:" + std::to_string(1000.0f * dt));
+		// w->SetTitle("Gametech frame time:" + std::to_string(1000.0f * dt));
 
 		g->UpdateGame(dt);
 

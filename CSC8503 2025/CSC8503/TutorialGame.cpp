@@ -98,11 +98,16 @@ void TutorialGame::UpdateGame(float dt) {
 	}
 
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F1)) {
-		InitWorld(); //We can reset the simulation at any time with F1
 		selectionObject = nullptr;
+		InitWorld(); //We can reset the simulation at any time with F1
 	}
 
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F2)) {
+		selectionObject = nullptr;
+		InitLevel_01(); //Load a specific level
+	}
+
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F5)) {
 		InitCamera(); //F2 will reset the camera to a specific default place
 	}
 
@@ -199,9 +204,29 @@ void TutorialGame::InitWorld() {
 
 	AddFloorToWorld(Vector3(0, -2.85, 0));
 
-	testStateObject = AddStateObjectToWorld(Vector3(0, 10, 0));
+	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
 
 	BridgeConstraintTest();
+}
+
+void TutorialGame::InitLevel_01() {
+	world.ClearAndErase();
+	physics.Clear();
+
+	AddFloorToWorld(Vector3(0, -2.85, 0));
+	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
+	AddPlayerToWorld(Vector3(0, 5, 0));
+	
+
+	/*CreatedMixedGrid(15, 15, 3.5f, 3.5f);
+
+	InitGameExamples();
+
+	AddFloorToWorld(Vector3(0, -2.85, 0));
+
+	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
+
+	BridgeConstraintTest();*/
 }
 
 /*
@@ -229,6 +254,8 @@ GameObject* TutorialGame::AddFloorToWorld(const Vector3& position) {
 
 	return floor;
 }
+
+
 
 /*
 
@@ -372,6 +399,11 @@ void TutorialGame::InitGameExamples() {
 	AddPlayerToWorld(Vector3(0, 5, 0));
 	AddEnemyToWorld(Vector3(5, 5, 0));
 	AddBonusToWorld(Vector3(10, 5, 0));
+}
+
+void TutorialGame::InitEnvironment() {
+	
+
 }
 
 void TutorialGame::CreateSphereGrid(int numRows, int numCols, float rowSpacing, float colSpacing, float radius) {
