@@ -36,6 +36,17 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	useGravity		= false;
 	inSelectionMode = false;
 
+	carryObject = nullptr;
+	objectiveZone = nullptr;
+	objectiveIndicator = nullptr;
+	heldObject = nullptr;
+	holdConstraint = nullptr;
+	deliveryCount = 0;
+	requiredDeliveries = 3;
+	objectiveComplete = false;
+	playerYaw = 0.0f;
+	cameraOffset = Vector3(0, 10, 20);
+
 	controller = new KeyboardMouseController(*Window::GetWindow()->GetKeyboard(), *Window::GetWindow()->GetMouse());
 
 	world.GetMainCamera().SetController(*controller);
@@ -78,9 +89,27 @@ TutorialGame::~TutorialGame()	{
 }
 
 void TutorialGame::UpdateGame(float dt) {
-	if (!inSelectionMode) {
+	if (cameraFollowPlayer && playerObject) {
+		UpdateCameraFollowPlayer(dt);
+	}
+	else if (!inSelectionMode) {
 		world.GetMainCamera().UpdateCamera(dt);
 	}
+
+
+	HandleObjectInteraction();
+	UpdateObjective(dt);
+
+	// NEW: Display objective info
+	if (!objectiveComplete) {
+		Debug::Print("OBJECTIVE: Deliver object to green zone", Vector2(5, 10));
+		Debug::Print("Deliveries: " + std::to_string(deliveryCount) + "/" + std::to_string(requiredDeliveries), Vector2(5, 15));
+		Debug::Print("Press E to Pick Up/Drop Object", Vector2(5, 20));
+	}
+	else {
+		Debug::Print("OBJECTIVE COMPLETE!", Vector2(5, 10));
+	}
+
 	if (lockedObject != nullptr) {
 		Vector3 objPos = lockedObject->GetTransform().GetPosition();
 		Vector3 camPos = objPos + lockedOffset;
@@ -144,6 +173,17 @@ void TutorialGame::UpdateGame(float dt) {
 		}
 	}
 
+	if (lockedObject != nullptr && !cameraFollowPlayer) {
+		Vector3 objPos = lockedObject->GetTransform().GetPosition();
+		Vector3 camPos = objPos + lockedOffset;
+		Matrix4 temp = Matrix::View(camPos, objPos, Vector3(0, 1, 0));
+		Matrix4 modelMat = Matrix::Inverse(temp);
+		Quaternion q(modelMat);
+		Vector3 angles = q.ToEuler();
+		world.GetMainCamera().SetPosition(camPos);
+		world.GetMainCamera().SetPitch(angles.x);
+		world.GetMainCamera().SetYaw(angles.y);
+	}
 
 	if (lockedObject) {
 		LockedObjectMovement();
@@ -211,6 +251,15 @@ void TutorialGame::InitWorld() {
 	physics.Clear();
 	playerObject = nullptr;
 
+	playerObject = nullptr;
+	carryObject = nullptr;
+	objectiveZone = nullptr;
+	objectiveIndicator = nullptr;
+	heldObject = nullptr;
+	holdConstraint = nullptr;
+	deliveryCount = 0;
+	objectiveComplete = false;
+
 	CreatedMixedGrid(15, 15, 3.5f, 3.5f);
 
 	InitGameExamples();
@@ -220,26 +269,24 @@ void TutorialGame::InitWorld() {
 	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
 
 	BridgeConstraintTest();
+
+	InitialiseObjective();
 }
 
 void TutorialGame::InitLevel_01() {
 	world.ClearAndErase();
 	physics.Clear();
 
+	deliveryCount = 0;
+	objectiveComplete = false;
+	heldObject = nullptr;
+	holdConstraint = nullptr;
+
 	AddFloorToWorld(Vector3(0, -2.85, 0));
 	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
 	playerObject = AddPlayerToWorld(Vector3(0, 5, 0));
-	
 
-	/*CreatedMixedGrid(15, 15, 3.5f, 3.5f);
-
-	InitGameExamples();
-
-	AddFloorToWorld(Vector3(0, -2.85, 0));
-
-	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
-
-	BridgeConstraintTest();*/
+	InitialiseObjective();
 }
 
 /*
@@ -542,49 +589,67 @@ void TutorialGame::MoveSelectedObject() {
 }
 
 void TutorialGame::LockedObjectMovement() {
+	GameObject* controlObject = nullptr;
+
+	if (cameraFollowPlayer && playerObject) {
+		controlObject = playerObject;
+	}
+	else if (lockedObject) {
+		controlObject = lockedObject;
+	}
+
+	if (!controlObject) return;
+
 	Matrix4 view = world.GetMainCamera().BuildViewMatrix();
 	Matrix4 camWorld = Matrix::Inverse(view);
 
-	Vector3 rightAxis = Vector3(camWorld.GetColumn(0)); //view is inverse of model!
-
-	//forward is more tricky -  camera forward is 'into' the screen...
-	//so we can take a guess, and use the cross of straight up, and
-	//the right axis, to hopefully get a vector that's good enough!
-
+	Vector3 rightAxis = Vector3(camWorld.GetColumn(0));
 	Vector3 fwdAxis = Vector::Cross(Vector3(0, 1, 0), rightAxis);
 	fwdAxis.y = 0.0f;
 	fwdAxis = Vector::Normalise(fwdAxis);
 
-	// Forward movement - much faster
+	// Get current rotation
+	Quaternion currentRot = controlObject->GetTransform().GetOrientation();
+	Vector3 currentEuler = currentRot.ToEuler();
+	float currentYaw = currentEuler.y;
+
+	// Forward
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::UP)) {
-		lockedObject->GetPhysicsObject()->AddForce(fwdAxis * 100.0f);
+		controlObject->GetPhysicsObject()->AddForce(fwdAxis * 100.0f);
 	}
 
-	// Backward movement
+	// Backward
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::DOWN)) {
-		lockedObject->GetPhysicsObject()->AddForce(-fwdAxis * 100.0f);
+		controlObject->GetPhysicsObject()->AddForce(-fwdAxis * 100.0f);
 	}
 
-	// Turn left
+	// Turn left - ROTATES PLAYER
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::LEFT)) {
-		lockedObject->GetPhysicsObject()->AddTorque(Vector3(0, -50, 0));
+		float turnSpeed = 2.0f;
+		currentYaw += turnSpeed;
+		Quaternion newRot = Quaternion::EulerAnglesToQuaternion(0, currentYaw, 0);
+		controlObject->GetTransform().SetOrientation(newRot);
 	}
 
-	// Turn right
+	// Turn right - ROTATES PLAYER
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::RIGHT)) {
-		lockedObject->GetPhysicsObject()->AddTorque(Vector3(0, 50, 0));
+		float turnSpeed = 2.0f;
+		currentYaw -= turnSpeed;
+		Quaternion newRot = Quaternion::EulerAnglesToQuaternion(0, currentYaw, 0);
+		controlObject->GetTransform().SetOrientation(newRot);
 	}
 
-	// Down force
+	// Down
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::NEXT)) {
-		lockedObject->GetPhysicsObject()->AddForce(Vector3(0, -100, 0));
+		controlObject->GetPhysicsObject()->AddForce(Vector3(0, -100, 0));
 	}
 
 	// Jump
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::SPACE)) {
-		lockedObject->GetPhysicsObject()->AddForce(Vector3(0, 500, 0));
+		controlObject->GetPhysicsObject()->AddForce(Vector3(0, 500, 0));
 	}
 }
+
 
 void TutorialGame::DebugObjectMovement() {
 	//If we've selected an object, we can manipulate it with some key presses
@@ -652,4 +717,163 @@ void TutorialGame::BridgeConstraintTest() {
 	PositionConstraint* constraint = new PositionConstraint(
 		previous, end, maxDistance);
 	world.AddConstraint(constraint);
+}
+
+void TutorialGame::InitialiseObjective() {
+	// Create carry object (red sphere)
+	carryObject = AddSphereToWorld(Vector3(15, 5, 15), 1.5f, 0.5f);
+	carryObject->GetRenderObject()->SetColour(Vector4(1, 0, 0, 1));
+
+	// Create objective zone (green platform)
+	objectiveZone = AddCubeToWorld(Vector3(60, -1, 60), Vector3(8, 1, 8), 0.0f);
+	objectiveZone->GetRenderObject()->SetColour(Vector4(0, 1, 0, 1));
+
+	// Create indicator (yellow capsule)
+	objectiveIndicator = AddCapsuleToWorld(Vector3(60, 15, 60), 1.0f, 5.0f, 0.0f);
+	objectiveIndicator->GetRenderObject()->SetColour(Vector4(1, 1, 0, 0.6f));
+}
+
+void TutorialGame::UpdateObjective(float dt) {
+	if (objectiveComplete) return;
+
+	CheckObjectiveCompletion();
+
+	// Animate indicator
+	if (objectiveIndicator) {
+		static float timer = 0.0f;
+		timer += dt;
+		float bobHeight = 15.0f + sin(timer * 3.0f) * 3.0f;
+		Vector3 pos = objectiveIndicator->GetTransform().GetPosition();
+		pos.y = bobHeight;
+		objectiveIndicator->GetTransform().SetPosition(pos);
+
+		Quaternion currentRot = objectiveIndicator->GetTransform().GetOrientation();
+		Quaternion rotation = Quaternion::AxisAngleToQuaterion(Vector3(0, 1, 0), dt * 50.0f);
+		objectiveIndicator->GetTransform().SetOrientation(rotation * currentRot);
+	}
+}
+
+void TutorialGame::CheckObjectiveCompletion() {
+	if (!carryObject || !objectiveZone || !heldObject) return;
+
+	Vector3 objectPos = carryObject->GetTransform().GetPosition();
+	Vector3 zonePos = objectiveZone->GetTransform().GetPosition();
+
+	// Calculate distance manually
+	Vector3 diff = objectPos - zonePos;
+	float distance = sqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+	float zoneRadius = 10.0f;
+
+	if (distance < zoneRadius && heldObject == carryObject) {
+		deliveryCount++;
+
+		Debug::Print("DELIVERY COMPLETE! " + std::to_string(deliveryCount) + "/" +
+			std::to_string(requiredDeliveries), Vector2(5, 30));
+
+		DropObject();
+		carryObject->GetTransform().SetPosition(Vector3(15, 5, 15));
+		carryObject->GetPhysicsObject()->SetLinearVelocity(Vector3(0, 0, 0));
+		carryObject->GetPhysicsObject()->SetAngularVelocity(Vector3(0, 0, 0));
+
+		if (deliveryCount >= requiredDeliveries) {
+			objectiveComplete = true;
+		}
+	}
+}
+
+void TutorialGame::HandleObjectInteraction() {
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::E)) {
+		if (heldObject) {
+			DropObject();
+		}
+		else {
+			PickupObject();
+		}
+	}
+}
+
+void TutorialGame::PickupObject() {
+	if (!playerObject) return;
+
+	GameObject* nearbyObject = GetObjectInRange();
+
+	if (nearbyObject && nearbyObject == carryObject) {
+		heldObject = nearbyObject;
+
+		holdConstraint = new PositionConstraint(playerObject, heldObject, 3.0f);
+		world.AddConstraint(holdConstraint);
+
+		Debug::Print("Picked up object!", Vector2(5, 35));
+	}
+}
+
+void TutorialGame::DropObject() {
+	if (heldObject && holdConstraint) {
+		world.RemoveConstraint(holdConstraint, true);
+		holdConstraint = nullptr;
+		heldObject = nullptr;
+
+		Debug::Print("Dropped object!", Vector2(5, 35));
+	}
+}
+
+GameObject* TutorialGame::GetObjectInRange() {
+	if (!playerObject || !carryObject) return nullptr;
+
+	Vector3 playerPos = playerObject->GetTransform().GetPosition();
+	Vector3 objectPos = carryObject->GetTransform().GetPosition();
+
+	// Calculate distance manually
+	Vector3 diff = objectPos - playerPos;
+	float distance = sqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+	float pickupRange = 5.0f;
+
+	if (distance <= pickupRange) {
+		return carryObject;
+	}
+
+	return nullptr;
+}
+
+void TutorialGame::UpdateCameraFollowPlayer(float dt) {
+	if (!playerObject) return;
+
+	Vector3 playerPos = playerObject->GetTransform().GetPosition();
+	Quaternion playerRot = playerObject->GetTransform().GetOrientation();
+
+	Vector3 eulerAngles = playerRot.ToEuler();
+	playerYaw = eulerAngles.y;
+
+	// Use Matrix::Rotation to create rotation matrix
+	Matrix4 rotMatrix = Matrix::Rotation(playerYaw, Vector3(0, 1, 0));
+
+	// Convert Vector3 to Vector4 for matrix multiplication
+	Vector4 offset4 = Vector4(cameraOffset.x, cameraOffset.y, cameraOffset.z, 0.0f);
+	Vector4 rotated4 = rotMatrix * offset4;
+	Vector3 rotatedOffset = Vector3(rotated4.x, rotated4.y, rotated4.z);
+
+	Vector3 camPos = playerPos + rotatedOffset;
+	world.GetMainCamera().SetPosition(camPos);
+	world.GetMainCamera().SetYaw(playerYaw);
+	world.GetMainCamera().SetPitch(-20.0f);
+}
+
+GameObject* TutorialGame::AddCapsuleToWorld(const Vector3& position, float radius, float halfHeight, float inverseMass) {
+	GameObject* capsule = new GameObject();
+
+	CapsuleVolume* volume = new CapsuleVolume(halfHeight, radius);
+	capsule->SetBoundingVolume(volume);
+	capsule->GetTransform()
+		.SetScale(Vector3(radius * 2, halfHeight, radius * 2))
+		.SetPosition(position);
+
+	capsule->SetRenderObject(new RenderObject(capsule->GetTransform(), capsuleMesh, glassMaterial));
+	capsule->SetPhysicsObject(new PhysicsObject(capsule->GetTransform(), capsule->GetBoundingVolume()));
+
+	capsule->GetPhysicsObject()->SetInverseMass(inverseMass);
+	capsule->GetPhysicsObject()->InitSphereInertia();  // Use sphere inertia approximation
+
+	world.AddGameObject(capsule);
+
+	return capsule;
 }

@@ -14,6 +14,7 @@ namespace NCL {
 		class PhysicsSystem;
 		class GameWorld;
 		class GameObject;
+		class PositionConstraint;
 
 		class TutorialGame {
 		public:
@@ -100,6 +101,31 @@ namespace NCL {
 
 			StateGameObject* AddStateObjectToWorld(const Vector3& position);
 			StateGameObject* testStateObject = nullptr;
+
+			GameObject* carryObject = nullptr;
+			GameObject* objectiveZone = nullptr;
+			GameObject* objectiveIndicator = nullptr;
+			GameObject* heldObject = nullptr;
+
+			int deliveryCount = 0;
+			int requiredDeliveries = 3;
+			bool objectiveComplete = false;
+
+			PositionConstraint* holdConstraint = nullptr;
+
+			float playerYaw = 0.0f;
+			Vector3 cameraOffset = Vector3(0, 10, 20);
+
+			// NEW METHODS:
+			void InitialiseObjective();
+			void UpdateObjective(float dt);
+			void CheckObjectiveCompletion();
+			void HandleObjectInteraction();
+			void PickupObject();
+			void DropObject();
+			GameObject* GetObjectInRange();
+			void UpdateCameraFollowPlayer(float dt);
+			GameObject* AddCapsuleToWorld(const Vector3& position, float radius, float halfHeight, float inverseMass = 10.0f);
 		};
 	}
 }
