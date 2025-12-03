@@ -126,6 +126,16 @@ namespace NCL {
 			GameObject* GetObjectInRange();
 			void UpdateCameraFollowPlayer(float dt);
 			GameObject* AddCapsuleToWorld(const Vector3& position, float radius, float halfHeight, float inverseMass = 10.0f);
+
+			void UpdateCarryObjectDamage(float dt);
+
+			float carryObjectHealth;
+			float maxCarryObjectHealth;
+			bool carryObjectRespawning;
+			float respawnTimer;
+			Vector3 carryObjectSpawnPos;
+			float gameTimer;
+			bool objectiveFailed;
 		};
 	}
 }

@@ -97,6 +97,7 @@ void TutorialGame::UpdateGame(float dt) {
 		DebugObjectMovement();
 	}
 
+	// THEN update camera to follow
 	if (cameraFollowPlayer && playerObject) {
 		UpdateCameraFollowPlayer(dt);
 	}
@@ -104,17 +105,35 @@ void TutorialGame::UpdateGame(float dt) {
 		world.GetMainCamera().UpdateCamera(dt);
 	}
 
-
 	HandleObjectInteraction();
 	UpdateObjective(dt);
+	UpdateCarryObjectDamage(dt);  // NEW: Check for object damage
 
+	// Display objective info with timer
 	if (!objectiveComplete) {
 		Debug::Print("OBJECTIVE: Deliver object to green zone", Vector2(5, 10));
 		Debug::Print("Deliveries: " + std::to_string(deliveryCount) + "/" + std::to_string(requiredDeliveries), Vector2(5, 15));
 		Debug::Print("Press E to Pick Up/Drop Object", Vector2(5, 20));
+
+		// NEW: Display timer
+		int minutes = (int)(gameTimer / 60.0f);
+		int seconds = (int)(gameTimer) % 60;
+		Debug::Print("Time: " + std::to_string(minutes) + ":" +
+			(seconds < 10 ? "0" : "") + std::to_string(seconds), Vector2(5, 25));
+
+		gameTimer -= dt;
+		if (gameTimer <= 0.0f) {
+			gameTimer = 0.0f;
+			objectiveFailed = true;
+		}
 	}
 	else {
 		Debug::Print("OBJECTIVE COMPLETE!", Vector2(5, 10));
+	}
+
+	if (objectiveFailed) {
+		Debug::Print("TIME'S UP! MISSION FAILED!", Vector2(25, 40));
+		Debug::Print("Press F1 to restart", Vector2(25, 45));
 	}
 
 	//if (lockedObject != nullptr) {
@@ -269,8 +288,6 @@ void TutorialGame::InitWorld() {
 	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
 
 	BridgeConstraintTest();
-
-	InitialiseObjective();
 }
 
 void TutorialGame::InitLevel_01() {
@@ -722,6 +739,14 @@ void TutorialGame::BridgeConstraintTest() {
 }
 
 void TutorialGame::InitialiseObjective() {
+	carryObjectHealth = 100.0f;
+	maxCarryObjectHealth = 100.0f;
+	carryObjectRespawning = false;
+	respawnTimer = 0.0f;
+	carryObjectSpawnPos = Vector3(15, 5, 15);
+	gameTimer = 10.0f;  // 3 minutes
+	objectiveFailed = false;
+
 	// Create carry object (red sphere)
 	carryObject = AddSphereToWorld(Vector3(15, 5, 15), 1.5f, 0.5f);
 	carryObject->GetRenderObject()->SetColour(Vector4(0.1, 1, 0, 1));
@@ -884,4 +909,68 @@ GameObject* TutorialGame::AddCapsuleToWorld(const Vector3& position, float radiu
 	world.AddGameObject(capsule);
 
 	return capsule;
+}
+
+
+void TutorialGame::UpdateCarryObjectDamage(float dt) {
+	if (!carryObject || objectiveFailed) return;
+
+	// Handle respawn timer
+	if (carryObjectRespawning) {
+		respawnTimer -= dt;
+
+		if (respawnTimer <= 0.0f) {
+			// Respawn the object
+			carryObject->GetTransform().SetPosition(carryObjectSpawnPos);
+			carryObject->GetPhysicsObject()->SetLinearVelocity(Vector3(0, 0, 0));
+			carryObject->GetPhysicsObject()->SetAngularVelocity(Vector3(0, 0, 0));
+			carryObject->GetRenderObject()->SetColour(Vector4(0.1, 1, 0, 1)); // Back to green
+
+			carryObjectHealth = maxCarryObjectHealth;
+			carryObjectRespawning = false;
+
+			// Drop if player was holding it
+			if (heldObject == carryObject) {
+				DropObject();
+			}
+		}
+		return;
+	}
+
+	// Check velocity/force damage
+	Vector3 velocity = carryObject->GetPhysicsObject()->GetLinearVelocity();
+	float speed = sqrt(velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z);
+
+	// Damage threshold
+	float damageThreshold = 15.0f;
+	if (speed > damageThreshold) {
+		float damage = (speed - damageThreshold) * dt * 10.0f; // Scale damage
+		carryObjectHealth -= damage;
+
+		// Visual feedback - interpolate to red as health decreases
+		float healthPercent = carryObjectHealth / maxCarryObjectHealth;
+		carryObject->GetRenderObject()->SetColour(Vector4(1.0f - healthPercent * 0.9f, healthPercent, 0, 1));
+	}
+	else if (carryObjectHealth < maxCarryObjectHealth) {
+		// Slowly regenerate health when not taking damage
+		carryObjectHealth += dt * 20.0f;
+		if (carryObjectHealth > maxCarryObjectHealth) {
+			carryObjectHealth = maxCarryObjectHealth;
+		}
+
+		float healthPercent = carryObjectHealth / maxCarryObjectHealth;
+		carryObject->GetRenderObject()->SetColour(Vector4(1.0f - healthPercent * 0.9f, healthPercent, 0, 1));
+	}
+
+	// Object broke!
+	if (carryObjectHealth <= 0.0f) {
+		carryObject->GetRenderObject()->SetColour(Vector4(1, 0, 0, 1)); // Turn bright red
+		carryObject->GetPhysicsObject()->SetLinearVelocity(Vector3(0, 0, 0));
+		carryObject->GetPhysicsObject()->SetAngularVelocity(Vector3(0, 0, 0));
+
+		carryObjectRespawning = true;
+		respawnTimer = 1.0f; // 1 second respawn delay
+
+		Debug::Print("OBJECT DAMAGED! RESPAWNING...", Vector2(5, 40));
+	}
 }
