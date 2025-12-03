@@ -648,7 +648,7 @@ void TutorialGame::LockedObjectMovement() {
 
 	// Jump
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::SPACE)) {
-		controlObject->GetPhysicsObject()->AddForce(Vector3(0, 500, 0));
+		controlObject->GetPhysicsObject()->AddForce(Vector3(0, 5000, 0));
 	}
 }
 
@@ -724,7 +724,7 @@ void TutorialGame::BridgeConstraintTest() {
 void TutorialGame::InitialiseObjective() {
 	// Create carry object (red sphere)
 	carryObject = AddSphereToWorld(Vector3(15, 5, 15), 1.5f, 0.5f);
-	carryObject->GetRenderObject()->SetColour(Vector4(1, 0, 0, 1));
+	carryObject->GetRenderObject()->SetColour(Vector4(0.1, 1, 0, 1));
 
 	// Create objective zone (green platform)
 	objectiveZone = AddCubeToWorld(Vector3(60, -1, 60), Vector3(8, 1, 8), 0.0f);
@@ -860,7 +860,7 @@ void TutorialGame::UpdateCameraFollowPlayer(float dt) {
 	Quaternion q(modelMat);
 	Vector3 angles = q.ToEuler();
 
-	world.GetMainCamera().SetPitch(angles.x);
+	world.GetMainCamera().SetPitch(-15.0f);
 	world.GetMainCamera().SetYaw(angles.y);
 }
 
