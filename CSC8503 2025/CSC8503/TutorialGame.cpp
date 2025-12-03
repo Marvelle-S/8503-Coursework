@@ -89,6 +89,14 @@ TutorialGame::~TutorialGame()	{
 }
 
 void TutorialGame::UpdateGame(float dt) {
+
+	if (lockedObject) {
+		LockedObjectMovement();
+	}
+	else {
+		DebugObjectMovement();
+	}
+
 	if (cameraFollowPlayer && playerObject) {
 		UpdateCameraFollowPlayer(dt);
 	}
@@ -100,7 +108,6 @@ void TutorialGame::UpdateGame(float dt) {
 	HandleObjectInteraction();
 	UpdateObjective(dt);
 
-	// NEW: Display objective info
 	if (!objectiveComplete) {
 		Debug::Print("OBJECTIVE: Deliver object to green zone", Vector2(5, 10));
 		Debug::Print("Deliveries: " + std::to_string(deliveryCount) + "/" + std::to_string(requiredDeliveries), Vector2(5, 15));
@@ -110,21 +117,21 @@ void TutorialGame::UpdateGame(float dt) {
 		Debug::Print("OBJECTIVE COMPLETE!", Vector2(5, 10));
 	}
 
-	if (lockedObject != nullptr) {
-		Vector3 objPos = lockedObject->GetTransform().GetPosition();
-		Vector3 camPos = objPos + lockedOffset;
+	//if (lockedObject != nullptr) {
+	//	Vector3 objPos = lockedObject->GetTransform().GetPosition();
+	//	Vector3 camPos = objPos + lockedOffset;
 
-		Matrix4 temp = Matrix::View(camPos, objPos, Vector3(0,1,0));
+	//	Matrix4 temp = Matrix::View(camPos, objPos, Vector3(0,1,0));
 
-		Matrix4 modelMat = Matrix::Inverse(temp);
+	//	Matrix4 modelMat = Matrix::Inverse(temp);
 
-		Quaternion q(modelMat);
-		Vector3 angles = q.ToEuler(); //nearly there now!
+	//	Quaternion q(modelMat);
+	//	Vector3 angles = q.ToEuler(); //nearly there now!
 
-		world.GetMainCamera().SetPosition(camPos);
-		world.GetMainCamera().SetPitch(angles.x);
-		world.GetMainCamera().SetYaw(angles.y);
-	}
+	//	world.GetMainCamera().SetPosition(camPos);
+	//	world.GetMainCamera().SetPitch(angles.x);
+	//	world.GetMainCamera().SetYaw(angles.y);
+	//}
 
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F1)) {
 		selectionObject = nullptr;
@@ -183,13 +190,6 @@ void TutorialGame::UpdateGame(float dt) {
 		world.GetMainCamera().SetPosition(camPos);
 		world.GetMainCamera().SetPitch(angles.x);
 		world.GetMainCamera().SetYaw(angles.y);
-	}
-
-	if (lockedObject) {
-		LockedObjectMovement();
-	}
-	else {
-		DebugObjectMovement();
 	}
 
 	if (testStateObject) {
@@ -600,40 +600,42 @@ void TutorialGame::LockedObjectMovement() {
 
 	if (!controlObject) return;
 
-	Matrix4 view = world.GetMainCamera().BuildViewMatrix();
-	Matrix4 camWorld = Matrix::Inverse(view);
-
-	Vector3 rightAxis = Vector3(camWorld.GetColumn(0));
-	Vector3 fwdAxis = Vector::Cross(Vector3(0, 1, 0), rightAxis);
-	fwdAxis.y = 0.0f;
-	fwdAxis = Vector::Normalise(fwdAxis);
-
-	// Get current rotation
+	// Get player's current rotation
 	Quaternion currentRot = controlObject->GetTransform().GetOrientation();
 	Vector3 currentEuler = currentRot.ToEuler();
 	float currentYaw = currentEuler.y;
 
+	// Calculate player's forward and right directions
+	Vector3 playerForward = currentRot * Vector3(0, 0, -1);
+	Vector3 playerRight = currentRot * Vector3(1, 0, 0);
+
+	// Flatten to horizontal plane for movement
+	playerForward.y = 0.0f;
+	playerRight.y = 0.0f;
+	playerForward = Vector::Normalise(playerForward);
+	playerRight = Vector::Normalise(playerRight);
+
 	// Forward
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::UP)) {
-		controlObject->GetPhysicsObject()->AddForce(fwdAxis * 100.0f);
+		controlObject->GetPhysicsObject()->AddForce(playerForward * 100.0f);
 	}
 
 	// Backward
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::DOWN)) {
-		controlObject->GetPhysicsObject()->AddForce(-fwdAxis * 100.0f);
+		controlObject->GetPhysicsObject()->AddForce(-playerForward * 100.0f);
 	}
 
-	// Turn left - ROTATES PLAYER
+	// Turn left
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::LEFT)) {
-		float turnSpeed = 2.0f;
+		float turnSpeed = 0.5f;
 		currentYaw += turnSpeed;
 		Quaternion newRot = Quaternion::EulerAnglesToQuaternion(0, currentYaw, 0);
 		controlObject->GetTransform().SetOrientation(newRot);
 	}
 
-	// Turn right - ROTATES PLAYER
+	// Turn right
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::RIGHT)) {
-		float turnSpeed = 2.0f;
+		float turnSpeed = 0.5f;
 		currentYaw -= turnSpeed;
 		Quaternion newRot = Quaternion::EulerAnglesToQuaternion(0, currentYaw, 0);
 		controlObject->GetTransform().SetOrientation(newRot);
@@ -841,22 +843,28 @@ void TutorialGame::UpdateCameraFollowPlayer(float dt) {
 	Vector3 playerPos = playerObject->GetTransform().GetPosition();
 	Quaternion playerRot = playerObject->GetTransform().GetOrientation();
 
-	Vector3 eulerAngles = playerRot.ToEuler();
-	playerYaw = eulerAngles.y;
-
-	// Use Matrix::Rotation to create rotation matrix
-	Matrix4 rotMatrix = Matrix::Rotation(playerYaw, Vector3(0, 1, 0));
-
-	// Convert Vector3 to Vector4 for matrix multiplication
-	Vector4 offset4 = Vector4(cameraOffset.x, cameraOffset.y, cameraOffset.z, 0.0f);
-	Vector4 rotated4 = rotMatrix * offset4;
-	Vector3 rotatedOffset = Vector3(rotated4.x, rotated4.y, rotated4.z);
-
+	// Use player's rotation to position camera around them
+	Vector3 rotatedOffset = playerRot * cameraOffset;
 	Vector3 camPos = playerPos + rotatedOffset;
+
 	world.GetMainCamera().SetPosition(camPos);
-	world.GetMainCamera().SetYaw(playerYaw);
-	world.GetMainCamera().SetPitch(-20.0f);
+
+	// --- FIX: Look in player's facing direction ---
+	Vector3 playerForward = playerRot * Vector3(0, 0, -1);
+	Vector3 lookTarget = camPos + playerForward;
+
+	// Build proper view matrix
+	Matrix4 view = Matrix::View(camPos, lookTarget, Vector3(0, 1, 0));
+	Matrix4 modelMat = Matrix::Inverse(view);
+
+	Quaternion q(modelMat);
+	Vector3 angles = q.ToEuler();
+
+	world.GetMainCamera().SetPitch(angles.x);
+	world.GetMainCamera().SetYaw(angles.y);
 }
+
+
 
 GameObject* TutorialGame::AddCapsuleToWorld(const Vector3& position, float radius, float halfHeight, float inverseMass) {
 	GameObject* capsule = new GameObject();
