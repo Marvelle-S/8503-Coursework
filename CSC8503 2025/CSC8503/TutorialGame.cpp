@@ -858,7 +858,7 @@ GameObject* TutorialGame::GetObjectInRange() {
 	if (distance <= pickupRange) {
 		return carryObject;
 	}
-
+	 //sdd
 	return nullptr;
 }
 
