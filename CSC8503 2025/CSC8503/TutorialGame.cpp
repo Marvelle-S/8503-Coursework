@@ -759,7 +759,7 @@ void TutorialGame::CheckObjectiveCompletion() {
 	Vector3 objectPos = carryObject->GetTransform().GetPosition();
 	Vector3 zonePos = objectiveZone->GetTransform().GetPosition();
 
-	// Calculate distance manually
+	// Calculating distance manually
 	Vector3 diff = objectPos - zonePos;
 	float distance = sqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
 	float zoneRadius = 10.0f;
@@ -871,7 +871,7 @@ GameObject* TutorialGame::AddCapsuleToWorld(const Vector3& position, float radiu
 	capsule->SetPhysicsObject(new PhysicsObject(capsule->GetTransform(), capsule->GetBoundingVolume()));
 
 	capsule->GetPhysicsObject()->SetInverseMass(inverseMass);
-	capsule->GetPhysicsObject()->InitSphereInertia();  // Use sphere inertia approximation
+	capsule->GetPhysicsObject()->InitSphereInertia();
 
 	world.AddGameObject(capsule);
 
