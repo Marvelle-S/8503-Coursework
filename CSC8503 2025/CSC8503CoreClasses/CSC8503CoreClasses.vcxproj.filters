@@ -1,285 +1,285 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CMakeFiles\CSC8503CoreClasses.dir\cmake_pch.cxx">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CMakeFiles\CSC8503CoreClasses.dir\cmake_pch.cxx">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\Debug.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\Debug.h">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameObject.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameObject.h">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameWorld.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameWorld.h">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\RenderObject.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\RenderObject.h">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\Transform.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\Transform.h">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\Debug.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\Debug.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameObject.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameObject.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameWorld.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameWorld.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\RenderObject.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\RenderObject.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\Transform.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\Transform.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourAction.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourAction.h">
       <Filter>AI\Behaviour Trees</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourNode.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourNode.h">
       <Filter>AI\Behaviour Trees</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourNodeWithChildren.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourNodeWithChildren.h">
       <Filter>AI\Behaviour Trees</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourSelector.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourSelector.h">
       <Filter>AI\Behaviour Trees</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourSelector.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourSelector.cpp">
       <Filter>AI\Behaviour Trees</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourSequence.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourSequence.h">
       <Filter>AI\Behaviour Trees</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourSequence.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\BehaviourSequence.cpp">
       <Filter>AI\Behaviour Trees</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PushdownMachine.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PushdownMachine.h">
       <Filter>AI\Pushdown Automata</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PushdownMachine.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PushdownMachine.cpp">
       <Filter>AI\Pushdown Automata</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PushdownState.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PushdownState.h">
       <Filter>AI\Pushdown Automata</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PushdownState.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PushdownState.cpp">
       <Filter>AI\Pushdown Automata</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\State.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\State.h">
       <Filter>AI\State Machine</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\StateMachine.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\StateMachine.h">
       <Filter>AI\State Machine</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\StateMachine.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\StateMachine.cpp">
       <Filter>AI\State Machine</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\StateTransition.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\StateTransition.h">
       <Filter>AI\State Machine</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationGrid.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationGrid.h">
       <Filter>AI\Pathfinding</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationGrid.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationGrid.cpp">
       <Filter>AI\Pathfinding</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationMesh.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationMesh.cpp">
       <Filter>AI\Pathfinding</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationMesh.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationMesh.h">
       <Filter>AI\Pathfinding</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationMap.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationMap.h">
       <Filter>AI\Pathfinding</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationPath.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NavigationPath.h">
       <Filter>AI\Pathfinding</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\AABBVolume.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\AABBVolume.h">
       <Filter>Collision Detection</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CapsuleVolume.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CapsuleVolume.h">
       <Filter>Collision Detection</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CapsuleVolume.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CapsuleVolume.cpp">
       <Filter>Collision Detection</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CollisionDetection.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CollisionDetection.h">
       <Filter>Collision Detection</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CollisionDetection.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CollisionDetection.cpp">
       <Filter>Collision Detection</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CollisionVolume.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CollisionVolume.h">
       <Filter>Collision Detection</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\OBBVolume.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\OBBVolume.h">
       <Filter>Collision Detection</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\QuadTree.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\QuadTree.h">
       <Filter>Collision Detection</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\QuadTree.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\QuadTree.cpp">
       <Filter>Collision Detection</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\Ray.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\Ray.h">
       <Filter>Collision Detection</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\SphereVolume.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\SphereVolume.h">
       <Filter>Collision Detection</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameClient.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameClient.h">
       <Filter>Networking</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameClient.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameClient.cpp">
       <Filter>Networking</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameServer.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameServer.h">
       <Filter>Networking</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameServer.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\GameServer.cpp">
       <Filter>Networking</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkBase.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkBase.h">
       <Filter>Networking</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkBase.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkBase.cpp">
       <Filter>Networking</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkObject.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkObject.h">
       <Filter>Networking</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkObject.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkObject.cpp">
       <Filter>Networking</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkState.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkState.h">
       <Filter>Networking</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkState.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\NetworkState.cpp">
       <Filter>Networking</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\constraint.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\constraint.h">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PositionConstraint.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PositionConstraint.cpp">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PositionConstraint.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PositionConstraint.h">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\OrientationConstraint.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\OrientationConstraint.cpp">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\OrientationConstraint.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\OrientationConstraint.h">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PhysicsObject.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PhysicsObject.cpp">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PhysicsObject.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PhysicsObject.h">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PhysicsSystem.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PhysicsSystem.cpp">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PhysicsSystem.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\PhysicsSystem.h">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\callbacks.c">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\callbacks.c">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\list.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\list.h">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\list.c">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\list.c">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\protocol.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\protocol.h">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\protocol.c">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\protocol.c">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\win32.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\win32.h">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\win32.c">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\win32.c">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\enet.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\enet.h">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\time.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\time.h">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\types.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\types.h">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\utility.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\utility.h">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\compress.c">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\compress.c">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\host.c">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\host.c">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\packet.c">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\packet.c">
       <Filter>eNet</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\peer.c">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\enet\peer.c">
       <Filter>eNet</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CMakeFiles\CSC8503CoreClasses.dir\Debug\cmake_pch.hxx">
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CMakeFiles\CSC8503CoreClasses.dir\Debug\cmake_pch.hxx">
       <Filter>Precompile Header File</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CMakeFiles\CSC8503CoreClasses.dir\Release\cmake_pch.hxx">
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CMakeFiles\CSC8503CoreClasses.dir\Release\cmake_pch.hxx">
       <Filter>Precompile Header File</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CMakeLists.txt" />
+    <CustomBuild Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="AI">
-      <UniqueIdentifier>{CC1B15BF-31BC-37EA-B295-C7392370EFF9}</UniqueIdentifier>
+      <UniqueIdentifier>{B2B5154C-8919-3085-B394-34F440A3D364}</UniqueIdentifier>
     </Filter>
     <Filter Include="AI\Behaviour Trees">
-      <UniqueIdentifier>{2C7D3843-74FA-3CD9-ADDE-1EDA2AFA4EC9}</UniqueIdentifier>
+      <UniqueIdentifier>{AE9DBBAE-49B6-38B9-BAE1-4635F79A074C}</UniqueIdentifier>
     </Filter>
     <Filter Include="AI\Pathfinding">
-      <UniqueIdentifier>{F0E82487-20D8-37AE-A784-98C88844ECA5}</UniqueIdentifier>
+      <UniqueIdentifier>{A90DC471-B898-325D-8D20-494D64EF3233}</UniqueIdentifier>
     </Filter>
     <Filter Include="AI\Pushdown Automata">
-      <UniqueIdentifier>{862D207A-E102-3BB9-9337-E91AE5E44E74}</UniqueIdentifier>
+      <UniqueIdentifier>{FD05AE6F-DFD8-3E4A-9141-83342E93267D}</UniqueIdentifier>
     </Filter>
     <Filter Include="AI\State Machine">
-      <UniqueIdentifier>{1766C182-A3E1-3592-9979-EBEE525A6AFE}</UniqueIdentifier>
+      <UniqueIdentifier>{58873C0C-D274-34D1-83D9-3A09E92EED32}</UniqueIdentifier>
     </Filter>
     <Filter Include="Collision Detection">
-      <UniqueIdentifier>{4BCD0FC1-B6D9-3E0E-AB49-2D5F3B7FBB54}</UniqueIdentifier>
+      <UniqueIdentifier>{D09CD532-649F-3887-A4F7-3686E719A034}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
-      <UniqueIdentifier>{CAB97942-FFCD-37CD-A2AC-DB8B9796B4B0}</UniqueIdentifier>
+      <UniqueIdentifier>{14AE9EA8-F4A7-3A7E-BD52-B4EFA85FA28A}</UniqueIdentifier>
     </Filter>
     <Filter Include="Networking">
-      <UniqueIdentifier>{09686A73-3BEE-3E1D-9F68-F43879C13D35}</UniqueIdentifier>
+      <UniqueIdentifier>{86DFCDB0-6E19-3F5E-A7CA-BE2669AA0BE7}</UniqueIdentifier>
     </Filter>
     <Filter Include="Physics">
-      <UniqueIdentifier>{BBD4E3DF-51C5-38C7-8003-546FDF47589D}</UniqueIdentifier>
+      <UniqueIdentifier>{EC9ABC9C-CDDC-3D1D-86DE-0053399BC255}</UniqueIdentifier>
     </Filter>
     <Filter Include="Precompile Header File">
-      <UniqueIdentifier>{B9C67174-B5C1-313B-8CD5-E627CAA1AB7F}</UniqueIdentifier>
+      <UniqueIdentifier>{F3BFE7AF-1BAE-3DF2-998A-6B0A5992BEF0}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{840D194A-D76C-3FFE-8C64-637A4773D644}</UniqueIdentifier>
+      <UniqueIdentifier>{56A85209-795A-32E9-9D67-CD05CF0D365E}</UniqueIdentifier>
     </Filter>
     <Filter Include="eNet">
-      <UniqueIdentifier>{FA7C99FB-4308-3326-8AB5-D3ABFEE16F2E}</UniqueIdentifier>
+      <UniqueIdentifier>{8FA87D45-D4FF-32E7-91A7-B76027AB4982}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

@@ -16,6 +16,11 @@ namespace NCL {
 		class GameObject;
 		class PositionConstraint;
 
+		class NavigationGrid;
+		class AngryGoose;
+		class EnemyCourier;
+
+
 		class TutorialGame {
 		public:
 			TutorialGame(GameWorld& gameWorld, GameTechRendererInterface& renderer, PhysicsSystem& physics);
@@ -136,6 +141,13 @@ namespace NCL {
 			Vector3 carryObjectSpawnPos;
 			float gameTimer;
 			bool objectiveFailed;
+
+			NavigationGrid* navGrid;
+			AngryGoose* angryGoose;
+			EnemyCourier* enemyCourier;
+
+			GameObject* AddAngryGooseToWorld(const Vector3& position);
+			GameObject* AddEnemyCourierToWorld(const Vector3& position);
 		};
 	}
 }

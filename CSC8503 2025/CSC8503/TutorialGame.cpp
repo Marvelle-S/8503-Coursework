@@ -23,6 +23,9 @@
 
 #include "Ray.h"
 
+#include "AngryGoose.h"
+#include "EnemyCourier.h"
+
 using namespace NCL;
 using namespace CSC8503;
 
@@ -81,11 +84,16 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	glassMaterial.type			= MaterialType::Transparent;
 	glassMaterial.diffuseTex	= glassTex;
 
+	navGrid = new NavigationGrid("TestGrid1.txt");
+	angryGoose = nullptr;
+	enemyCourier = nullptr;
+
 	InitCamera();
 	InitWorld();
 }
 
 TutorialGame::~TutorialGame()	{
+	delete navGrid;
 }
 
 void TutorialGame::UpdateGame(float dt) {
@@ -108,6 +116,14 @@ void TutorialGame::UpdateGame(float dt) {
 	HandleObjectInteraction();
 	UpdateObjective(dt);
 	UpdateCarryObjectDamage(dt);  // NEW: Check for object damage
+
+	if (angryGoose) {
+		angryGoose->Update(dt);
+	}
+
+	if (enemyCourier) {
+		enemyCourier->Update(dt);
+	}
 
 	// Display objective info with timer
 	if (!objectiveComplete) {
@@ -304,6 +320,9 @@ void TutorialGame::InitLevel_01() {
 	playerObject = AddPlayerToWorld(Vector3(0, 5, 0));
 
 	InitialiseObjective();
+
+	angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(-20, 5, -20));
+	enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(30, 5, 30));
 }
 
 /*
@@ -973,4 +992,59 @@ void TutorialGame::UpdateCarryObjectDamage(float dt) {
 
 		Debug::Print("OBJECT DAMAGED! RESPAWNING...", Vector2(5, 40));
 	}
+}
+
+GameObject* TutorialGame::AddAngryGooseToWorld(const Vector3& position) {
+	AngryGoose* goose = new AngryGoose(navGrid, carryObject, &world);
+
+	float meshSize = 2.0f;
+	float inverseMass = 0.5f;
+
+	SphereVolume* volume = new SphereVolume(1.5f);
+	goose->SetBoundingVolume(volume);
+
+	goose->GetTransform()
+		.SetScale(Vector3(meshSize, meshSize, meshSize))
+		.SetPosition(position);
+
+	// Use enemy mesh (or you can create a custom goose mesh)
+	goose->SetRenderObject(new RenderObject(goose->GetTransform(), enemyMesh, notexMaterial));
+	goose->SetPhysicsObject(new PhysicsObject(goose->GetTransform(), goose->GetBoundingVolume()));
+
+	// Make goose orange/yellow to distinguish from other enemies
+	goose->GetRenderObject()->SetColour(Vector4(1.0f, 0.8f, 0.0f, 1.0f));
+
+	goose->GetPhysicsObject()->SetInverseMass(inverseMass);
+	goose->GetPhysicsObject()->InitSphereInertia();
+
+	world.AddGameObject(goose);
+
+	return goose;
+}
+
+GameObject* TutorialGame::AddEnemyCourierToWorld(const Vector3& position) {
+	EnemyCourier* courier = new EnemyCourier(navGrid, playerObject, &world);
+
+	float meshSize = 3.0f;
+	float inverseMass = 0.3f;  // Heavier than player
+
+	AABBVolume* volume = new AABBVolume(Vector3(0.3f, 0.9f, 0.3f) * meshSize);
+	courier->SetBoundingVolume(volume);
+
+	courier->GetTransform()
+		.SetScale(Vector3(meshSize, meshSize, meshSize))
+		.SetPosition(position);
+
+	courier->SetRenderObject(new RenderObject(courier->GetTransform(), enemyMesh, notexMaterial));
+	courier->SetPhysicsObject(new PhysicsObject(courier->GetTransform(), courier->GetBoundingVolume()));
+
+	// Make courier red to show danger
+	courier->GetRenderObject()->SetColour(Vector4(0.8f, 0.1f, 0.1f, 1.0f));
+
+	courier->GetPhysicsObject()->SetInverseMass(inverseMass);
+	courier->GetPhysicsObject()->InitCubeInertia();
+
+	world.AddGameObject(courier);
+
+	return courier;
 }
