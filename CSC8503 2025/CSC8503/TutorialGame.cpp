@@ -84,7 +84,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	glassMaterial.type			= MaterialType::Transparent;
 	glassMaterial.diffuseTex	= glassTex;
 
-	navGrid = new NavigationGrid("TestGrid1.txt");
+	navGrid = new NavigationGrid("LevelGrid.txt");
 	angryGoose = nullptr;
 	enemyCourier = nullptr;
 
@@ -93,7 +93,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 }
 
 TutorialGame::~TutorialGame()	{
-	delete navGrid;
+	// delete navGrid;
 }
 
 void TutorialGame::UpdateGame(float dt) {
@@ -260,6 +260,30 @@ void TutorialGame::UpdateGame(float dt) {
 	}
 	else {
 		Debug::Print("(G)ravity off", Vector2(5, 95), Debug::RED);
+	}
+
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::N)) {
+		bool newState = false;
+
+		if (angryGoose) {
+			newState = !angryGoose->IsDebugPathVisible();
+			angryGoose->SetDebugPathVisible(newState);
+		}
+		if (enemyCourier) {
+			enemyCourier->SetDebugPathVisible(newState);
+		}
+	}
+
+	// Display navigation debug status
+	if ((angryGoose && angryGoose->IsDebugPathVisible()) ||
+		(enemyCourier && enemyCourier->IsDebugPathVisible())) {
+		Debug::Print("Navigation Debug: ON (Press N to toggle)", Vector2(5, 55), Debug::GREEN);
+		Debug::Print("Orange/Yellow = Goose Path", Vector2(5, 60), Debug::YELLOW);
+		Debug::Print("Red/Magenta = Courier Path", Vector2(5, 65), Debug::MAGENTA);
+		Debug::Print("Cyan = Patrol Points", Vector2(5, 70), Debug::CYAN);
+	}
+	else {
+		Debug::Print("Navigation Debug: OFF (Press N to toggle)", Vector2(5, 55), Debug::WHITE);
 	}
 
 	SelectObject();
@@ -768,7 +792,7 @@ void TutorialGame::InitialiseObjective() {
 	carryObjectRespawning = false;
 	respawnTimer = 0.0f;
 	carryObjectSpawnPos = Vector3(15, 5, 15);
-	gameTimer = 10.0f;  // 3 minutes
+	gameTimer = 120.0f;  // 3 minutes
 	objectiveFailed = false;
 
 	// Create carry object (red sphere)
@@ -993,7 +1017,7 @@ void TutorialGame::UpdateCarryObjectDamage(float dt) {
 		carryObject->GetPhysicsObject()->SetAngularVelocity(Vector3(0, 0, 0));
 
 		carryObjectRespawning = true;
-		respawnTimer = 1.0f; // 1 second respawn delay
+		respawnTimer = 5.0f; // 1 second respawn delay
 
 		Debug::Print("OBJECT DAMAGED! RESPAWNING...", Vector2(5, 40));
 	}

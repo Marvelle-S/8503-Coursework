@@ -44,6 +44,7 @@ namespace NCL {
 			int nodeSize;
 			int gridWidth;
 			int gridHeight;
+			Vector3 worldOffset;
 
 			GridNode* allNodes;
 		};

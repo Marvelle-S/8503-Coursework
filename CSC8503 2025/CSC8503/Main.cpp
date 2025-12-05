@@ -135,7 +135,7 @@ void TestPathfinding() {
 
 void TestPathfindingCustom() {
 	try {
-		NavigationGrid grid("LevelGrid1.txt");
+		NavigationGrid grid("LevelGrid.txt");
 
 		NavigationPath outPath;
 
@@ -143,6 +143,8 @@ void TestPathfindingCustom() {
 		Vector3 endPos(170, 0, 170);
 
 		bool found = grid.FindPath(startPos, endPos, outPath);
+
+		std::cout << "Custom Grid Pathfinding Result: " << found << std::endl;
 
 		Vector3 pos;
 		while (outPath.PopWaypoint(pos)) {
@@ -408,13 +410,13 @@ int main() {
 	TestNetworking();*/
 	
 	TestPathfinding();
-	//TestPathfindingCustom();
+	TestPathfindingCustom();
 
 	w->GetTimer().GetTimeDeltaSeconds(); //Clear the timer so we don't get a larget first dt!
 
 	while (w->UpdateWindow() && !Window::GetKeyboard()->KeyDown(KeyCodes::ESCAPE)) {
 
-		DisplayPathfinding();
+		// DisplayPathfinding();
 
 		float dt = w->GetTimer().GetTimeDeltaSeconds();
 		if (dt > 0.1f) {

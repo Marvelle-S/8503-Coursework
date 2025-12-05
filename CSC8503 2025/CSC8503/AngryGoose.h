@@ -3,6 +3,7 @@
 #include "NavigationGrid.h"
 #include "NavigationPath.h"
 #include "StateMachine.h"
+#include "Debug.h"
 
 namespace NCL {
     namespace CSC8503 {
@@ -15,6 +16,11 @@ namespace NCL {
             ~AngryGoose();
 
             virtual void Update(float dt);
+
+            // Move these methods to public so they are accessible
+            void DrawDebugPath();
+            void SetDebugPathVisible(bool visible);
+            bool IsDebugPathVisible() const { return showDebugPath; }
 
         protected:
             // State machine functions
@@ -40,6 +46,7 @@ namespace NCL {
             Vector3 currentWaypoint;
             bool hasWaypoint;
             float pathUpdateTimer;
+            bool showDebugPath;
 
             // References
             GameObject* targetObject;  // The carry object
@@ -54,9 +61,9 @@ namespace NCL {
             const float ANNOYING_DURATION = 6.0f;
             const float MIN_WANDER_TIME = 10.0f;
             const float MAX_WANDER_TIME = 25.0f;
-            const float DETECTION_RANGE = 30.0f;
-            const float GRAB_RANGE = 5.0f;
-            const float MOVEMENT_FORCE = 500.0f;
+            const float DETECTION_RANGE = 90.0f;
+            const float GRAB_RANGE = 10.0f;
+            const float MOVEMENT_FORCE = 1.0f;
             const float PATH_UPDATE_INTERVAL = 0.5f;
         };
     }

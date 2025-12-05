@@ -30,13 +30,19 @@ NavigationGrid::NavigationGrid(const std::string&filename) : NavigationGrid() {
 
 	allNodes = new GridNode[gridWidth * gridHeight];
 
+	// centre the grid around world origin by default so it can cover scenes
+	// that span negative and positive world coordinates
+	worldOffset = Vector3(-((float)gridWidth * (float)nodeSize) * 0.5f, 0.0f,			
+		                -((float)gridHeight * (float)nodeSize) * 0.5f);
+
 	for (int y = 0; y < gridHeight; ++y) {
 		for (int x = 0; x < gridWidth; ++x) {
 			GridNode&n = allNodes[(gridWidth * y) + x];
 			char type = 0;
 			infile >> type;
 			n.type = type;
-			n.position = Vector3((float)(x * nodeSize), 0, (float)(y * nodeSize));
+			// position uses worldOffset so the grid can be centered or translated
+			n.position = Vector3(worldOffset.x + (float)(x * nodeSize), 0, worldOffset.z + (float)(y * nodeSize));
 		}
 	}
 	
@@ -77,11 +83,12 @@ NavigationGrid::~NavigationGrid()	{
 
 bool NavigationGrid::FindPath(const Vector3& from, const Vector3& to, NavigationPath& outPath) {
 	//need to work out which node 'from' sits in, and 'to' sits in
-	int fromX = ((int)from.x / nodeSize);
-	int fromZ = ((int)from.z / nodeSize);
+	// Map world-space positions into grid indices, taking into account worldOffset
+	int fromX = (int)((from.x - worldOffset.x) / (float)nodeSize);
+	int fromZ = (int)((from.z - worldOffset.z) / (float)nodeSize);
 
-	int toX = ((int)to.x / nodeSize);
-	int toZ = ((int)to.z / nodeSize);
+	int toX = (int)((to.x - worldOffset.x) / (float)nodeSize);
+	int toZ = (int)((to.z - worldOffset.z) / (float)nodeSize);
 
 	if (fromX < 0 || fromX > gridWidth - 1 ||
 		fromZ < 0 || fromZ > gridHeight - 1) {

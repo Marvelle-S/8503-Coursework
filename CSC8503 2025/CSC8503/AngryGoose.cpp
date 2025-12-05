@@ -11,6 +11,11 @@
 using namespace NCL;
 using namespace CSC8503;
 
+static bool IsValidPosition(const Vector3& v) {
+    return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z)
+        && fabs(v.x) < 10000 && fabs(v.y) < 10000 && fabs(v.z) < 10000;
+}
+
 AngryGoose::AngryGoose(NavigationGrid* grid, GameObject* target, GameWorld* world)
     : GameObject(), navGrid(grid), targetObject(target), gameWorld(world) {
 
@@ -27,7 +32,7 @@ AngryGoose::AngryGoose(NavigationGrid* grid, GameObject* target, GameWorld* worl
 
     // Wandering state
     wanderState = new State([&](float dt) -> void {
-        WanderBehavior(dt);
+        WanderBehavior(dt); 
         });
 
     // Annoying state (chasing and grabbing object)
@@ -43,7 +48,7 @@ AngryGoose::AngryGoose(NavigationGrid* grid, GameObject* target, GameWorld* worl
         wanderState,
         annoyingState,
         [&](void) -> bool {
-            return IsObjectNearby(targetObject, DETECTION_RANGE);
+            return IsObjectNearby(targetObject, DETECTION_RANGE) && wanderTimer >= 10.0f;
         }
     ));
 
@@ -66,14 +71,21 @@ AngryGoose::~AngryGoose() {
 
 void AngryGoose::Update(float dt) {
     stateMachine->Update(dt);
+
+    showDebugPath = 0;
+    if (showDebugPath) {
+		DrawDebugPath();
+    }
 }
 
 void AngryGoose::WanderBehavior(float dt) {
     wanderTimer += dt;
 
-    if (!hasWaypoint) {
+	// std::cout << "Wander Timer: " << wanderTimer << std::endl;
+
+    /*if (!hasWaypoint) {
 		std::cout << "No Waypoint" << std::endl;
-    }
+    }*/
 
     // Update pathfinding periodically
     pathUpdateTimer += dt;
@@ -91,6 +103,12 @@ void AngryGoose::WanderBehavior(float dt) {
 
             if (navGrid->FindPath(GetTransform().GetPosition(), randomPoint, currentPath)) {
                 hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
+
+                // NEW SAFETY CHECK
+                if (!hasWaypoint || !IsValidPosition(currentWaypoint)) {
+                    hasWaypoint = false;
+                    currentPath.Clear();
+                }
             }
         }
     }
@@ -103,6 +121,8 @@ void AngryGoose::WanderBehavior(float dt) {
 
 void AngryGoose::AnnoyingBehavior(float dt) {
     annoyingTimer += dt;
+
+	// std::cout << "Annoying Timer: " << annoyingTimer << std::endl;
 
     if (!targetObject) {
         annoyingTimer = ANNOYING_DURATION;
@@ -122,7 +142,7 @@ void AngryGoose::AnnoyingBehavior(float dt) {
             0,
             (rand() % 200 - 100) / 100.0f
         );
-        GetPhysicsObject()->AddForce(randomDir * MOVEMENT_FORCE * 0.5f);
+        GetPhysicsObject()->AddForce(randomDir * MOVEMENT_FORCE * 2.0f);
     }
     else {
         // Chase the object
@@ -146,21 +166,26 @@ void AngryGoose::AnnoyingBehavior(float dt) {
         if (heldObject) {
             ReleaseObject();
         }
-        annoyingTimer = 0.0f;
     }
+    if (annoyingTimer > ANNOYING_DURATION +1.0f) {
+        annoyingTimer = 0.0f;
+	}
 }
 
 void AngryGoose::UpdatePathfinding(float dt) {
     if (!hasWaypoint) return;
 
     Vector3 currentPos = GetTransform().GetPosition();
+    
+    if (!IsValidPosition(currentPos)) return;
+
     Vector3 direction = currentWaypoint - currentPos;
     direction.y = 0;  // Keep movement horizontal
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
     // Reached waypoint
-    if (distance < 2.0f) {
+    if (distance < 5.0f) {
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
     }
     else {
@@ -210,4 +235,58 @@ void AngryGoose::ReleaseObject() {
     gameWorld->RemoveConstraint(holdConstraint, true);
     holdConstraint = nullptr;
     heldObject = nullptr;
+}
+
+void AngryGoose::DrawDebugPath() {
+
+    if (!hasWaypoint || !IsValidPosition(currentWaypoint)) {
+		return;
+    }
+
+    Vector3 goosePos = GetTransform().GetPosition();
+
+    if (!IsValidPosition(goosePos)) {
+		return;
+    }
+
+    // Draw line from goose position to current waypoint (bright orange)
+    if (hasWaypoint) {
+        Debug::DrawLine(goosePos, currentWaypoint, Vector4(1, 0.5f, 0, 1), 0.0f);
+
+        // Draw vertical marker at current waypoint
+        Debug::DrawLine(currentWaypoint, currentWaypoint + Vector3(0, 3, 0), Vector4(1, 0.5f, 0, 1), 0.0f);
+    }
+
+    // Copy the current path to preserve it while we iterate
+    NavigationPath tempPath = currentPath;
+    std::vector<Vector3> pathWaypoints;
+
+    // Collect all remaining waypoints
+    Vector3 waypoint;
+    while (tempPath.PopWaypoint(waypoint)) {
+        pathWaypoints.push_back(waypoint);
+    }
+
+    // Draw lines between consecutive waypoints (yellow)
+    if (hasWaypoint && !pathWaypoints.empty()) {
+        // Line from current waypoint to first remaining waypoint
+        Debug::DrawLine(currentWaypoint, pathWaypoints[0], Vector4(1, 1, 0, 1), 0.0f);
+    }
+
+    for (size_t i = 0; i < pathWaypoints.size() - 1; ++i) {
+        Debug::DrawLine(pathWaypoints[i], pathWaypoints[i + 1], Vector4(1, 1, 0, 1), 0.0f);
+
+        // Draw small vertical markers at each waypoint
+        Debug::DrawLine(pathWaypoints[i], pathWaypoints[i] + Vector3(0, 2, 0), Vector4(1, 1, 0, 0.5f), 0.0f);
+    }
+
+    // Draw final waypoint marker
+    if (!pathWaypoints.empty()) {
+        Vector3 finalWaypoint = pathWaypoints.back();
+        Debug::DrawLine(finalWaypoint, finalWaypoint + Vector3(0, 2, 0), Vector4(1, 1, 0, 0.5f), 0.0f);
+    }
+}
+
+void AngryGoose::SetDebugPathVisible(bool visible) {
+    showDebugPath = visible;
 }
