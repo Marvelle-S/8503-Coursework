@@ -35,6 +35,8 @@ namespace NCL {
             void GrabObject();
             void ReleaseObject();
 
+            Vector3 GetLookAheadWaypoint();
+
             // State machine
             StateMachine* stateMachine;
             State* wanderState;
@@ -65,6 +67,7 @@ namespace NCL {
             const float GRAB_RANGE = 10.0f;
             const float MOVEMENT_FORCE = 50.0f;
             const float PATH_UPDATE_INTERVAL = 0.5f;
+            const float LOOK_AHEAD_DISTANCE = 15.0f;
         };
     }
 }

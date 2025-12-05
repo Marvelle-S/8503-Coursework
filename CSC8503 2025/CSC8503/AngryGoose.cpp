@@ -175,7 +175,13 @@ void AngryGoose::UpdatePathfinding(float dt) {
     if (!hasWaypoint) return;
 
     Vector3 currentPos = GetTransform().GetPosition();
-    if (!IsValidPosition(currentPos)) return;
+
+    if (!IsValidPosition(currentPos)) {
+        // Goose is outside bounds: stop movement and reset path
+        hasWaypoint = false;
+        currentPath.Clear();
+        return;
+    }
 
     Vector3 direction = currentWaypoint - currentPos;
     direction.y = 0;  // Keep movement horizontal
@@ -185,30 +191,40 @@ void AngryGoose::UpdatePathfinding(float dt) {
     // Switch to next waypoint if close enough
     if (distance < 1.5f) {  // tighter tolerance for more accurate stopping
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
+
+        // Safety check for new waypoint
+        if (hasWaypoint && !IsValidPosition(currentWaypoint)) {
+            hasWaypoint = false;
+            currentPath.Clear();
+        }
     }
     else {
-        MoveTowardsTarget(currentWaypoint, dt, distance);
+        Vector3 lookAheadTarget = GetLookAheadWaypoint();
+        if (!IsValidPosition(lookAheadTarget)) {
+            // Target is invalid, stop movement and pick a new wander point
+            hasWaypoint = false;
+            currentPath.Clear();
+        }
+        else {
+            MoveTowardsTarget(lookAheadTarget, dt, distance);
+        }
     }
 }
 
+
 void AngryGoose::MoveTowardsTarget(const Vector3& target, float dt, float distance) {
+    if (!IsValidPosition(target)) return;
+
     Vector3 direction = target - GetTransform().GetPosition();
     direction.y = 0;
-
     float length = sqrt(direction.x * direction.x + direction.z * direction.z);
     if (length < 0.01f) return;
 
-    direction = direction / length;  // normalize
-
-    // Reduce force as goose gets closer to waypoint
-    float forceMultiplier = 1.0f;
-    const float slowRadius = 5.0f;
-    if (distance < slowRadius) {
-        forceMultiplier = distance / slowRadius;  // linearly reduce force
-    }
-
+    direction = direction / length; // normalize
+    float forceMultiplier = distance < 5.0f ? distance / 5.0f : 1.0f;
     GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE * forceMultiplier);
 }
+
 
 Vector3 AngryGoose::GetRandomWanderPoint() {
     // Generate random point within reasonable bounds
@@ -295,3 +311,55 @@ void AngryGoose::DrawDebugPath() {
 void AngryGoose::SetDebugPathVisible(bool visible) {
     showDebugPath = visible;
 }
+
+Vector3 AngryGoose::GetLookAheadWaypoint() {
+    if (!hasWaypoint) return currentWaypoint;
+
+    Vector3 goosePos = GetTransform().GetPosition();
+    Vector3 target = currentWaypoint;
+
+    if (!IsValidPosition(goosePos)) return target;
+
+    NavigationPath tempPath = currentPath;
+    Vector3 nextWaypoint;
+    float accumulatedDistance = 0.0f;
+    Vector3 lastPoint = goosePos;
+
+    // Step along remaining waypoints until we reach look-ahead distance
+    while (tempPath.PopWaypoint(nextWaypoint)) {
+        if (!IsValidPosition(nextWaypoint)) continue; // skip invalid waypoints
+
+        Vector3 dir = nextWaypoint - lastPoint;
+        dir.y = 0;
+        float segmentLength = sqrt(dir.x * dir.x + dir.z * dir.z);
+
+        if (accumulatedDistance + segmentLength >= LOOK_AHEAD_DISTANCE) {
+            float remaining = LOOK_AHEAD_DISTANCE - accumulatedDistance;
+
+            // Manually normalize 'dir'
+            if (segmentLength > 0.0001f) {
+                Vector3 normalizedDir = dir / segmentLength;
+                target = lastPoint + normalizedDir * remaining;
+            }
+            else {
+                target = nextWaypoint;
+            }
+
+            // Clamp to safe bounds
+            target.x = std::clamp(target.x, -9999.0f, 9999.0f);
+            target.y = 0;
+            target.z = std::clamp(target.z, -9999.0f, 9999.0f);
+
+            return target;
+        }
+
+        accumulatedDistance += segmentLength;
+        lastPoint = nextWaypoint;
+    }
+
+    // Path shorter than look-ahead distance
+    target = lastPoint;
+    return target;
+}
+
+

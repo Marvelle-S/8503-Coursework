@@ -31,6 +31,7 @@ namespace NCL {
             void MoveTowardsTarget(const Vector3& target, float dt);
             Vector3 GetNextPatrolPoint();
             bool IsPlayerNearby(float range);
+            Vector3 GetLookAheadWaypoint();
 
             // Navigation
             NavigationGrid* navGrid;
@@ -54,6 +55,7 @@ namespace NCL {
             const float DETECTION_RANGE = 40.0f;
             const float PATH_UPDATE_INTERVAL = 1.0f;  // Update less frequently
             const float COLLISION_COOLDOWN = 1.0f;
+            const float LOOK_AHEAD_DISTANCE = 10.0f;
 
             float collisionTimer;
 
@@ -62,7 +64,8 @@ namespace NCL {
 			State* patrolState;
 			State* chaseState;
 			const float CHASE_DURATION = 10.0f;
-            float COLLISION_RANGE;
+            float COLLISION_RANGE = 25.0f;
+
         };
     }
 }

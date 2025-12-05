@@ -141,32 +141,37 @@ void EnemyCourier::UpdatePathfinding(float dt) {
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
-    if (distance < 15.0f) {
+    // Switch to next waypoint if close
+    if (distance < 2.0f) { // smaller tolerance for smoother stops
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
     }
     else {
-        MoveTowardsTarget(currentWaypoint, dt);
+        // Smooth movement: look ahead along path
+        Vector3 lookAheadTarget = GetLookAheadWaypoint();
+        MoveTowardsTarget(lookAheadTarget, dt);
     }
 }
+
 
 void EnemyCourier::MoveTowardsTarget(const Vector3& target, float dt) {
     Vector3 direction = target - GetTransform().GetPosition();
     direction.y = 0;
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
-    if (distance < 0.01f) return; // Already at the target
+    if (distance < 0.01f) return;
 
-    // Normalize
-    direction = direction / distance;
+    direction = direction / distance; // normalize
 
-    // Scale force based on distance (slow down near waypoint)
+    // Reduce force as we approach waypoint
     float forceMultiplier = 1.0f;
-    if (distance < 5.0f) { // slowing radius
-        forceMultiplier = distance / 5.0f; // linearly reduce force
+    const float slowRadius = 5.0f;
+    if (distance < slowRadius) {
+        forceMultiplier = distance / slowRadius;
     }
 
     GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE * forceMultiplier);
 }
+
 
 
 // === PATROL POINT MANAGEMENT ===
@@ -236,4 +241,42 @@ void EnemyCourier::DrawDebugPath() {
 
 void EnemyCourier::SetDebugPathVisible(bool visible) {
     showDebugPath = visible;
+}
+
+Vector3 EnemyCourier::GetLookAheadWaypoint() {
+    if (!hasWaypoint) return currentWaypoint;
+
+    Vector3 startPos = GetTransform().GetPosition();
+    Vector3 target = currentWaypoint;
+
+    NavigationPath tempPath = currentPath;
+    Vector3 nextWaypoint;
+    float accumulatedDistance = 0.0f;
+    Vector3 lastPoint = startPos;
+
+    // Step along remaining waypoints until we reach look-ahead distance
+    while (tempPath.PopWaypoint(nextWaypoint)) {
+        Vector3 dir = nextWaypoint - lastPoint;
+        dir.y = 0;
+        float segmentLength = sqrt(dir.x * dir.x + dir.z * dir.z);
+
+        if (segmentLength < 0.001f) { // skip tiny segments
+            lastPoint = nextWaypoint;
+            continue;
+        }
+
+        if (accumulatedDistance + segmentLength >= LOOK_AHEAD_DISTANCE) {
+            float remaining = LOOK_AHEAD_DISTANCE - accumulatedDistance;
+            Vector3 normalizedDir = dir / segmentLength;
+            target = lastPoint + normalizedDir * remaining;
+            return target;
+        }
+
+        accumulatedDistance += segmentLength;
+        lastPoint = nextWaypoint;
+    }
+
+    // If path shorter than look-ahead distance, aim at final waypoint
+    target = lastPoint;
+    return target;
 }
