@@ -141,7 +141,7 @@ void EnemyCourier::UpdatePathfinding(float dt) {
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
-    if (distance < 2.0f) {
+    if (distance < 15.0f) {
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
     }
     else {
@@ -153,12 +153,21 @@ void EnemyCourier::MoveTowardsTarget(const Vector3& target, float dt) {
     Vector3 direction = target - GetTransform().GetPosition();
     direction.y = 0;
 
-    float length = sqrt(direction.x * direction.x + direction.z * direction.z);
-    if (length > 0.01f) {
-        direction = direction / length;
-        GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE);
+    float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
+    if (distance < 0.01f) return; // Already at the target
+
+    // Normalize
+    direction = direction / distance;
+
+    // Scale force based on distance (slow down near waypoint)
+    float forceMultiplier = 1.0f;
+    if (distance < 5.0f) { // slowing radius
+        forceMultiplier = distance / 5.0f; // linearly reduce force
     }
+
+    GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE * forceMultiplier);
 }
+
 
 // === PATROL POINT MANAGEMENT ===
 Vector3 EnemyCourier::GetNextPatrolPoint() {
