@@ -29,7 +29,7 @@ namespace NCL {
 
             // Helper functions
             void UpdatePathfinding(float dt);
-            void MoveTowardsTarget(const Vector3& target, float dt);
+            void MoveTowardsTarget(const Vector3& target, float dt, float distance);
             Vector3 GetRandomWanderPoint();
             bool IsObjectNearby(GameObject* obj, float range);
             void GrabObject();
@@ -63,7 +63,7 @@ namespace NCL {
             const float MAX_WANDER_TIME = 25.0f;
             const float DETECTION_RANGE = 90.0f;
             const float GRAB_RANGE = 10.0f;
-            const float MOVEMENT_FORCE = 1.0f;
+            const float MOVEMENT_FORCE = 50.0f;
             const float PATH_UPDATE_INTERVAL = 0.5f;
         };
     }

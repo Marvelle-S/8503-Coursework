@@ -72,7 +72,6 @@ AngryGoose::~AngryGoose() {
 void AngryGoose::Update(float dt) {
     stateMachine->Update(dt);
 
-    showDebugPath = 0;
     if (showDebugPath) {
 		DrawDebugPath();
     }
@@ -176,7 +175,6 @@ void AngryGoose::UpdatePathfinding(float dt) {
     if (!hasWaypoint) return;
 
     Vector3 currentPos = GetTransform().GetPosition();
-    
     if (!IsValidPosition(currentPos)) return;
 
     Vector3 direction = currentWaypoint - currentPos;
@@ -184,25 +182,32 @@ void AngryGoose::UpdatePathfinding(float dt) {
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
-    // Reached waypoint
-    if (distance < 5.0f) {
+    // Switch to next waypoint if close enough
+    if (distance < 1.5f) {  // tighter tolerance for more accurate stopping
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
     }
     else {
-        // Move towards waypoint
-        MoveTowardsTarget(currentWaypoint, dt);
+        MoveTowardsTarget(currentWaypoint, dt, distance);
     }
 }
 
-void AngryGoose::MoveTowardsTarget(const Vector3& target, float dt) {
+void AngryGoose::MoveTowardsTarget(const Vector3& target, float dt, float distance) {
     Vector3 direction = target - GetTransform().GetPosition();
     direction.y = 0;
 
     float length = sqrt(direction.x * direction.x + direction.z * direction.z);
-    if (length > 0.01f) {
-        direction = direction / length;  // Normalize
-        GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE);
+    if (length < 0.01f) return;
+
+    direction = direction / length;  // normalize
+
+    // Reduce force as goose gets closer to waypoint
+    float forceMultiplier = 1.0f;
+    const float slowRadius = 5.0f;
+    if (distance < slowRadius) {
+        forceMultiplier = distance / slowRadius;  // linearly reduce force
     }
+
+    GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE * forceMultiplier);
 }
 
 Vector3 AngryGoose::GetRandomWanderPoint() {

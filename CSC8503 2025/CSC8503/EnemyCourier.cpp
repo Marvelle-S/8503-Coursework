@@ -92,7 +92,7 @@ void EnemyCourier::Update(float dt) {
 void EnemyCourier::PatrolBehavior(float dt) {
     pathUpdateTimer += dt;
 
-	std::cout << "Patrolling..." << std::endl;
+	// std::cout << "Patrolling..." << std::endl;
 
     if (pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
         pathUpdateTimer = 0.0f;
@@ -116,7 +116,7 @@ void EnemyCourier::ChaseBehavior(float dt) {
     chaseTimer += dt;
     pathUpdateTimer += dt;
 
-	std::cout << "Chasing Player!" << std::endl;
+	// std::cout << "Chasing Player!" << std::endl;
 
     if (pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
         pathUpdateTimer = 0.0f;
@@ -197,6 +197,7 @@ void EnemyCourier::OnCollisionWithPlayer(GameObject* player) {
         direction = direction / length;
         player->GetPhysicsObject()->AddForce(direction * COLLISION_FORCE);
         GetPhysicsObject()->AddForce(-direction * (COLLISION_FORCE * 0.1f));
+		std::cout << "EnemyCourier collided with player, applying force!" << std::endl;
     }
 
     collisionTimer = 0.0f;
