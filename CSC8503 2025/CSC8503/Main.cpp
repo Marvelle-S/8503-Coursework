@@ -133,6 +133,27 @@ void TestPathfinding() {
 	}
 }
 
+void TestPathfindingCustom() {
+	try {
+		NavigationGrid grid("LevelGrid1.txt");
+
+		NavigationPath outPath;
+
+		Vector3 startPos(30, 0, 30);
+		Vector3 endPos(170, 0, 170);
+
+		bool found = grid.FindPath(startPos, endPos, outPath);
+
+		Vector3 pos;
+		while (outPath.PopWaypoint(pos)) {
+			testNodes.push_back(pos);
+		}
+	}
+	catch (const std::exception& e) {
+		std::cout << "Pathfinding error: " << e.what() << std::endl;
+	}
+}
+
 void DisplayPathfinding() {
 	for (int i = 1; i < testNodes.size(); ++i) {
 		Vector3 a = testNodes[i - 1];
@@ -386,12 +407,14 @@ int main() {
 	TestPathfinding();
 	TestNetworking();*/
 	
+	TestPathfinding();
+	//TestPathfindingCustom();
 
 	w->GetTimer().GetTimeDeltaSeconds(); //Clear the timer so we don't get a larget first dt!
 
 	while (w->UpdateWindow() && !Window::GetKeyboard()->KeyDown(KeyCodes::ESCAPE)) {
 
-		// DisplayPathfinding();
+		DisplayPathfinding();
 
 		float dt = w->GetTimer().GetTimeDeltaSeconds();
 		if (dt > 0.1f) {

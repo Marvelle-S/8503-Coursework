@@ -42,7 +42,7 @@ namespace NCL {
 
             // Constants
             const float MOVEMENT_FORCE = 30.0f;  // Slower than goose
-            const float COLLISION_FORCE = 5000.0f;  // MASSIVE force on collision
+            const float COLLISION_FORCE = 50000.0f;  // MASSIVE force on collision
             const float DETECTION_RANGE = 20.0f;
             const float PATH_UPDATE_INTERVAL = 1.0f;  // Update less frequently
             const float COLLISION_COOLDOWN = 1.0f;

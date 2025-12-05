@@ -71,13 +71,17 @@ void AngryGoose::Update(float dt) {
 void AngryGoose::WanderBehavior(float dt) {
     wanderTimer += dt;
 
+    if (!hasWaypoint) {
+		std::cout << "No Waypoint" << std::endl;
+    }
+
     // Update pathfinding periodically
     pathUpdateTimer += dt;
-    if (pathUpdateTimer >= PATH_UPDATE_INTERVAL || !hasWaypoint) {
+    if (pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
         pathUpdateTimer = 0.0f;
 
         // Get a new random wander point every so often
-        if (wanderTimer >= wanderDuration || !hasWaypoint) {
+        if (wanderTimer >= wanderDuration) {
             wanderTimer = 0.0f;
             wanderDuration = MIN_WANDER_TIME + (rand() % (int)(MAX_WANDER_TIME - MIN_WANDER_TIME));
 			std::cout << "Timer" << wanderTimer << std::endl;
