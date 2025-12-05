@@ -3,6 +3,7 @@
 #include "NavigationGrid.h"
 #include "NavigationPath.h"
 #include <vector>
+#include "StateMachine.h"
 
 namespace NCL {
     namespace CSC8503 {
@@ -25,6 +26,7 @@ namespace NCL {
 
         protected:
             void PatrolBehavior(float dt);
+			void ChaseBehavior(float dt);
             void UpdatePathfinding(float dt);
             void MoveTowardsTarget(const Vector3& target, float dt);
             Vector3 GetNextPatrolPoint();
@@ -48,12 +50,19 @@ namespace NCL {
 
             // Constants
             const float MOVEMENT_FORCE = 70.0f;  // Slower than goose
-            const float COLLISION_FORCE = 5000.0f;  // MASSIVE force on collision
+            const float COLLISION_FORCE = 50000.0f;  // MASSIVE force on collision
             const float DETECTION_RANGE = 40.0f;
             const float PATH_UPDATE_INTERVAL = 1.0f;  // Update less frequently
             const float COLLISION_COOLDOWN = 1.0f;
 
             float collisionTimer;
+
+			float chaseTimer;
+			StateMachine* stateMachine;
+			State* patrolState;
+			State* chaseState;
+			const float CHASE_DURATION = 10.0f;
+            float COLLISION_RANGE;
         };
     }
 }

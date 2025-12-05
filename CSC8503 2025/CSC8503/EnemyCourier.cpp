@@ -1,9 +1,12 @@
 #include "EnemyCourier.h"
 #include "PhysicsObject.h"
 #include "GameWorld.h"
+#include "StateMachine.h"
+#include "State.h"
+#include "StateTransition.h"
+#include "Debug.h"
 #include <cstdlib>
 #include <cmath>
-#include "Debug.h"
 
 using namespace NCL;
 using namespace CSC8503;
@@ -15,14 +18,45 @@ EnemyCourier::EnemyCourier(NavigationGrid* grid, GameObject* player, GameWorld* 
     pathUpdateTimer = 0.0f;
     currentPatrolIndex = 0;
     collisionTimer = 0.0f;
+    chaseTimer = 0.0f;
 
-    // Set up patrol points (you can customize these)
-    patrolPoints.push_back(Vector3(30, 0, 30));
-    patrolPoints.push_back(Vector3(-30, 0, 30));
-    patrolPoints.push_back(Vector3(-30, 0, -30));
-    patrolPoints.push_back(Vector3(30, 0, -30));
+    // Patrol points
+    patrolPoints = {
+        Vector3(30, 0, 30),
+        Vector3(-30, 0, 30),
+        Vector3(-30, 0, -30),
+        Vector3(30, 0, -30)
+    };
 
-    // Start with first patrol point
+    // Initialize state machine
+    stateMachine = new StateMachine();
+
+    patrolState = new State([&](float dt) { PatrolBehavior(dt); });
+    chaseState = new State([&](float dt) { ChaseBehavior(dt); });
+
+    stateMachine->AddState(patrolState);
+    stateMachine->AddState(chaseState);
+
+    // Transition: Patrol -> Chase if player nearby
+    stateMachine->AddTransition(new StateTransition(
+        patrolState,
+        chaseState,
+        [&]() {
+            if (!playerObject) return false;
+            Vector3 diff = playerObject->GetTransform().GetPosition() - GetTransform().GetPosition();
+            float distance = sqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+            return distance < DETECTION_RANGE;
+        }
+    ));
+
+    // Transition: Chase -> Patrol after chase duration
+    stateMachine->AddTransition(new StateTransition(
+        chaseState,
+        patrolState,
+        [&]() { return chaseTimer >= CHASE_DURATION; }
+    ));
+
+    // Start at first patrol point
     if (!patrolPoints.empty()) {
         Vector3 startPoint = patrolPoints[0];
         if (navGrid->FindPath(GetTransform().GetPosition(), startPoint, currentPath)) {
@@ -32,70 +66,85 @@ EnemyCourier::EnemyCourier(NavigationGrid* grid, GameObject* player, GameWorld* 
 }
 
 EnemyCourier::~EnemyCourier() {
-    // Nothing to clean up
+    delete stateMachine;
 }
 
 void EnemyCourier::Update(float dt) {
     collisionTimer += dt;
-    PatrolBehavior(dt);
+    stateMachine->Update(dt);
 
-    // Check for collision with player using distance
+    // Check collision with player
     if (playerObject && collisionTimer >= COLLISION_COOLDOWN) {
         Vector3 diff = playerObject->GetTransform().GetPosition() - GetTransform().GetPosition();
         float distance = sqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
-
-        // Collision detection range (sum of radii + small buffer)
-        float collisionRange = 10.0f;  // Adjust based on your collision volumes
-
-        if (distance < collisionRange) {
+        if (distance < COLLISION_RANGE) {
             OnCollisionWithPlayer(playerObject);
         }
     }
-    /*if (showDebugPath) {
+
+    // Optional debug path
+    if (showDebugPath) {
         DrawDebugPath();
-    }*/
+    }
 }
 
+// === PATROL BEHAVIOR ===
 void EnemyCourier::PatrolBehavior(float dt) {
     pathUpdateTimer += dt;
 
-    // Update path periodically
+	std::cout << "Patrolling..." << std::endl;
+
     if (pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
         pathUpdateTimer = 0.0f;
 
-        // Check if reached current patrol point
         if (!hasWaypoint) {
-            // Move to next patrol point
             Vector3 targetPoint = GetNextPatrolPoint();
             currentPath.Clear();
-
             if (navGrid->FindPath(GetTransform().GetPosition(), targetPoint, currentPath)) {
                 hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
             }
         }
     }
 
-    // Move along path
     if (hasWaypoint) {
         UpdatePathfinding(dt);
     }
 }
 
+// === CHASE BEHAVIOR ===
+void EnemyCourier::ChaseBehavior(float dt) {
+    chaseTimer += dt;
+    pathUpdateTimer += dt;
+
+	std::cout << "Chasing Player!" << std::endl;
+
+    if (pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
+        pathUpdateTimer = 0.0f;
+        currentPath.Clear();
+        if (playerObject && navGrid->FindPath(GetTransform().GetPosition(), playerObject->GetTransform().GetPosition(), currentPath)) {
+            hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
+        }
+    }
+
+    if (hasWaypoint) {
+        UpdatePathfinding(dt);
+    }
+}
+
+// === PATHFINDING ===
 void EnemyCourier::UpdatePathfinding(float dt) {
     if (!hasWaypoint) return;
 
     Vector3 currentPos = GetTransform().GetPosition();
     Vector3 direction = currentWaypoint - currentPos;
-    direction.y = 0;  // Keep movement horizontal
+    direction.y = 0;
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
-    // Reached waypoint
     if (distance < 2.0f) {
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
     }
     else {
-        // Move towards waypoint
         MoveTowardsTarget(currentWaypoint, dt);
     }
 }
@@ -106,114 +155,72 @@ void EnemyCourier::MoveTowardsTarget(const Vector3& target, float dt) {
 
     float length = sqrt(direction.x * direction.x + direction.z * direction.z);
     if (length > 0.01f) {
-        direction = direction / length;  // Normalize
+        direction = direction / length;
         GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE);
     }
 }
 
+// === PATROL POINT MANAGEMENT ===
 Vector3 EnemyCourier::GetNextPatrolPoint() {
-    if (patrolPoints.empty()) {
-        return Vector3(0, 0, 0);
-    }
-
+    if (patrolPoints.empty()) return Vector3(0, 0, 0);
     currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.size();
     return patrolPoints[currentPatrolIndex];
 }
 
+// === PLAYER DETECTION ===
 bool EnemyCourier::IsPlayerNearby(float range) {
     if (!playerObject) return false;
-
     Vector3 diff = playerObject->GetTransform().GetPosition() - GetTransform().GetPosition();
     float distance = sqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
-
     return distance < range;
 }
 
+// === COLLISION ===
 void EnemyCourier::OnCollisionWithPlayer(GameObject* player) {
     if (!player || !player->GetPhysicsObject()) return;
     if (collisionTimer < COLLISION_COOLDOWN) return;
 
-    // Calculate direction from courier to player
     Vector3 direction = player->GetTransform().GetPosition() - GetTransform().GetPosition();
-    direction.y = 0;  // Keep force horizontal
+    direction.y = 0;
 
     float length = sqrt(direction.x * direction.x + direction.z * direction.z);
     if (length > 0.01f) {
-        direction = direction / length;  // Normalize
-
-        // Apply MASSIVE force to player
+        direction = direction / length;
         player->GetPhysicsObject()->AddForce(direction * COLLISION_FORCE);
-
-        // Apply small counter-force to courier (physics reaction)
         GetPhysicsObject()->AddForce(-direction * (COLLISION_FORCE * 0.1f));
     }
 
-    collisionTimer = 0.0f;  // Reset cooldown
+    collisionTimer = 0.0f;
 }
 
+// === DEBUG DRAWING ===
 void EnemyCourier::DrawDebugPath() {
     Vector3 courierPos = GetTransform().GetPosition();
-
-    // Draw line from courier position to current waypoint (bright red)
     if (hasWaypoint) {
         Debug::DrawLine(courierPos, currentWaypoint, Vector4(1, 0, 0, 1), 0.0f);
-
-        // Draw vertical marker at current waypoint
         Debug::DrawLine(currentWaypoint, currentWaypoint + Vector3(0, 3, 0), Vector4(1, 0, 0, 1), 0.0f);
     }
 
-    // Copy the current path to preserve it while we iterate
     NavigationPath tempPath = currentPath;
-    std::vector<Vector3> pathWaypoints;
-
-    // Collect all remaining waypoints
     Vector3 waypoint;
     while (tempPath.PopWaypoint(waypoint)) {
-        pathWaypoints.push_back(waypoint);
+        Debug::DrawLine(courierPos, waypoint, Vector4(1, 0, 1, 1), 0.0f);
+        courierPos = waypoint;
     }
 
-    // Draw lines between consecutive waypoints (magenta/pink)
-    if (hasWaypoint && !pathWaypoints.empty()) {
-        // Line from current waypoint to first remaining waypoint
-        Debug::DrawLine(currentWaypoint, pathWaypoints[0], Vector4(1, 0, 1, 1), 0.0f);
-    }
-
-    for (size_t i = 0; i < pathWaypoints.size() - 1; ++i) {
-        Debug::DrawLine(pathWaypoints[i], pathWaypoints[i + 1], Vector4(1, 0, 1, 1), 0.0f);
-
-        // Draw small vertical markers at each waypoint
-        Debug::DrawLine(pathWaypoints[i], pathWaypoints[i] + Vector3(0, 2, 0), Vector4(1, 0, 1, 0.5f), 0.0f);
-    }
-
-    // Draw final waypoint marker
-    if (!pathWaypoints.empty()) {
-        Vector3 finalWaypoint = pathWaypoints.back();
-        Debug::DrawLine(finalWaypoint, finalWaypoint + Vector3(0, 2, 0), Vector4(1, 0, 1, 0.5f), 0.0f);
-    }
-
-    // Draw all patrol points as cyan vertical lines
+    // Draw patrol points as cyan
     for (size_t i = 0; i < patrolPoints.size(); ++i) {
         Vector3 patrolPoint = patrolPoints[i];
         Vector3 top = patrolPoint + Vector3(0, 5, 0);
 
-        // Thicker line for current target patrol point
         if (i == (size_t)currentPatrolIndex) {
             Debug::DrawLine(patrolPoint, top, Vector4(0, 1, 1, 1), 0.0f);
-            // Draw a cross at the base
             Debug::DrawLine(patrolPoint + Vector3(-1, 0, 0), patrolPoint + Vector3(1, 0, 0), Vector4(0, 1, 1, 1), 0.0f);
             Debug::DrawLine(patrolPoint + Vector3(0, 0, -1), patrolPoint + Vector3(0, 0, 1), Vector4(0, 1, 1, 1), 0.0f);
         }
         else {
             Debug::DrawLine(patrolPoint, top, Vector4(0, 1, 1, 0.5f), 0.0f);
         }
-    }
-
-    // Draw lines connecting patrol points in sequence (faint cyan)
-    for (size_t i = 0; i < patrolPoints.size(); ++i) {
-        size_t nextIndex = (i + 1) % patrolPoints.size();
-        Vector3 start = patrolPoints[i] + Vector3(0, 1, 0);
-        Vector3 end = patrolPoints[nextIndex] + Vector3(0, 1, 0);
-        Debug::DrawLine(start, end, Vector4(0, 1, 1, 0.2f), 0.0f);
     }
 }
 
