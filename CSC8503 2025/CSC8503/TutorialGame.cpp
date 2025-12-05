@@ -284,7 +284,6 @@ void TutorialGame::InitCamera() {
 void TutorialGame::InitWorld() {
 	world.ClearAndErase();
 	physics.Clear();
-	playerObject = nullptr;
 
 	playerObject = nullptr;
 	carryObject = nullptr;
@@ -294,6 +293,9 @@ void TutorialGame::InitWorld() {
 	holdConstraint = nullptr;
 	deliveryCount = 0;
 	objectiveComplete = false;
+
+	angryGoose = nullptr;
+	enemyCourier = nullptr;
 
 	CreatedMixedGrid(15, 15, 3.5f, 3.5f);
 
@@ -314,6 +316,9 @@ void TutorialGame::InitLevel_01() {
 	objectiveComplete = false;
 	heldObject = nullptr;
 	holdConstraint = nullptr;
+
+	angryGoose = nullptr;
+	enemyCourier = nullptr;
 
 	AddFloorToWorld(Vector3(0, -2.85, 0));
 	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));

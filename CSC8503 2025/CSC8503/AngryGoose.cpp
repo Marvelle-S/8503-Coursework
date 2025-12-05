@@ -80,6 +80,7 @@ void AngryGoose::WanderBehavior(float dt) {
         if (wanderTimer >= wanderDuration || !hasWaypoint) {
             wanderTimer = 0.0f;
             wanderDuration = MIN_WANDER_TIME + (rand() % (int)(MAX_WANDER_TIME - MIN_WANDER_TIME));
+			std::cout << "Timer" << wanderTimer << std::endl;
 
             Vector3 randomPoint = GetRandomWanderPoint();
             currentPath.Clear();
