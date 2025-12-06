@@ -225,8 +225,11 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     </ClCompile>
     <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\AngryGoose.h" />
     <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\EnemyCourier.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameState.h" />
     <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameTechRenderer.h" />
     <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameTechRendererInterface.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MainMenuState.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MultiplayerGameManager.h" />
     <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\NetworkPlayer.h" />
     <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\NetworkedGame.h" />
     <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\StateGameObject.h" />
@@ -240,6 +243,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameState.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
     <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameTechRenderer.cpp">
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
@@ -249,6 +256,14 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
     <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\Main.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MainMenuState.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MultiplayerGameManager.cpp">
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
       <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>

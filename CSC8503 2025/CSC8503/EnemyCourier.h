@@ -50,8 +50,8 @@ namespace NCL {
             int currentPatrolIndex;
 
             // Constants
-            const float MOVEMENT_FORCE = 70.0f;  // Slower than goose
-            const float COLLISION_FORCE = 50000.0f;  // MASSIVE force on collision
+            const float MOVEMENT_FORCE = 50.0f;  // Slower than goose
+            const float COLLISION_FORCE = 5000.0f;  // MASSIVE force on collision
             const float DETECTION_RANGE = 40.0f;
             const float PATH_UPDATE_INTERVAL = 1.0f;  // Update less frequently
             const float COLLISION_COOLDOWN = 1.0f;
@@ -64,7 +64,7 @@ namespace NCL {
 			State* patrolState;
 			State* chaseState;
 			const float CHASE_DURATION = 10.0f;
-            float COLLISION_RANGE = 25.0f;
+            float COLLISION_RANGE = 5.0f;
 
         };
     }

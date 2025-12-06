@@ -2,6 +2,8 @@
 #include "RenderObject.h"
 #include "StateGameObject.h"
 #include "SubObjectives.h"
+#include "MultiplayerGameManager.h"
+
 namespace NCL {
 	class Controller;
 
@@ -29,12 +31,14 @@ namespace NCL {
 
 			virtual void UpdateGame(float dt);
 
-		protected:
-			void InitCamera();
+			void InitializeMultiplayer(MultiplayerGameManager::GameMode mode, const std::string& ip = "");
+			GameObject* AddPlayer2ToWorld(const Vector3& position);
 
 			void InitWorld();
-
 			void InitLevel_01();
+
+		protected:
+			void InitCamera();
 
 			/*
 			These are some of the world/object creation functions I created when testing the functionality
@@ -143,6 +147,8 @@ namespace NCL {
 			float gameTimer;
 			bool objectiveFailed;
 
+
+			// Entities
 			NavigationGrid* navGrid;
 			AngryGoose* angryGoose;
 			EnemyCourier* enemyCourier;
@@ -150,9 +156,17 @@ namespace NCL {
 			GameObject* AddAngryGooseToWorld(const Vector3& position);
 			GameObject* AddEnemyCourierToWorld(const Vector3& position);
 
+			// Blocks, "coins" and blue zone
 			SubObjectiveManager* subObjectiveManager;
 			void InitSubObjectives();
 			void UpdateSubObjectives(float dt);
+
+			// Multiplayer Stuff
+			MultiplayerGameManager* multiplayerManager;
+			GameObject* player2Object;
+			void UpdateMultiplayer(float dt);
+			void HandleMultiplayerPickup();
+			
 		};
 	}
 }

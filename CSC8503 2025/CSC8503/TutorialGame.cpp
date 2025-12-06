@@ -51,6 +51,10 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	cameraOffset = Vector3(0, 10, 20);
 	subObjectiveManager = nullptr;
 
+	multiplayerManager = new MultiplayerGameManager();
+	multiplayerManager->SetGameWorld(&world);
+	player2Object = nullptr;
+
 	controller = new KeyboardMouseController(*Window::GetWindow()->GetKeyboard(), *Window::GetWindow()->GetMouse());
 
 	world.GetMainCamera().SetController(*controller);
@@ -96,6 +100,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 TutorialGame::~TutorialGame()	{
 	delete navGrid;
 	delete subObjectiveManager;
+	delete multiplayerManager;
 }
 
 void TutorialGame::UpdateGame(float dt) {
@@ -128,6 +133,8 @@ void TutorialGame::UpdateGame(float dt) {
 	if (enemyCourier) {
 		enemyCourier->Update(dt);
 	}
+
+	UpdateMultiplayer(dt);
 
 	// Display objective info with timer
 	// MODIFY: Display objective info with NEW SCORE SYSTEM
@@ -386,6 +393,12 @@ void TutorialGame::InitLevel_01() {
 
 	InitSubObjectives();
 	InitialiseObjective();
+
+	if (multiplayerManager) {
+		multiplayerManager->SetCarryObject(carryObject);
+		multiplayerManager->SetPlayer1(playerObject);
+		multiplayerManager->UpdateCarryObjectWeight();
+	}
 
 	angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(-20, 5, -20));
 	enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(30, 5, 30));
@@ -750,7 +763,7 @@ void TutorialGame::LockedObjectMovement() {
 
 	// Jump
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::SPACE)) {
-		controlObject->GetPhysicsObject()->AddForce(Vector3(0, 5000, 0));
+		controlObject->GetPhysicsObject()->AddForce(Vector3(0, 500, 0));
 	}
 }
 
@@ -904,7 +917,7 @@ void TutorialGame::HandleObjectInteraction() {
 			DropObject();
 		}
 		else {
-			PickupObject();
+			HandleMultiplayerPickup();
 		}
 	}
 }
@@ -1149,4 +1162,108 @@ void TutorialGame::UpdateSubObjectives(float dt) {
 	bool interactPressed = Window::GetKeyboard()->KeyDown(KeyCodes::E);
 
 	subObjectiveManager->CheckMultiplierInteraction(interactPressed, isHoldingObject);
+}
+
+void TutorialGame::InitializeMultiplayer(MultiplayerGameManager::GameMode mode, const std::string& ip) {
+	switch (mode) {
+	case MultiplayerGameManager::SINGLE_PLAYER:
+		multiplayerManager->InitializeSinglePlayer();
+		break;
+
+	case MultiplayerGameManager::MULTIPLAYER_HOST:
+		if (multiplayerManager->InitializeAsHost()) {
+			std::cout << "Hosting multiplayer game..." << std::endl;
+
+			// Create player 2 object for the connecting client
+			player2Object = AddPlayer2ToWorld(Vector3(10, 5, 10));
+			multiplayerManager->SetPlayer2(player2Object);
+		}
+		break;
+
+	case MultiplayerGameManager::MULTIPLAYER_CLIENT:
+		if (multiplayerManager->InitializeAsClient(ip)) {
+			std::cout << "Connected to multiplayer game..." << std::endl;
+
+			// In client mode, player2Object represents the remote host's player
+			player2Object = AddPlayer2ToWorld(Vector3(10, 5, 10));
+			multiplayerManager->SetPlayer2(player2Object);
+		}
+		break;
+	}
+
+	// Set up carry object for multiplayer
+	if (carryObject) {
+		multiplayerManager->SetCarryObject(carryObject);
+		multiplayerManager->SetPlayer1(playerObject);
+	}
+}
+
+GameObject* TutorialGame::AddPlayer2ToWorld(const Vector3& position) {
+	float meshSize = 1.0f;
+	float inverseMass = 0.5f;
+
+	GameObject* character = new GameObject("Player2");
+	SphereVolume* volume = new SphereVolume(1.0f);
+
+	character->SetBoundingVolume(volume);
+
+	character->GetTransform()
+		.SetScale(Vector3(meshSize, meshSize, meshSize))
+		.SetPosition(position);
+
+	// Use kitten mesh to differentiate from player 1
+	character->SetRenderObject(new RenderObject(character->GetTransform(), kittenMesh, notexMaterial));
+	character->SetPhysicsObject(new PhysicsObject(character->GetTransform(), character->GetBoundingVolume()));
+
+	// Make player 2 a different color (blue)
+	character->GetRenderObject()->SetColour(Vector4(0.2f, 0.2f, 1.0f, 1.0f));
+
+	character->GetPhysicsObject()->SetInverseMass(inverseMass);
+	character->GetPhysicsObject()->InitSphereInertia();
+
+	world.AddGameObject(character);
+
+	return character;
+}
+
+void TutorialGame::UpdateMultiplayer(float dt) {
+	if (multiplayerManager) {
+		multiplayerManager->Update(dt);
+
+		// Display multiplayer status
+		if (multiplayerManager->IsMultiplayer()) {
+			std::string modeText = multiplayerManager->IsHost() ? "HOST" : "CLIENT";
+			Debug::Print("Multiplayer Mode: " + modeText, Vector2(5, 75), Debug::CYAN);
+
+			// Show if both players are near object
+			if (multiplayerManager->AreBothPlayersNearObject()) {
+				Debug::Print("BOTH PLAYERS NEAR OBJECT!", Vector2(5, 80), Debug::GREEN);
+			}
+			else {
+				Debug::Print("Need both players near object to pick up!", Vector2(5, 80), Debug::RED);
+			}
+		}
+	}
+}
+
+void TutorialGame::HandleMultiplayerPickup() {
+	// This replaces/enhances your existing PickupObject() method
+	if (!playerObject || !multiplayerManager) return;
+
+	GameObject* nearbyObject = GetObjectInRange();
+
+	if (nearbyObject && nearbyObject == carryObject) {
+		// Check if we can pick up in multiplayer
+		if (multiplayerManager->IsMultiplayer() && !multiplayerManager->CanPickUpObject()) {
+			Debug::Print("Both players must be near object!", Vector2(5, 50), Debug::RED);
+			return;
+		}
+
+		// Proceed with normal pickup
+		heldObject = nearbyObject;
+		holdConstraint = new PositionConstraint(playerObject, heldObject, 3.0f);
+		world.AddConstraint(holdConstraint);
+
+		Debug::Print("Picked up object!", Vector2(5, 35));
+	}
 }

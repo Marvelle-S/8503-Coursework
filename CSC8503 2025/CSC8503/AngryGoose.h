@@ -63,7 +63,7 @@ namespace NCL {
             const float ANNOYING_DURATION = 6.0f;
             const float MIN_WANDER_TIME = 10.0f;
             const float MAX_WANDER_TIME = 25.0f;
-            const float DETECTION_RANGE = 90.0f;
+            const float DETECTION_RANGE = 35.0f;
             const float GRAB_RANGE = 10.0f;
             const float MOVEMENT_FORCE = 50.0f;
             const float PATH_UPDATE_INTERVAL = 0.5f;
