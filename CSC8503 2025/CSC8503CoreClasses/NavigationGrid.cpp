@@ -19,6 +19,7 @@ NavigationGrid::NavigationGrid()	{
 	gridWidth	= 0;
 	gridHeight	= 0;
 	allNodes	= nullptr;
+	worldOffset = Vector3(0, 0, 0);
 }
 
 NavigationGrid::NavigationGrid(const std::string&filename) : NavigationGrid() {

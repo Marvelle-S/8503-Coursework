@@ -49,6 +49,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	objectiveComplete = false;
 	playerYaw = 0.0f;
 	cameraOffset = Vector3(0, 10, 20);
+	subObjectiveManager = nullptr;
 
 	controller = new KeyboardMouseController(*Window::GetWindow()->GetKeyboard(), *Window::GetWindow()->GetMouse());
 
@@ -93,7 +94,8 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 }
 
 TutorialGame::~TutorialGame()	{
-	// delete navGrid;
+	delete navGrid;
+	delete subObjectiveManager;
 }
 
 void TutorialGame::UpdateGame(float dt) {
@@ -117,6 +119,8 @@ void TutorialGame::UpdateGame(float dt) {
 	UpdateObjective(dt);
 	UpdateCarryObjectDamage(dt);  // NEW: Check for object damage
 
+	UpdateSubObjectives(dt);
+
 	if (angryGoose) {
 		angryGoose->Update(dt);
 	}
@@ -126,16 +130,41 @@ void TutorialGame::UpdateGame(float dt) {
 	}
 
 	// Display objective info with timer
+	// MODIFY: Display objective info with NEW SCORE SYSTEM
 	if (!objectiveComplete) {
 		Debug::Print("OBJECTIVE: Deliver object to green zone", Vector2(5, 10));
-		Debug::Print("Deliveries: " + std::to_string(deliveryCount) + "/" + std::to_string(requiredDeliveries), Vector2(5, 15));
-		Debug::Print("Press E to Pick Up/Drop Object", Vector2(5, 20));
 
-		// NEW: Display timer
+		// NEW: Show score instead of deliveries
+		if (subObjectiveManager) {
+			int score = subObjectiveManager->GetCurrentScore();
+			float multiplier = subObjectiveManager->GetCurrentMultiplier();
+			int collectiblesLeft = subObjectiveManager->GetCollectiblesRemaining();
+
+			Debug::Print("Score: " + std::to_string(score), Vector2(5, 15));
+			Debug::Print("Deliveries: " + std::to_string(deliveryCount) + "/" + std::to_string(requiredDeliveries) + " (3pts each)", Vector2(5, 20));
+			Debug::Print("Collectibles: " + std::to_string(collectiblesLeft) + " remaining", Vector2(5, 25));
+
+			if (multiplier > 1.0f) {
+				Debug::Print("ACTIVE MULTIPLIER: x" + std::to_string((int)multiplier), Vector2(5, 30), Debug::YELLOW);
+			}
+
+			bool isHoldingObject = (heldObject != nullptr);
+
+			if (subObjectiveManager->HasActiveMultiplierZone() && !isHoldingObject) {
+				Debug::Print("Stand in BLUE zone and hold E to activate multiplier!", Vector2(5, 35), Debug::CYAN);
+			}
+		}
+		else {
+			Debug::Print("Deliveries: " + std::to_string(deliveryCount) + "/" + std::to_string(requiredDeliveries), Vector2(5, 15));
+		}
+
+		Debug::Print("Press E to Pick Up/Drop Object", Vector2(5, 40));
+
+		// Display timer
 		int minutes = (int)(gameTimer / 60.0f);
 		int seconds = (int)(gameTimer) % 60;
 		Debug::Print("Time: " + std::to_string(minutes) + ":" +
-			(seconds < 10 ? "0" : "") + std::to_string(seconds), Vector2(5, 25));
+			(seconds < 10 ? "0" : "") + std::to_string(seconds), Vector2(5, 45));
 
 		gameTimer -= dt;
 		if (gameTimer <= 0.0f) {
@@ -144,7 +173,13 @@ void TutorialGame::UpdateGame(float dt) {
 		}
 	}
 	else {
-		Debug::Print("OBJECTIVE COMPLETE!", Vector2(5, 10));
+		if (subObjectiveManager) {
+			int finalScore = subObjectiveManager->GetCurrentScore();
+			Debug::Print("OBJECTIVE COMPLETE! Final Score: " + std::to_string(finalScore), Vector2(5, 10));
+		}
+		else {
+			Debug::Print("OBJECTIVE COMPLETE!", Vector2(5, 10));
+		}
 	}
 
 	if (objectiveFailed) {
@@ -320,6 +355,7 @@ void TutorialGame::InitWorld() {
 
 	angryGoose = nullptr;
 	enemyCourier = nullptr;
+	subObjectiveManager = nullptr;
 
 	CreatedMixedGrid(15, 15, 3.5f, 3.5f);
 
@@ -348,6 +384,7 @@ void TutorialGame::InitLevel_01() {
 	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
 	playerObject = AddPlayerToWorld(Vector3(0, 5, 0));
 
+	InitSubObjectives();
 	InitialiseObjective();
 
 	angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(-20, 5, -20));
@@ -842,6 +879,11 @@ void TutorialGame::CheckObjectiveCompletion() {
 	if (distance < zoneRadius && heldObject == carryObject) {
 		deliveryCount++;
 
+		// NEW: Add score for delivery (3 points)
+		if (subObjectiveManager) {
+			subObjectiveManager->AddScore(3);
+		}
+
 		Debug::Print("DELIVERY COMPLETE! " + std::to_string(deliveryCount) + "/" +
 			std::to_string(requiredDeliveries), Vector2(5, 30));
 
@@ -1017,7 +1059,7 @@ void TutorialGame::UpdateCarryObjectDamage(float dt) {
 		carryObject->GetPhysicsObject()->SetAngularVelocity(Vector3(0, 0, 0));
 
 		carryObjectRespawning = true;
-		respawnTimer = 5.0f; // 1 second respawn delay
+		respawnTimer = 1.0f; // 1 second respawn delay
 
 		Debug::Print("OBJECT DAMAGED! RESPAWNING...", Vector2(5, 40));
 	}
@@ -1076,4 +1118,35 @@ GameObject* TutorialGame::AddEnemyCourierToWorld(const Vector3& position) {
 	world.AddGameObject(courier);
 
 	return courier;
+}
+
+void TutorialGame::InitSubObjectives() {
+	if (subObjectiveManager) {
+		delete subObjectiveManager;
+	}
+
+	subObjectiveManager = new SubObjectiveManager(&world, navGrid, playerObject);
+
+	// Cache mesh references for dynamic spawning
+	subObjectiveManager->SetMeshReferences(cubeMesh, glassMaterial);
+
+	// Spawn 3 moving obstacles (gray pillars that move in circles)
+	subObjectiveManager->SpawnMovingObstacles(3, cubeMesh, checkerMaterial);
+
+	// Spawn 10 collectible balls (yellow spheres)
+	subObjectiveManager->SpawnCollectibleBalls(10, sphereMesh, glassMaterial);
+}
+
+void TutorialGame::UpdateSubObjectives(float dt) {
+	if (!subObjectiveManager) return;
+
+	subObjectiveManager->Update(dt);
+
+	// Check if player is holding object
+	bool isHoldingObject = (heldObject != nullptr);
+
+	// Check interaction button (E key)
+	bool interactPressed = Window::GetKeyboard()->KeyDown(KeyCodes::E);
+
+	subObjectiveManager->CheckMultiplierInteraction(interactPressed, isHoldingObject);
 }

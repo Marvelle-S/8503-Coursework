@@ -1,6 +1,7 @@
 #pragma once
 #include "RenderObject.h"
 #include "StateGameObject.h"
+#include "SubObjectives.h"
 namespace NCL {
 	class Controller;
 
@@ -148,6 +149,10 @@ namespace NCL {
 
 			GameObject* AddAngryGooseToWorld(const Vector3& position);
 			GameObject* AddEnemyCourierToWorld(const Vector3& position);
+
+			SubObjectiveManager* subObjectiveManager;
+			void InitSubObjectives();
+			void UpdateSubObjectives(float dt);
 		};
 	}
 }

@@ -26,28 +26,34 @@ namespace NCL {
 				type = 0;
 				parent = nullptr;
 			}
-			~GridNode() {	}
+			~GridNode() {}
 		};
 
-		class NavigationGrid : public NavigationMap	{
+		class NavigationGrid : public NavigationMap {
 		public:
 			NavigationGrid();
-			NavigationGrid(const std::string&filename);
+			NavigationGrid(const std::string& filename);
+			NavigationGrid(const std::string& filename, const Vector3& worldOffset);
 			~NavigationGrid();
 
 			bool FindPath(const Vector3& from, const Vector3& to, NavigationPath& outPath) override;
-				
+
+			// Getters for grid dimensions
+			int GetNodeSize() const { return nodeSize; }
+			int GetGridWidth() const { return gridWidth; }
+			int GetGridHeight() const { return gridHeight; }
+			Vector3 GetWorldOffset() const { return worldOffset; }
+
 		protected:
 			bool		NodeInList(GridNode* n, std::vector<GridNode*>& list) const;
-			GridNode*	RemoveBestNode(std::vector<GridNode*>& list) const;
+			GridNode* RemoveBestNode(std::vector<GridNode*>& list) const;
 			float		Heuristic(GridNode* hNode, GridNode* endNode) const;
 			int nodeSize;
 			int gridWidth;
 			int gridHeight;
-			Vector3 worldOffset;
+			Vector3 worldOffset;  // NEW: Offset for grid positioning
 
 			GridNode* allNodes;
 		};
 	}
 }
-
