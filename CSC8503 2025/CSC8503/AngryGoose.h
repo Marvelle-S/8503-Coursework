@@ -22,6 +22,8 @@ namespace NCL {
             void SetDebugPathVisible(bool visible);
             bool IsDebugPathVisible() const { return showDebugPath; }
 
+            void ReleaseObject();
+
         protected:
             // State machine functions
             void WanderBehavior(float dt);
@@ -33,7 +35,7 @@ namespace NCL {
             Vector3 GetRandomWanderPoint();
             bool IsObjectNearby(GameObject* obj, float range);
             void GrabObject();
-            void ReleaseObject();
+            
 
             Vector3 GetLookAheadWaypoint();
 

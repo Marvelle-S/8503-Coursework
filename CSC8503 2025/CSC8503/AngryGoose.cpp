@@ -259,6 +259,9 @@ void AngryGoose::ReleaseObject() {
 }
 
 void AngryGoose::DrawDebugPath() {
+    if (!GetRenderObject()) {
+        return;
+    }
 
     if (!hasWaypoint || !IsValidPosition(currentWaypoint)) {
 		return;

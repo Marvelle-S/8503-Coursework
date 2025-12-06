@@ -210,6 +210,10 @@ void EnemyCourier::OnCollisionWithPlayer(GameObject* player) {
 
 // === DEBUG DRAWING ===
 void EnemyCourier::DrawDebugPath() {
+    if (!GetRenderObject()) {
+        return;
+    }
+
     Vector3 courierPos = GetTransform().GetPosition();
     if (hasWaypoint) {
         Debug::DrawLine(courierPos, currentWaypoint, Vector4(1, 0, 0, 1), 0.0f);

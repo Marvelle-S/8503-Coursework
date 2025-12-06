@@ -126,11 +126,11 @@ void TutorialGame::UpdateGame(float dt) {
 
 	UpdateSubObjectives(dt);
 
-	if (angryGoose) {
+	if (angryGoose && angryGoose->GetRenderObject()) {
 		angryGoose->Update(dt);
 	}
 
-	if (enemyCourier) {
+	if (enemyCourier && enemyCourier->GetRenderObject()) {
 		enemyCourier->Update(dt);
 	}
 
@@ -901,6 +901,9 @@ void TutorialGame::CheckObjectiveCompletion() {
 			std::to_string(requiredDeliveries), Vector2(5, 30));
 
 		DropObject();
+		if (angryGoose) {
+			angryGoose->ReleaseObject();
+		}
 		carryObject->GetTransform().SetPosition(Vector3(15, 5, 15));
 		carryObject->GetPhysicsObject()->SetLinearVelocity(Vector3(0, 0, 0));
 		carryObject->GetPhysicsObject()->SetAngularVelocity(Vector3(0, 0, 0));
@@ -1035,6 +1038,9 @@ void TutorialGame::UpdateCarryObjectDamage(float dt) {
 			// Drop if player was holding it
 			if (heldObject == carryObject) {
 				DropObject();
+			}
+			if (angryGoose) {
+				angryGoose->ReleaseObject();
 			}
 		}
 		return;
