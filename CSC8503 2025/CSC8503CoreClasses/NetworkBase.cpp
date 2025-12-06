@@ -11,7 +11,12 @@ NetworkBase::~NetworkBase()	{
 }
 
 void NetworkBase::Initialise() {
-	enet_initialize();
+	// Debugging hosting failure (again)
+	if (enet_initialize() != 0) {
+		std::cout << "Failed to initialize ENet!" << std::endl;
+		return;
+	}
+	std::cout << "ENet initialized successfully" << std::endl;
 }
 
 void NetworkBase::Destroy() {

@@ -53,10 +53,14 @@ int main() {
 		return -1;
 	}
 
-	// Initialize networking
+	// Setting up the  networking
 	NetworkBase::Initialise();
 
-	// Create temporary world and renderer for menu rendering
+	// Debugging hosting failure
+	std::cout << "NetworkBase::Initialise() called" << std::endl;
+
+
+	// Creating temporary world and renderer for menu rendering
 	GameWorld* menuWorld = new GameWorld();
 	PhysicsSystem* menuPhysics = new PhysicsSystem(*menuWorld);
 
@@ -73,8 +77,8 @@ int main() {
 	MultiplayerGameManager::GameMode selectedMode = MultiplayerGameManager::SINGLE_PLAYER;
 	std::string selectedIP = "";
 
-	std::cout << "=== MAIN MENU ===" << std::endl;
-	std::cout << "Use UP/DOWN arrows to navigate" << std::endl;
+	std::cout << "=== MAIN MENU Initialized===" << std::endl;
+	std::cout << "Use uop/down arrows to navigate" << std::endl;
 	std::cout << "Press ENTER to select" << std::endl;
 
 	w->GetTimer().GetTimeDeltaSeconds(); // Reset timer

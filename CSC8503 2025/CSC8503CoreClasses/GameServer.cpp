@@ -23,16 +23,39 @@ void GameServer::Shutdown() {
 }
 
 bool GameServer::Initialise() {
+	// Debugging hosting failure (again again)
+
+	std::cout << "GameServer::Initialise() - Starting..." << std::endl;
+	std::cout << "Port: " << port << std::endl;
+	std::cout << "Max clients: " << clientMax << std::endl;
+
 	ENetAddress address;
 	address.host = ENET_HOST_ANY;
 	address.port = port;
 
+	std::cout << "Calling enet_host_create..." << std::endl;
 	netHandle = enet_host_create(&address, clientMax, 1, 0, 0);
 
-	if (!netHandle) {
-		std::cout << __FUNCTION__ <<"Failed to create ENet server host!" << std::endl;
-		return false;
+	if (netHandle == nullptr) {
+		std::cout << __FUNCTION__ << "Failed to create ENet server host (NULL)!" << std::endl;
+
+		// Try to get more info about why it failed
+		std::cout << "Trying alternative port 12345..." << std::endl;
+		address.port = 12345;
+		netHandle = enet_host_create(&address, clientMax, 1, 0, 0);
+
+		if (netHandle == nullptr) {
+			std::cout << "Alternative port also failed - likely ENet not initialized" << std::endl;
+			return false;
+		}
+		else {
+			std::cout << "SUCCESS on port 12345!" << std::endl;
+			port = 12345;
+			return true;
+		}
 	}
+
+	std::cout << "Server initialized successfully!" << std::endl;
 	return true;
 }
 
