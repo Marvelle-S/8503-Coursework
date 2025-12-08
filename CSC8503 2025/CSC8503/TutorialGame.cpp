@@ -1281,3 +1281,31 @@ void TutorialGame::HandleMultiplayerPickup() {
 void TutorialGame::LoadMap() {
 	MapData::AddMapToWorld(this);
 }
+
+// Pain
+
+GameObject* TutorialGame::AddRotatedCubeToWorld(const Vector3& position, Vector3 dimensions, const Quaternion& orientation, float inverseMass) {
+	GameObject* cube = new GameObject();
+
+	// Use OBBVolume for rotated objects
+	OBBVolume* volume = new OBBVolume(dimensions);
+	cube->SetBoundingVolume(volume);
+
+	cube->GetTransform()
+		.SetPosition(position)
+		.SetScale(dimensions * 2.0f)
+		.SetOrientation(orientation);
+
+	cube->SetRenderObject(new RenderObject(cube->GetTransform(), cubeMesh, checkerMaterial));
+	cube->SetPhysicsObject(new PhysicsObject(cube->GetTransform(), cube->GetBoundingVolume()));
+
+	cube->GetPhysicsObject()->SetInverseMass(inverseMass);
+	cube->GetPhysicsObject()->InitCubeInertia();
+
+	// Update broadphase AABB
+	cube->UpdateBroadphaseAABB();
+
+	world.AddGameObject(cube);
+
+	return cube;
+}

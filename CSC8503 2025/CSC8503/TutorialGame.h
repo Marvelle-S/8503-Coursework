@@ -38,6 +38,8 @@ namespace NCL {
 			void InitLevel_01();
 			void LoadMap();
 
+			GameObject* AddRotatedCubeToWorld(const Vector3& position, Vector3 dimensions, const Quaternion& orientation, float inverseMass);
+
 			GameObject* AddFloorToWorld(const NCL::Maths::Vector3& position);
 			GameObject* AddSphereToWorld(const NCL::Maths::Vector3& position, float radius, float inverseMass = 10.0f);
 			GameObject* AddCubeToWorld(const NCL::Maths::Vector3& position, NCL::Maths::Vector3 dimensions, float inverseMass = 10.0f);

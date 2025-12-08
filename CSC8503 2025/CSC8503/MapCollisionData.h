@@ -7,7 +7,7 @@ using namespace CSC8503;
 namespace MapData {
     void AddMapToWorld(TutorialGame* game) {
         // FLOOOR
-        GameObject* obj_0 = game->AddCubeToWorld(Vector3(18.73328f, -0.5f, 47.5027f), Vector3(51.0f, 49.99999f, 0.4999999f), 0.0f);
+        GameObject* obj_0 = game->AddCubeToWorld(Vector3(18.73328f, -0.5f, 47.5027f), Vector3(51.0f, 0.4999999f, 49.99999f), 0.0f);
         // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
         // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
         obj_0->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
