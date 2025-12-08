@@ -36,6 +36,11 @@ namespace NCL {
 
 			void InitWorld();
 			void InitLevel_01();
+			void LoadMap();
+
+			GameObject* AddFloorToWorld(const NCL::Maths::Vector3& position);
+			GameObject* AddSphereToWorld(const NCL::Maths::Vector3& position, float radius, float inverseMass = 10.0f);
+			GameObject* AddCubeToWorld(const NCL::Maths::Vector3& position, NCL::Maths::Vector3 dimensions, float inverseMass = 10.0f);
 
 		protected:
 			void InitCamera();
@@ -58,10 +63,6 @@ namespace NCL {
 			void DebugObjectMovement();
 			void LockedObjectMovement();
 			void BridgeConstraintTest();
-
-			GameObject* AddFloorToWorld(const NCL::Maths::Vector3& position);
-			GameObject* AddSphereToWorld(const NCL::Maths::Vector3& position, float radius, float inverseMass = 10.0f);
-			GameObject* AddCubeToWorld(const NCL::Maths::Vector3& position, NCL::Maths::Vector3 dimensions, float inverseMass = 10.0f);
 
 			GameObject* AddPlayerToWorld(const NCL::Maths::Vector3& position);
 			GameObject* AddEnemyToWorld(const NCL::Maths::Vector3& position);

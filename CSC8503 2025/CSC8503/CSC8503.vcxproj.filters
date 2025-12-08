@@ -63,6 +63,9 @@
     <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MainMenuState.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MapCollisionData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MultiplayerGameManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>

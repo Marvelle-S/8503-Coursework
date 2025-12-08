@@ -112,6 +112,32 @@ bool MultiplayerGameManager::InitializeAsClient(const std::string& ipAddress, in
         isConnected = false;
         return false;
     }
+    std::cout << "Waiting for connection confirmation..." << std::endl;
+
+    bool connectionConfirmed = false;
+    float timeout = 5.0f; // 5 second timeout
+    float elapsed = 0.0f;
+
+    while (elapsed < timeout && !connectionConfirmed) {
+        client->UpdateClient();
+
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        elapsed += 0.1f;
+
+        // Enough time has passed -> just connect
+        if (elapsed > 1.0f) {
+            connectionConfirmed = true;
+        }
+    }
+
+    if (!connectionConfirmed) {
+        std::cout << "Connection timeout - server may not be available" << std::endl;
+        delete client;
+        client = nullptr;
+        gameMode = SINGLE_PLAYER;
+        isConnected = false;
+        return false;
+    }
 
     // Register packet handlers
     client->RegisterPacketHandler(BasicNetworkMessages::Delta_State, this);

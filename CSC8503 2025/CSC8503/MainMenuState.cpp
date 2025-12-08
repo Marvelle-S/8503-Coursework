@@ -11,6 +11,8 @@ MainMenuState::MainMenuState() {
     enteringIP = false;
     ipAddress = "127.0.0.1";
     cursorPosition = 0;
+    ipEntryTimer = 0.0f;
+    ipConfirmed = false;
 
     normalColor = Vector4(0.0f, 0.0f, 0.0f, 1.0f);      // Black
     selectedColor = Vector4(1.0f, 0.0f, 0.0f, 1.0f);    // Red
@@ -59,6 +61,8 @@ void MainMenuState::HandleInput() {
     if (window->GetKeyboard()->KeyPressed(KeyCodes::RETURN)) {
         if (selectedOption == JOIN_GAME) {
             enteringIP = true;
+            ipEntryTimer = 0.0f; // Reset timer when entering IP mode
+            ipConfirmed = false; // Reset confirmation flag
         }
         else if (selectedOption == EXIT) {
             // Game will handle exit
@@ -109,7 +113,7 @@ void MainMenuState::UpdateIPInput() {
 
 void MainMenuState::RenderMenu() {
     // Menu title
-    Debug::Print("Welcome to the GAME MENU!", Vector2(35.0f, 20.0f), Vector4(0.0f, 0.0f, 0.0f, 1.0f));
+    Debug::Print("COOPERATIVE GAME MENU", Vector2(35.0f, 20.0f), Vector4(0.0f, 0.0f, 0.0f, 1.0f));
 
     // Menu options
     std::string options[NUM_OPTIONS] = {
@@ -135,6 +139,16 @@ void MainMenuState::RenderMenu() {
     if (enteringIP) {
         Debug::Print("Enter IP Address:", Vector2(30.0f, 65.0f), Vector4(0.0f, 0.0f, 0.0f, 1.0f));
         Debug::Print(ipAddress + "_", Vector2(30.0f, 72.0f), Vector4(0.0f, 0.0f, 1.0f, 1.0f));
-        Debug::Print("Press ENTER to confirm, ESC to cancel", Vector2(25.0f, 80.0f), Vector4(0.5f, 0.5f, 0.5f, 1.0f));
+
+        // Show different message based on timer
+        if (ipEntryTimer < 1.0f) {
+            float remaining = 1.0f - ipEntryTimer;
+            Debug::Print("Please wait " + std::to_string((int)remaining + 1) + " seconds...",
+                Vector2(25.0f, 80.0f), Vector4(1.0f, 0.5f, 0.0f, 1.0f));
+        }
+        else {
+            Debug::Print("Press ENTER to confirm, ESC to cancel",
+                Vector2(25.0f, 80.0f), Vector4(0.5f, 0.5f, 0.5f, 1.0f));
+        }
     }
 }

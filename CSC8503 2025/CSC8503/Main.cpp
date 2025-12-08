@@ -95,8 +95,8 @@ int main() {
 		menuRenderer->Render();
 		Debug::UpdateRenderables(dt);
 
-		// Check for menu selection
-		if (w->GetKeyboard()->KeyPressed(KeyCodes::RETURN)) {
+		// Check for menu selection - ONLY process if not currently entering IP
+		if (w->GetKeyboard()->KeyPressed(KeyCodes::RETURN) && !mainMenu->IsEnteringIP()) {
 			MainMenuState::MenuOption option = mainMenu->GetSelectedOption();
 
 			switch (option) {
@@ -115,13 +115,17 @@ int main() {
 				break;
 
 			case MainMenuState::JOIN_GAME:
-				selectedIP = mainMenu->GetEnteredIP();
-				if (!selectedIP.empty()) {
-					selectedMode = MultiplayerGameManager::MULTIPLAYER_CLIENT;
-					gameStarted = true;
-					inMenu = false;
-					std::cout << "Connecting to " << selectedIP << "..." << std::endl;
+				// NEW: Only proceed if IP has been confirmed
+				if (mainMenu->IsIPConfirmed()) {
+					selectedIP = mainMenu->GetEnteredIP();
+					if (!selectedIP.empty()) {
+						selectedMode = MultiplayerGameManager::MULTIPLAYER_CLIENT;
+						gameStarted = true;
+						inMenu = false;
+						std::cout << "Connecting to " << selectedIP << "..." << std::endl;
+					}
 				}
+				// If IP not confirmed, this just opens the IP entry screen (handled by mainMenu->OnUpdate)
 				break;
 
 			case MainMenuState::EXIT:

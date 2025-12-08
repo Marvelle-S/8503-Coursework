@@ -1,6 +1,6 @@
 #pragma once
 #include "PushdownState.h"
-#include "Vector.h"  // ADD THIS LINE - includes the actual Vector definitions
+#include "Vector.h"
 #include <string>
 
 namespace NCL {
@@ -24,6 +24,8 @@ namespace NCL {
 
             MenuOption GetSelectedOption() const { return selectedOption; }
             std::string GetEnteredIP() const { return ipAddress; }
+            bool IsIPConfirmed() const { return ipConfirmed; }
+            bool IsEnteringIP() const { return enteringIP; }
 
         protected:
             void HandleInput();
@@ -34,6 +36,8 @@ namespace NCL {
             bool enteringIP;
             std::string ipAddress;
             int cursorPosition;
+            float ipEntryTimer;
+            bool ipConfirmed;
 
             // Colors for rendering
             Maths::Vector4 normalColor;

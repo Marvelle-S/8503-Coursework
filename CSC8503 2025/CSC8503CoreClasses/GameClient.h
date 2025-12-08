@@ -17,8 +17,11 @@ namespace NCL {
 			void SendPacket(GamePacket&  payload);
 
 			void UpdateClient();
+
+			bool IsConnected() const { return isConnected; }
 		protected:	
 			_ENetPeer*	netPeer;
+			bool isConnected = false;
 		};
 	}
 }

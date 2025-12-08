@@ -18,7 +18,24 @@ bool GameClient::Connect(uint8_t a, uint8_t b, uint8_t c, uint8_t d, int portNum
 
 	netPeer = enet_host_connect(netHandle, &address, 2, 0);
 
-	return netPeer != nullptr;
+	if (netPeer == nullptr) {
+		return false;
+	}
+
+	// Wait for connection event (with timeout)
+	ENetEvent event;
+	if (enet_host_service(netHandle, &event, 3000) > 0 &&
+		event.type == ENET_EVENT_TYPE_CONNECT) {
+		std::cout << "Connection to server succeeded!" << std::endl;
+		isConnected = true;
+		return true;
+	}
+
+	std::cout << "Connection to server failed!" << std::endl;
+	enet_peer_reset(netPeer);
+	netPeer = nullptr;
+	isConnected = false;
+	return false;
 }
 
 void GameClient::UpdateClient() {

@@ -5,6 +5,7 @@
 #include "RenderObject.h"
 #include "TextureLoader.h"
 #include "StateGameObject.h"
+#include "MapCollisionData.h"
 
 #include "PositionConstraint.h"
 #include "OrientationConstraint.h"
@@ -387,7 +388,10 @@ void TutorialGame::InitLevel_01() {
 	angryGoose = nullptr;
 	enemyCourier = nullptr;
 
-	AddFloorToWorld(Vector3(0, -2.85, 0));
+	LoadMap();
+
+	// AddFloorToWorld(Vector3(0, -2.85, 0));
+	
 	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
 	playerObject = AddPlayerToWorld(Vector3(0, 5, 0));
 
@@ -1272,4 +1276,8 @@ void TutorialGame::HandleMultiplayerPickup() {
 
 		Debug::Print("Picked up object!", Vector2(5, 35));
 	}
+}
+
+void TutorialGame::LoadMap() {
+	MapData::AddMapToWorld(this);
 }
