@@ -746,7 +746,7 @@ void TutorialGame::LockedObjectMovement() {
 
 	// Turn left
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::LEFT)) {
-		float turnSpeed = 0.5f;
+		float turnSpeed = 0.25f;
 		currentYaw += turnSpeed;
 		Quaternion newRot = Quaternion::EulerAnglesToQuaternion(0, currentYaw, 0);
 		controlObject->GetTransform().SetOrientation(newRot);

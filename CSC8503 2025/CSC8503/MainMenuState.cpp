@@ -81,7 +81,8 @@ void MainMenuState::UpdateIPInput() {
     }
 
     // Allow Enter to confirm IP
-    if (window->GetKeyboard()->KeyPressed(KeyCodes::RETURN)) {
+    if (window->GetKeyboard()->KeyPressed(KeyCodes::RETURN) && ipEntryTimer >= 1.0f) {
+		ipConfirmed = true;
         enteringIP = false;
     }
 
@@ -137,6 +138,7 @@ void MainMenuState::RenderMenu() {
 
     // Display IP input if entering
     if (enteringIP) {
+        ipEntryTimer += 0.001f;
         Debug::Print("Enter IP Address:", Vector2(30.0f, 65.0f), Vector4(0.0f, 0.0f, 0.0f, 1.0f));
         Debug::Print(ipAddress + "_", Vector2(30.0f, 72.0f), Vector4(0.0f, 0.0f, 1.0f, 1.0f));
 

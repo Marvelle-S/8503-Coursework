@@ -115,7 +115,6 @@ int main() {
 				break;
 
 			case MainMenuState::JOIN_GAME:
-				// NEW: Only proceed if IP has been confirmed
 				if (mainMenu->IsIPConfirmed()) {
 					selectedIP = mainMenu->GetEnteredIP();
 					if (!selectedIP.empty()) {
