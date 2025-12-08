@@ -392,7 +392,7 @@ void TutorialGame::InitLevel_01() {
 
 	// AddFloorToWorld(Vector3(0, -2.85, 0));
 	
-	testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
+	//testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
 	playerObject = AddPlayerToWorld(Vector3(0, 5, 0));
 
 	InitSubObjectives();
@@ -404,8 +404,8 @@ void TutorialGame::InitLevel_01() {
 		multiplayerManager->UpdateCarryObjectWeight();
 	}
 
-	angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(-20, 5, -20));
-	enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(30, 5, 30));
+	// angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(-20, 5, -20));
+	// enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(30, 5, 30));
 }
 
 /*

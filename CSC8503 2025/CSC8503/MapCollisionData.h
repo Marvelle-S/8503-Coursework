@@ -1,472 +1,692 @@
-// Auto-generated map collision data
-// Generated from Unity Editor
-#pragma once
 #include "TutorialGame.h"
+#include "Quaternion.h"  // NCL::Maths::Quaternion
 
 using namespace NCL;
 using namespace CSC8503;
 
 namespace MapData {
-
-    // Total collision objects: 114
-
     void AddMapToWorld(TutorialGame* game) {
-        // Static map collision objects
-
-        // ProjectLevel
-        game->AddCubeToWorld(Vector3(0.0f, -1.36000001f, -12.6199999f), Vector3(0.349999994f, 0.349999994f, 0.349999994f), 0.0f);
-
         // FLOOOR
-        game->AddCubeToWorld(Vector3(13.1132956f, -1.71000004f, -29.4881096f), Vector3(35.7000046f, 34.9999847f, 0.349999845f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_0 = game->AddCubeToWorld(Vector3(18.73328f, -0.5f, 47.5027f), Vector3(51.0f, 49.99999f, 0.4999999f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_0->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelObjects
-        game->AddCubeToWorld(Vector3(9.09999943f, -1.36000001f, -10.5200005f), Vector3(0.699999988f, 0.699999988f, 0.699999988f), 0.0f);
-        // Rotation: (-0.700930417f, 0.0932551548f, 0.0932551473f, 0.700930476f)
+        GameObject* obj_1 = game->AddCubeToWorld(Vector3(13.0f, 0.0f, 74.6f), Vector3(1.0f, 1.0f, 1.0f), 0.0f);
+        // Unity rotation: (-0.7, 0.1, 0.1, 0.7)
+        // Converted rotation: (0.700930, -0.093255, -0.093255, -0.700930)
+        obj_1->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7009304f, -0.0932552f, -0.0932552f, -0.7009304f));
 
         // LevelObjects.001
-        game->AddCubeToWorld(Vector3(-0.699999988f, -1.36000001f, -29.4199982f), Vector3(1.46628976f, 0.770000041f, 0.7700001f), 0.0f);
-        // Rotation: (-0.649183631f, -0.280286729f, -0.280286759f, 0.649183571f)
+        GameObject* obj_2 = game->AddCubeToWorld(Vector3(-1.0f, 0.0f, 47.6f), Vector3(2.094699f, 1.1f, 1.1f), 0.0f);
+        // Unity rotation: (-0.6, -0.3, -0.3, 0.6)
+        // Converted rotation: (-0.649184, -0.280287, -0.280287, 0.649184)
+        obj_2->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.6491836f, -0.2802867f, -0.2802867f, 0.6491836f));
 
         // LevelObjects.002
-        game->AddCubeToWorld(Vector3(32.8999977f, -1.36000001f, -18.9200001f), Vector3(2.53268242f, 2.29277182f, 2.22399569f), 0.0f);
-        // Rotation: (0.316153973f, 0.647052288f, 0.62710762f, -0.296826571f)
+        GameObject* obj_3 = game->AddCubeToWorld(Vector3(47.0f, 0.0f, 62.6f), Vector3(3.618118f, 3.275389f, 3.177137f), 0.0f);
+        // Unity rotation: (0.3, 0.6, 0.6, -0.3)
+        // Converted rotation: (-0.316154, -0.647052, -0.627108, 0.296827)
+        obj_3->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.3161539f, -0.6470518f, -0.6271079f, 0.2968271f));
 
         // LevelObjects.003
-        game->AddCubeToWorld(Vector3(28.6999989f, -1.36000001f, -35.0200005f), Vector3(3.42179418f, 1.5687387f, 0.909999847f), 0.0f);
-        // Rotation: (-0.693144381f, -0.0861270726f, -0.0907918215f, 0.70985198f)
+        GameObject* obj_4 = game->AddCubeToWorld(Vector3(41.0f, 0.0f, 39.6f), Vector3(4.888278f, 2.241055f, 1.3f), 0.0f);
+        // Unity rotation: (-0.7, -0.1, -0.1, 0.7)
+        // Converted rotation: (-0.693145, -0.086127, -0.090792, 0.709852)
+        obj_4->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.6931447f, -0.0861271f, -0.0907916f, 0.7098517f));
 
         // LevelObjects.004
-        game->AddCubeToWorld(Vector3(6.29999971f, -1.36000001f, -40.6199989f), Vector3(2.63215041f, 1.10940635f, 1.46463406f), 0.0f);
-        // Rotation: (-0.698763549f, -0.108302608f, -0.108302601f, 0.698763669f)
+        GameObject* obj_5 = game->AddCubeToWorld(Vector3(9.0f, 0.0f, 31.6f), Vector3(3.760215f, 1.584866f, 2.092334f), 0.0f);
+        // Unity rotation: (-0.7, -0.1, -0.1, 0.7)
+        // Converted rotation: (-0.698764, -0.108303, -0.108303, 0.698764)
+        obj_5->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.6987636f, -0.1083026f, -0.1083026f, 0.6987636f));
 
         // LevelObjects.005
-        game->AddCubeToWorld(Vector3(22.3999996f, -1.36000001f, -54.6199989f), Vector3(2.79999971f, 1.13218415f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_6 = game->AddCubeToWorld(Vector3(32.0f, 0.0f, 11.6f), Vector3(4.0f, 1.617406f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_6->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelObjects.006
-        game->AddCubeToWorld(Vector3(45.5f, -1.36000001f, -31.5200005f), Vector3(1.39999998f, 1.39999938f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_7 = game->AddCubeToWorld(Vector3(65.0f, 0.0f, 44.6f), Vector3(2.0f, 2.0f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_7->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelObjects.007
-        game->AddCubeToWorld(Vector3(8.39999962f, -1.36000001f, -12.6199999f), Vector3(1.04999983f, 1.04999983f, 1.04999995f), 0.0f);
-        // Rotation: (-0.693579555f, -0.137649432f, -0.137649432f, 0.693579614f)
+        GameObject* obj_8 = game->AddCubeToWorld(Vector3(12.0f, 0.0f, 71.6f), Vector3(1.5f, 1.5f, 1.5f), 0.0f);
+        // Unity rotation: (-0.7, -0.1, -0.1, 0.7)
+        // Converted rotation: (-0.693580, -0.137650, -0.137650, 0.693580)
+        obj_8->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.6935796f, -0.1376496f, -0.1376496f, 0.6935796f));
 
         // LevelObjects.008
-        game->AddCubeToWorld(Vector3(-5.97328758f, -1.36000001f, -13.7333546f), Vector3(0.700000644f, 0.700000763f, 0.700000584f), 0.0f);
-        // Rotation: (-0.412367642f, 0.574415267f, 0.574415565f, 0.412367433f)
+        GameObject* obj_9 = game->AddCubeToWorld(Vector3(-8.533268f, 0.0f, 70.00949f), Vector3(1.0f, 1.0f, 1.0f), 0.0f);
+        // Unity rotation: (-0.4, 0.6, 0.6, 0.4)
+        // Converted rotation: (0.412368, -0.574415, -0.574415, -0.412368)
+        obj_9->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.4123675f, -0.5744154f, -0.5744154f, -0.4123675f));
 
         // LevelObjects.009
-        game->AddCubeToWorld(Vector3(-8.02671242f, -1.36000001f, -12.9066458f), Vector3(1.04999995f, 1.05000019f, 1.05000007f), 0.0f);
-        // Rotation: (-0.575507522f, 0.410841942f, 0.410841882f, 0.575507581f)
+        GameObject* obj_10 = game->AddCubeToWorld(Vector3(-11.46673f, 0.0f, 71.19051f), Vector3(1.5f, 1.5f, 1.5f), 0.0f);
+        // Unity rotation: (-0.6, 0.4, 0.4, 0.6)
+        // Converted rotation: (0.575508, -0.410842, -0.410842, -0.575508)
+        obj_10->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5755075f, -0.4108419f, -0.4108419f, -0.5755075f));
 
         // LevelObjects.010
-        game->AddCubeToWorld(Vector3(-7.69999981f, -1.36000001f, -9.11999989f), Vector3(1.68000031f, 1.68000019f, 1.68000019f), 0.0f);
-        // Rotation: (-0.459675312f, 0.537306905f, 0.537306488f, 0.45967561f)
+        GameObject* obj_11 = game->AddCubeToWorld(Vector3(-11.0f, 0.0f, 76.6f), Vector3(2.4f, 2.4f, 2.4f), 0.0f);
+        // Unity rotation: (-0.5, 0.5, 0.5, 0.5)
+        // Converted rotation: (0.459675, -0.537307, -0.537307, -0.459675)
+        obj_11->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.4596754f, -0.5373067f, -0.5373067f, -0.4596754f));
 
         // LevelObjects.011
-        game->AddCubeToWorld(Vector3(-8.39999962f, -1.36000001f, 1.38000011f), Vector3(0.699999988f, 0.699999988f, 0.699999988f), 0.0f);
-        // Rotation: (-0.700930417f, 0.0932551548f, 0.0932551473f, 0.700930476f)
+        GameObject* obj_12 = game->AddCubeToWorld(Vector3(-12.0f, 0.0f, 91.6f), Vector3(1.0f, 1.0f, 1.0f), 0.0f);
+        // Unity rotation: (-0.7, 0.1, 0.1, 0.7)
+        // Converted rotation: (0.700930, -0.093255, -0.093255, -0.700930)
+        obj_12->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7009304f, -0.0932552f, -0.0932552f, -0.7009304f));
 
         // LevelObjects.012
-        game->AddCubeToWorld(Vector3(-18.1999989f, -1.36000001f, -10.5200005f), Vector3(1.33299065f, 0.700000048f, 0.700000107f), 0.0f);
-        // Rotation: (-0.649183631f, -0.280286729f, -0.280286759f, 0.649183571f)
+        GameObject* obj_13 = game->AddCubeToWorld(Vector3(-26.0f, 0.0f, 74.6f), Vector3(1.904272f, 1.0f, 1.0f), 0.0f);
+        // Unity rotation: (-0.6, -0.3, -0.3, 0.6)
+        // Converted rotation: (-0.649184, -0.280287, -0.280287, 0.649184)
+        obj_13->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.6491836f, -0.2802867f, -0.2802867f, 0.6491836f));
 
         // LevelObjects.013
-        game->AddCubeToWorld(Vector3(-18.1999989f, -1.36000001f, -7.71999979f), Vector3(1.33299017f, 0.69999975f, 0.699999988f), 0.0f);
-        // Rotation: (-0.705077052f, 0.0535378121f, 0.0535378084f, 0.705077112f)
+        GameObject* obj_14 = game->AddCubeToWorld(Vector3(-26.0f, 0.0f, 78.6f), Vector3(1.904272f, 1.0f, 1.0f), 0.0f);
+        // Unity rotation: (-0.7, 0.1, 0.1, 0.7)
+        // Converted rotation: (0.705077, -0.053538, -0.053538, -0.705077)
+        obj_14->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7050771f, -0.0535378f, -0.0535378f, -0.7050771f));
 
         // LevelObjects.014
-        game->AddCubeToWorld(Vector3(44.0999985f, -1.36000001f, -8.42000008f), Vector3(1.332991f, 0.700000107f, 0.699999988f), 0.0f);
-        // Rotation: (0.282666862f, 0.648150802f, 0.648150802f, -0.282666862f)
+        GameObject* obj_15 = game->AddCubeToWorld(Vector3(63.0f, 0.0f, 77.6f), Vector3(1.904272f, 1.0f, 1.0f), 0.0f);
+        // Unity rotation: (0.3, 0.6, 0.6, -0.3)
+        // Converted rotation: (-0.282667, -0.648151, -0.648151, 0.282667)
+        obj_15->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.2826669f, -0.6481508f, -0.6481508f, 0.2826669f));
 
         // LevelObjects.015
-        game->AddCubeToWorld(Vector3(32.2000008f, -1.36000001f, -49.0199966f), Vector3(1.33299065f, 1.20672143f, 1.17052352f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_16 = game->AddCubeToWorld(Vector3(46.0f, 0.0f, 19.6f), Vector3(1.904272f, 1.723888f, 1.672177f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_16->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelObjects.016
-        game->AddCubeToWorld(Vector3(27.2999992f, -1.36000001f, -8.42000008f), Vector3(1.33299088f, 1.20672238f, 1.17052412f), 0.0f);
-        // Rotation: (-0.612372458f, 0.353553414f, 0.353553385f, 0.612372458f)
+        GameObject* obj_17 = game->AddCubeToWorld(Vector3(39.0f, 0.0f, 77.6f), Vector3(1.904273f, 1.723889f, 1.672178f), 0.0f);
+        // Unity rotation: (-0.6, 0.4, 0.4, 0.6)
+        // Converted rotation: (0.612372, -0.353553, -0.353553, -0.612372)
+        obj_17->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.6123724f, -0.3535534f, -0.3535534f, -0.6123724f));
 
         // LevelObjects.017
-        game->AddCubeToWorld(Vector3(15.3999996f, -1.36000001f, -9.11999989f), Vector3(1.86618698f, 1.68941081f, 1.63873374f), 0.0f);
-        // Rotation: (-0.674379826f, -0.212631047f, -0.212631047f, 0.674379706f)
+        GameObject* obj_18 = game->AddCubeToWorld(Vector3(22.0f, 0.0f, 76.6f), Vector3(2.665981f, 2.413444f, 2.341048f), 0.0f);
+        // Unity rotation: (-0.7, -0.2, -0.2, 0.7)
+        // Converted rotation: (-0.674380, -0.212631, -0.212631, 0.674380)
+        obj_18->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.6743797f, -0.2126312f, -0.2126312f, 0.6743797f));
 
         // LevelObjects.018
-        game->AddCubeToWorld(Vector3(-1.39999998f, -1.36000001f, -45.5199966f), Vector3(1.33299065f, 1.20672143f, 1.17052352f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_19 = game->AddCubeToWorld(Vector3(-2.0f, 0.0f, 24.6f), Vector3(1.904272f, 1.723888f, 1.672177f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_19->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelObjects.019
-        game->AddCubeToWorld(Vector3(11.8999996f, -1.36000001f, -23.8199997f), Vector3(1.31607485f, 3.01003218f, 0.700000107f), 0.0f);
-        // Rotation: (0.469004393f, 0.529183149f, 0.529183567f, -0.469004065f)
+        GameObject* obj_20 = game->AddCubeToWorld(Vector3(17.0f, 0.0f, 55.6f), Vector3(1.880107f, 4.300046f, 1.0f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.469004, -0.529183, -0.529183, 0.469004)
+        obj_20->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.4690041f, -0.5291834f, -0.5291834f, 0.4690041f));
 
         // LevelObjects.020
-        game->AddCubeToWorld(Vector3(-11.8999996f, -1.36000001f, -25.2199993f), Vector3(2.6321497f, 1.10940576f, 1.46463335f), 0.0f);
-        // Rotation: (-0.611467957f, 0.355115384f, 0.355115384f, 0.611467957f)
+        GameObject* obj_21 = game->AddCubeToWorld(Vector3(-17.0f, 0.0f, 53.6f), Vector3(3.760214f, 1.584866f, 2.092334f), 0.0f);
+        // Unity rotation: (-0.6, 0.4, 0.4, 0.6)
+        // Converted rotation: (0.611468, -0.355115, -0.355115, -0.611468)
+        obj_21->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.6114679f, -0.3551154f, -0.3551154f, -0.6114679f));
 
         // LevelObjects.021
-        game->AddCubeToWorld(Vector3(32.8999977f, -1.36000001f, -8.42000008f), Vector3(1.39999998f, 1.39999938f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_22 = game->AddCubeToWorld(Vector3(47.0f, 0.0f, 77.6f), Vector3(2.0f, 2.0f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_22->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelObjects.022
-        game->AddCubeToWorld(Vector3(-17.5f, -1.36000001f, -35.0200005f), Vector3(1.39999998f, 1.39999938f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_23 = game->AddCubeToWorld(Vector3(-25.0f, 0.0f, 39.6f), Vector3(2.0f, 2.0f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_23->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelObjects.023
-        game->AddCubeToWorld(Vector3(-10.5f, -1.36000001f, -46.9199982f), Vector3(1.33299065f, 0.700000048f, 0.700000107f), 0.0f);
-        // Rotation: (-0.649183631f, -0.280286729f, -0.280286759f, 0.649183571f)
+        GameObject* obj_24 = game->AddCubeToWorld(Vector3(-15.0f, 0.0f, 22.6f), Vector3(1.904272f, 1.0f, 1.0f), 0.0f);
+        // Unity rotation: (-0.6, -0.3, -0.3, 0.6)
+        // Converted rotation: (-0.649184, -0.280287, -0.280287, 0.649184)
+        obj_24->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.6491836f, -0.2802867f, -0.2802867f, 0.6491836f));
 
         // LevelObjects.024
-        game->AddCubeToWorld(Vector3(-10.5f, -1.36000001f, -44.1199989f), Vector3(1.33299017f, 0.69999975f, 0.699999988f), 0.0f);
-        // Rotation: (-0.705077052f, 0.0535378121f, 0.0535378084f, 0.705077112f)
+        GameObject* obj_25 = game->AddCubeToWorld(Vector3(-15.0f, 0.0f, 26.6f), Vector3(1.904272f, 1.0f, 1.0f), 0.0f);
+        // Unity rotation: (-0.7, 0.1, 0.1, 0.7)
+        // Converted rotation: (0.705077, -0.053538, -0.053538, -0.705077)
+        obj_25->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7050771f, -0.0535378f, -0.0535378f, -0.7050771f));
 
         // LevelObjects.025
-        game->AddCubeToWorld(Vector3(17.6595154f, -1.41082168f, -44.523922f), Vector3(1.33299053f, 0.700000107f, 0.700000226f), 0.0f);
-        // Rotation: (-0.535664439f, -0.476961643f, -0.474744916f, 0.510086715f)
+        GameObject* obj_26 = game->AddCubeToWorld(Vector3(25.22788f, -0.0726024f, 26.02296f), Vector3(1.904272f, 1.0f, 1.0f), 0.0f);
+        // Unity rotation: (-0.5, -0.5, -0.5, 0.5)
+        // Converted rotation: (-0.535666, -0.476961, -0.474746, 0.510086)
+        obj_26->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5356655f, -0.4769609f, -0.4747455f, 0.5100858f));
 
         // LevelObjects.026
-        game->AddCubeToWorld(Vector3(15.9404831f, -1.30917835f, -42.3160744f), Vector3(1.33299065f, 0.700000107f, 0.699999988f), 0.0f);
-        // Rotation: (-0.695969641f, -0.173364118f, -0.183289707f, 0.672291636f)
+        GameObject* obj_27 = game->AddCubeToWorld(Vector3(22.77212f, 0.0726024f, 29.17704f), Vector3(1.904273f, 1.0f, 1.0f), 0.0f);
+        // Unity rotation: (-0.7, -0.2, -0.2, 0.7)
+        // Converted rotation: (-0.695969, -0.173365, -0.183290, 0.672293)
+        obj_27->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.6959685f, -0.1733648f, -0.1832895f, 0.6722927f));
 
         // LevelWalls
-        game->AddCubeToWorld(Vector3(1.56329608f, -1.36000001f, 3.48447895f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_28 = game->AddCubeToWorld(Vector3(2.23328f, 0.0f, 94.6064f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_28->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.001
-        game->AddCubeToWorld(Vector3(-1.9367038f, -1.36000001f, 3.48447895f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_29 = game->AddCubeToWorld(Vector3(-2.76672f, 0.0f, 94.6064f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_29->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.002
-        game->AddCubeToWorld(Vector3(-6.62670422f, -1.36000001f, 3.48447895f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_30 = game->AddCubeToWorld(Vector3(-9.466721f, 0.0f, 94.6064f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_30->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.003
-        game->AddCubeToWorld(Vector3(6.32329559f, -1.36000001f, 3.48447895f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_31 = game->AddCubeToWorld(Vector3(9.033279f, 0.0f, 94.6064f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_31->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.004
-        game->AddCubeToWorld(Vector3(-11.3867035f, -1.36000001f, 3.48447895f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_32 = game->AddCubeToWorld(Vector3(-16.26672f, 0.0f, 94.6064f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_32->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.005
-        game->AddCubeToWorld(Vector3(11.0132952f, -1.36000001f, 3.48447895f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_33 = game->AddCubeToWorld(Vector3(15.73328f, 0.0f, 94.6064f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_33->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.006
-        game->AddCubeToWorld(Vector3(11.0132952f, -1.36000001f, -0.893111229f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_34 = game->AddCubeToWorld(Vector3(15.73328f, 0.0f, 88.3527f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_34->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.007
-        game->AddCubeToWorld(Vector3(11.0132952f, -1.36000001f, -5.58310747f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_35 = game->AddCubeToWorld(Vector3(15.73328f, 0.0f, 81.6527f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_35->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.008
-        game->AddCubeToWorld(Vector3(15.3182945f, -1.36000001f, -5.68810844f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_36 = game->AddCubeToWorld(Vector3(21.88328f, 0.0f, 81.5027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_36->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.009
-        game->AddCubeToWorld(Vector3(20.008297f, -1.36000001f, -5.68810844f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_37 = game->AddCubeToWorld(Vector3(28.58328f, 0.0f, 81.5027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_37->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.010
-        game->AddCubeToWorld(Vector3(24.4182968f, -1.36000001f, -5.68810844f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_38 = game->AddCubeToWorld(Vector3(34.88328f, 0.0f, 81.5027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_38->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.011
-        game->AddCubeToWorld(Vector3(29.1082916f, -1.36000001f, -5.68810844f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_39 = game->AddCubeToWorld(Vector3(41.58327f, 0.0f, 81.5027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_39->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.012
-        game->AddCubeToWorld(Vector3(33.5182915f, -1.36000001f, -5.68810844f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_40 = game->AddCubeToWorld(Vector3(47.88327f, 0.0f, 81.5027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_40->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.013
-        game->AddCubeToWorld(Vector3(38.2082901f, -1.36000001f, -5.68810844f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_41 = game->AddCubeToWorld(Vector3(54.58327f, 0.0f, 81.5027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_41->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.014
-        game->AddCubeToWorld(Vector3(-11.3867035f, -1.36000001f, -0.858107567f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_42 = game->AddCubeToWorld(Vector3(-16.26672f, 0.0f, 88.4027f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_42->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.015
-        game->AddCubeToWorld(Vector3(-11.3867035f, -1.36000001f, -5.61810923f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_43 = game->AddCubeToWorld(Vector3(-16.26672f, 0.0f, 81.6027f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_43->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.016
-        game->AddCubeToWorld(Vector3(-16.0067043f, -1.36000001f, -5.68810844f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_44 = game->AddCubeToWorld(Vector3(-22.86672f, 0.0f, 81.5027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_44->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.017
-        game->AddCubeToWorld(Vector3(-20.7667027f, -1.36000001f, -5.68810844f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_45 = game->AddCubeToWorld(Vector3(-29.66672f, 0.0f, 81.5027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_45->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.018
-        game->AddCubeToWorld(Vector3(42.6532974f, -1.36000001f, -5.68810844f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_46 = game->AddCubeToWorld(Vector3(60.93328f, 0.0f, 81.5027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_46->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.019
-        game->AddCubeToWorld(Vector3(47.3432922f, -1.36000001f, -5.68810844f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_47 = game->AddCubeToWorld(Vector3(67.63328f, 0.0f, 81.5027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_47->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.020
-        game->AddCubeToWorld(Vector3(47.4132996f, -1.36000001f, -14.333107f), Vector3(8.11999989f, 0.420000285f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_48 = game->AddCubeToWorld(Vector3(67.73328f, 0.0f, 69.1527f), Vector3(11.6f, 0.6000004f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_48->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.021
-        game->AddCubeToWorld(Vector3(47.4132996f, -1.36000001f, -23.048111f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_49 = game->AddCubeToWorld(Vector3(67.73328f, 0.0f, 56.7027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_49->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.022
-        game->AddCubeToWorld(Vector3(47.4132996f, -1.36000001f, -31.7806091f), Vector3(8.11999989f, 0.420000285f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_50 = game->AddCubeToWorld(Vector3(67.73328f, 0.0f, 44.2277f), Vector3(11.6f, 0.6000004f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_50->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.023
-        game->AddCubeToWorld(Vector3(47.4132996f, -1.36000001f, -40.4956055f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_51 = game->AddCubeToWorld(Vector3(67.73328f, 0.0f, 31.77771f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_51->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.024
-        game->AddCubeToWorld(Vector3(47.4132996f, -1.36000001f, -49.07061f), Vector3(8.11999989f, 0.420000285f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_52 = game->AddCubeToWorld(Vector3(67.73328f, 0.0f, 19.52769f), Vector3(11.6f, 0.6000004f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_52->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.025
-        game->AddCubeToWorld(Vector3(47.4132996f, -1.36000001f, -57.7856102f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_53 = game->AddCubeToWorld(Vector3(67.73328f, 0.0f, 7.077698f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_53->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.026
-        game->AddCubeToWorld(Vector3(-20.7667027f, -1.36000001f, -23.048111f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_54 = game->AddCubeToWorld(Vector3(-29.66672f, 0.0f, 56.7027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_54->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.027
-        game->AddCubeToWorld(Vector3(-20.7667027f, -1.36000001f, -31.7806091f), Vector3(8.11999989f, 0.420000285f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_55 = game->AddCubeToWorld(Vector3(-29.66672f, 0.0f, 44.2277f), Vector3(11.6f, 0.6000004f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_55->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.028
-        game->AddCubeToWorld(Vector3(-20.7667027f, -1.36000001f, -40.4956055f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_56 = game->AddCubeToWorld(Vector3(-29.66672f, 0.0f, 31.77771f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_56->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.029
-        game->AddCubeToWorld(Vector3(-20.7667027f, -1.36000001f, -49.07061f), Vector3(8.11999989f, 0.420000285f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_57 = game->AddCubeToWorld(Vector3(-29.66672f, 0.0f, 19.52769f), Vector3(11.6f, 0.6000004f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_57->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.030
-        game->AddCubeToWorld(Vector3(-20.7667027f, -1.36000001f, -57.7856102f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_58 = game->AddCubeToWorld(Vector3(-29.66672f, 0.0f, 7.077698f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_58->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.031
-        game->AddCubeToWorld(Vector3(-20.7667027f, -1.36000001f, -14.4031086f), Vector3(8.11999989f, 0.420000285f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_59 = game->AddCubeToWorld(Vector3(-29.66672f, 0.0f, 69.0527f), Vector3(11.6f, 0.6000004f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_59->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.032
-        game->AddCubeToWorld(Vector3(12.6617956f, -1.36000001f, -57.8381081f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_60 = game->AddCubeToWorld(Vector3(18.08828f, 0.0f, 7.002701f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_60->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.033
-        game->AddCubeToWorld(Vector3(21.3942966f, -1.36000001f, -57.8381081f), Vector3(8.11999989f, 0.419999987f, 2.81759548f), 0.0f);
-        // Rotation: (5.33850937E-08f, 0.707106709f, 0.707106829f, -5.3385083E-08f)
+        GameObject* obj_61 = game->AddCubeToWorld(Vector3(30.56328f, 0.0f, 7.002701f), Vector3(11.6f, 0.6000002f, 4.025138f), 0.0f);
+        // Unity rotation: (0.0, 0.7, 0.7, 0.0)
+        // Converted rotation: (0.000000, -0.707107, -0.707107, 0.000000)
+        obj_61->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.0f, -0.7071068f, -0.7071068f, 0.0f));
 
         // LevelWalls.034
-        game->AddCubeToWorld(Vector3(30.1092949f, -1.36000001f, -57.8381081f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_62 = game->AddCubeToWorld(Vector3(43.01328f, 0.0f, 7.002701f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_62->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.035
-        game->AddCubeToWorld(Vector3(38.6842957f, -1.36000001f, -57.8381081f), Vector3(8.11999989f, 0.419999987f, 2.81759548f), 0.0f);
-        // Rotation: (5.33850937E-08f, 0.707106709f, 0.707106829f, -5.3385083E-08f)
+        GameObject* obj_63 = game->AddCubeToWorld(Vector3(55.26328f, 0.0f, 7.002701f), Vector3(11.6f, 0.6000002f, 4.025138f), 0.0f);
+        // Unity rotation: (0.0, 0.7, 0.7, 0.0)
+        // Converted rotation: (0.000000, -0.707107, -0.707107, 0.000000)
+        obj_63->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.0f, -0.7071068f, -0.7071068f, 0.0f));
 
         // LevelWalls.036
-        game->AddCubeToWorld(Vector3(4.01679659f, -1.36000001f, -57.8381081f), Vector3(8.11999989f, 0.419999987f, 2.81759548f), 0.0f);
-        // Rotation: (5.33850937E-08f, 0.707106709f, 0.707106829f, -5.3385083E-08f)
+        GameObject* obj_64 = game->AddCubeToWorld(Vector3(5.738281f, 0.0f, 7.002701f), Vector3(11.6f, 0.6000002f, 4.025138f), 0.0f);
+        // Unity rotation: (0.0, 0.7, 0.7, 0.0)
+        // Converted rotation: (0.000000, -0.707107, -0.707107, 0.000000)
+        obj_64->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.0f, -0.7071068f, -0.7071068f, 0.0f));
 
         // LevelWalls.037
-        game->AddCubeToWorld(Vector3(-4.61420298f, -1.36000001f, -57.8381081f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_65 = game->AddCubeToWorld(Vector3(-6.591719f, 0.0f, 7.002701f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_65->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.038
-        game->AddCubeToWorld(Vector3(-12.6817055f, -1.36000001f, -57.8381081f), Vector3(7.79519939f, 0.419999987f, 2.81759548f), 0.0f);
-        // Rotation: (5.33850937E-08f, 0.707106709f, 0.707106829f, -5.3385083E-08f)
+        GameObject* obj_66 = game->AddCubeToWorld(Vector3(-18.11672f, 0.0f, 7.002701f), Vector3(11.136f, 0.6000002f, 4.025138f), 0.0f);
+        // Unity rotation: (0.0, 0.7, 0.7, 0.0)
+        // Converted rotation: (0.000000, -0.707107, -0.707107, 0.000000)
+        obj_66->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.0f, -0.7071068f, -0.7071068f, 0.0f));
 
         // LevelWalls.039
-        game->AddCubeToWorld(Vector3(11.0132952f, -1.36000001f, -10.2031088f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_67 = game->AddCubeToWorld(Vector3(15.73328f, 0.0f, 75.0527f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_67->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.040
-        game->AddCubeToWorld(Vector3(11.0132952f, -1.36000001f, -14.8931093f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_68 = game->AddCubeToWorld(Vector3(15.73328f, 0.0f, 68.3527f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_68->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.041
-        game->AddCubeToWorld(Vector3(-11.3867035f, -1.36000001f, -10.1681099f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_69 = game->AddCubeToWorld(Vector3(-16.26672f, 0.0f, 75.1027f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_69->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.042
-        game->AddCubeToWorld(Vector3(-11.3867035f, -1.36000001f, -14.9281082f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_70 = game->AddCubeToWorld(Vector3(-16.26672f, 0.0f, 68.3027f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_70->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.043
-        game->AddCubeToWorld(Vector3(2.9632957f, -1.36000001f, -15.1381083f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_71 = game->AddCubeToWorld(Vector3(4.23328f, 0.0f, 68.0027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_71->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.044
-        game->AddCubeToWorld(Vector3(-2.98670387f, -1.36000001f, -15.1381083f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_72 = game->AddCubeToWorld(Vector3(-4.26672f, 0.0f, 68.0027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_72->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.045
-        game->AddCubeToWorld(Vector3(-6.62670422f, -1.36000001f, -15.1381083f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_73 = game->AddCubeToWorld(Vector3(-9.466721f, 0.0f, 68.0027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_73->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.046
-        game->AddCubeToWorld(Vector3(6.32329559f, -1.36000001f, -15.1381083f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_74 = game->AddCubeToWorld(Vector3(9.033279f, 0.0f, 68.0027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_74->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.047
-        game->AddCubeToWorld(Vector3(-0.186703876f, -1.36000001f, 3.48447895f), Vector3(1.21800005f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_75 = game->AddCubeToWorld(Vector3(-0.2667198f, 0.0f, 94.6064f), Vector3(1.74f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_75->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.048
-        game->AddCubeToWorld(Vector3(2.9632957f, -1.36000001f, -19.4431095f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_76 = game->AddCubeToWorld(Vector3(4.23328f, 0.0f, 61.8527f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_76->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.049
-        game->AddCubeToWorld(Vector3(2.9632957f, -1.36000001f, -24.1331062f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_77 = game->AddCubeToWorld(Vector3(4.23328f, 0.0f, 55.1527f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_77->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.050
-        game->AddCubeToWorld(Vector3(2.9632957f, -1.36000001f, -28.5431099f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_78 = game->AddCubeToWorld(Vector3(4.23328f, 0.0f, 48.8527f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_78->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.051
-        game->AddCubeToWorld(Vector3(2.9632957f, -1.36000001f, -33.2331047f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_79 = game->AddCubeToWorld(Vector3(4.23328f, 0.0f, 42.1527f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_79->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.052
-        game->AddCubeToWorld(Vector3(-1.34170496f, -1.36000001f, -33.3381081f), Vector3(4.05999994f, 0.419999987f, 2.81759548f), 0.0f);
-        // Rotation: (-5.33850937E-08f, 0.707106709f, 0.707106829f, 5.3385083E-08f)
+        GameObject* obj_80 = game->AddCubeToWorld(Vector3(-1.916721f, 0.0f, 42.0027f), Vector3(5.8f, 0.6000002f, 4.025138f), 0.0f);
+        // Unity rotation: (0.0, 0.7, 0.7, 0.0)
+        // Converted rotation: (0.000000, -0.707107, -0.707107, 0.000000)
+        obj_80->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.0f, -0.7071068f, -0.7071068f, 0.0f));
 
         // LevelWalls.053
-        game->AddCubeToWorld(Vector3(-6.03170252f, -1.36000001f, -33.3381081f), Vector3(0.699999988f, 0.699999988f, 4.02513695f), 0.0f);
-        // Rotation: (-5.33850937E-08f, 0.707106709f, 0.707106829f, 5.3385083E-08f)
+        GameObject* obj_81 = game->AddCubeToWorld(Vector3(-8.616718f, 0.0f, 42.0027f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.0, 0.7, 0.7, 0.0)
+        // Converted rotation: (0.000000, -0.707107, -0.707107, 0.000000)
+        obj_81->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.0f, -0.7071068f, -0.7071068f, 0.0f));
 
         // LevelWalls.054
-        game->AddCubeToWorld(Vector3(-16.8817024f, -1.36000001f, -33.3381081f), Vector3(4.05999994f, 0.419999957f, 2.81759667f), 0.0f);
-        // Rotation: (-0.707106769f, -1.37678782E-07f, -1.37678768E-07f, 0.707106829f)
+        GameObject* obj_82 = game->AddCubeToWorld(Vector3(-24.11672f, 0.0f, 42.0027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_82->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0000001f, 0.0000001f, -0.7072288f));
 
         // LevelWalls.055
-        game->AddCubeToWorld(Vector3(-12.1917048f, -1.36000001f, -33.3381081f), Vector3(0.699999988f, 0.699999988f, 4.02513838f), 0.0f);
-        // Rotation: (-0.707106769f, -1.37678782E-07f, -1.37678768E-07f, 0.707106829f)
+        GameObject* obj_83 = game->AddCubeToWorld(Vector3(-17.41672f, 0.0f, 42.0027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_83->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0000001f, 0.0000001f, -0.7072288f));
 
         // LevelWalls.056
-        game->AddCubeToWorld(Vector3(2.9632957f, -1.36000001f, -53.8831024f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_84 = game->AddCubeToWorld(Vector3(4.23328f, 0.0f, 12.65271f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_84->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.057
-        game->AddCubeToWorld(Vector3(2.9632957f, -1.36000001f, -49.1931076f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_85 = game->AddCubeToWorld(Vector3(4.23328f, 0.0f, 19.3527f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_85->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.058
-        game->AddCubeToWorld(Vector3(-7.18670368f, -1.36000001f, -44.7831039f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_86 = game->AddCubeToWorld(Vector3(-10.26672f, 0.0f, 25.65271f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_86->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.059
-        game->AddCubeToWorld(Vector3(-7.18670368f, -1.36000001f, -40.0931091f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_87 = game->AddCubeToWorld(Vector3(-10.26672f, 0.0f, 32.3527f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_87->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.060
-        game->AddCubeToWorld(Vector3(-11.9817028f, -1.36000001f, -49.0881081f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_88 = game->AddCubeToWorld(Vector3(-17.11672f, 0.0f, 19.5027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_88->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.061
-        game->AddCubeToWorld(Vector3(-7.29170465f, -1.36000001f, -49.0881081f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_89 = game->AddCubeToWorld(Vector3(-10.41672f, 0.0f, 19.5027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_89->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.062
-        game->AddCubeToWorld(Vector3(7.26829624f, -1.36000001f, -33.2331047f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_90 = game->AddCubeToWorld(Vector3(10.38328f, 0.0f, 42.1527f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_90->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.063
-        game->AddCubeToWorld(Vector3(11.9582949f, -1.36000001f, -33.2331047f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_91 = game->AddCubeToWorld(Vector3(17.08328f, 0.0f, 42.1527f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_91->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.064
-        game->AddCubeToWorld(Vector3(7.26829624f, -1.36000001f, -49.0881081f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_92 = game->AddCubeToWorld(Vector3(10.38328f, 0.0f, 19.5027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_92->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.065
-        game->AddCubeToWorld(Vector3(11.9582949f, -1.36000001f, -49.0881081f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_93 = game->AddCubeToWorld(Vector3(17.08328f, 0.0f, 19.5027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_93->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.066
-        game->AddCubeToWorld(Vector3(19.8122921f, -1.36000001f, -44.3981056f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_94 = game->AddCubeToWorld(Vector3(28.30328f, 0.0f, 26.2027f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_94->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.067
-        game->AddCubeToWorld(Vector3(19.8122921f, -1.36000001f, -49.0881081f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_95 = game->AddCubeToWorld(Vector3(28.30328f, 0.0f, 19.5027f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_95->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.068
-        game->AddCubeToWorld(Vector3(15.1222954f, -1.36000001f, -39.9881096f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_96 = game->AddCubeToWorld(Vector3(21.60328f, 0.0f, 32.5027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_96->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.069
-        game->AddCubeToWorld(Vector3(19.8122921f, -1.36000001f, -39.9881096f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_97 = game->AddCubeToWorld(Vector3(28.30328f, 0.0f, 32.5027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_97->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.070
-        game->AddCubeToWorld(Vector3(24.4672909f, -1.36000001f, -39.9881096f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_98 = game->AddCubeToWorld(Vector3(34.95327f, 0.0f, 32.5027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_98->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.071
-        game->AddCubeToWorld(Vector3(29.1572914f, -1.36000001f, -39.9881096f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_99 = game->AddCubeToWorld(Vector3(41.65327f, 0.0f, 32.5027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_99->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.072
-        game->AddCubeToWorld(Vector3(33.5672913f, -1.36000001f, -39.9881096f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_100 = game->AddCubeToWorld(Vector3(47.95327f, 0.0f, 32.5027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_100->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.073
-        game->AddCubeToWorld(Vector3(38.2572899f, -1.36000001f, -39.9881096f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_101 = game->AddCubeToWorld(Vector3(54.65327f, 0.0f, 32.5027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_101->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.074
-        game->AddCubeToWorld(Vector3(38.3622932f, -1.36000001f, -44.3981056f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_102 = game->AddCubeToWorld(Vector3(54.80328f, 0.0f, 26.2027f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_102->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.075
-        game->AddCubeToWorld(Vector3(38.3622932f, -1.36000001f, -49.0881081f), Vector3(0.700000107f, 0.700000107f, 4.02513838f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_103 = game->AddCubeToWorld(Vector3(54.80328f, 0.0f, 19.5027f), Vector3(1.0f, 1.0f, 5.750198f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_103->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.076
-        game->AddCubeToWorld(Vector3(29.1432972f, -1.36000001f, -14.333107f), Vector3(8.11999989f, 0.420000285f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, -0.49999997f, -0.5f, 0.5f)
+        GameObject* obj_104 = game->AddCubeToWorld(Vector3(41.63328f, 0.0f, 69.1527f), Vector3(11.6f, 0.6000004f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, 0.5, 0.5, -0.5)
+        // Converted rotation: (-0.500000, -0.500000, -0.500000, 0.500000)
+        obj_104->GetTransform().SetOrientation(NCL::Maths::Quaternion(-0.5f, -0.5f, -0.5f, 0.5f));
 
         // LevelWalls.077
-        game->AddCubeToWorld(Vector3(29.1432972f, -1.36000001f, -23.048111f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_105 = game->AddCubeToWorld(Vector3(41.63328f, 0.0f, 56.7027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_105->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.078
-        game->AddCubeToWorld(Vector3(19.8122921f, -1.36000001f, -35.5431099f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_106 = game->AddCubeToWorld(Vector3(28.30328f, 0.0f, 38.8527f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_106->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.079
-        game->AddCubeToWorld(Vector3(19.8122921f, -1.36000001f, -31.1331062f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_107 = game->AddCubeToWorld(Vector3(28.30328f, 0.0f, 45.1527f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_107->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.080
-        game->AddCubeToWorld(Vector3(19.8122921f, -1.36000001f, -26.7931099f), Vector3(4.05999994f, 0.420000196f, 2.81759691f), 0.0f);
-        // Rotation: (-0.5f, 0.49999997f, 0.5f, 0.5f)
+        GameObject* obj_108 = game->AddCubeToWorld(Vector3(28.30328f, 0.0f, 51.3527f), Vector3(5.8f, 0.6000003f, 4.025138f), 0.0f);
+        // Unity rotation: (0.5, -0.5, -0.5, -0.5)
+        // Converted rotation: (0.500000, -0.500000, -0.500000, -0.500000)
+        obj_108->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.5f, -0.5f, -0.5f, -0.5f));
 
         // LevelWalls.081
-        game->AddCubeToWorld(Vector3(19.8122921f, -1.36000001f, -22.3831062f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_109 = game->AddCubeToWorld(Vector3(28.30328f, 0.0f, 57.6527f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_109->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.082
-        game->AddCubeToWorld(Vector3(33.5182915f, -1.36000001f, -23.048111f), Vector3(4.05999994f, 0.419999808f, 2.81759548f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_110 = game->AddCubeToWorld(Vector3(47.88327f, 0.0f, 56.7027f), Vector3(5.8f, 0.5999998f, 4.025137f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_110->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // LevelWalls.083
-        game->AddCubeToWorld(Vector3(38.2082901f, -1.36000001f, -23.048111f), Vector3(0.699999988f, 0.69999969f, 4.02513695f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_111 = game->AddCubeToWorld(Vector3(54.58327f, 0.0f, 56.7027f), Vector3(1.0f, 0.9999998f, 5.750197f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_111->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
 
         // Platform
-        game->AddCubeToWorld(Vector3(-0.186703876f, -1.36000001f, -5.71306467f), Vector3(1.74999988f, 1.74999928f, 0.349999845f), 0.0f);
-        // Rotation: (-0.707106709f, -3.09086161E-08f, 3.09086232E-08f, 0.707106829f)
+        GameObject* obj_112 = game->AddCubeToWorld(Vector3(-0.2667198f, 0.0f, 81.46705f), Vector3(2.5f, 2.5f, 0.4999999f), 0.0f);
+        // Unity rotation: (-0.7, 0.0, 0.0, 0.7)
+        // Converted rotation: (0.706985, 0.000000, 0.000000, -0.707229)
+        obj_112->GetTransform().SetOrientation(NCL::Maths::Quaternion(0.7069847f, 0.0f, 0.0f, -0.7072288f));
+
+        // ProjectLevel
+        GameObject* obj_113 = game->AddCubeToWorld(Vector3(0.0f, 0.0f, 71.6f), Vector3(0.5f, 0.5f, 0.5f), 0.0f);
+        // No rotation needed
 
     }
 }
