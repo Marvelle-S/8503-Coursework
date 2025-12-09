@@ -109,9 +109,6 @@ void MultiplierZone::StopInteraction() {
     isInteracting = false;
 }
 
-// ============================================================================
-// SubObjectiveManager Implementation
-// ============================================================================
 
 SubObjectiveManager::SubObjectiveManager(GameWorld* world, NavigationGrid* navGrid, GameObject* player)
     : gameWorld(world), navGrid(navGrid), playerObject(player) {
@@ -122,7 +119,19 @@ SubObjectiveManager::SubObjectiveManager(GameWorld* world, NavigationGrid* navGr
 }
 
 SubObjectiveManager::~SubObjectiveManager() {
-    // Cleanup is handled by GameWorld's ClearAndErase
+    Cleanup();
+
+    // Clean up any remaining collectibles
+    for (CollectibleBall* ball : collectibles) {
+        delete ball;
+    }
+    collectibles.clear();
+
+    // Clean up obstacles
+    for (MovingObstacle* obs : obstacles) {
+        delete obs;
+    }
+    obstacles.clear();
 }
 
 void SubObjectiveManager::Update(float dt) {
@@ -134,9 +143,20 @@ void SubObjectiveManager::Update(float dt) {
         multiplierZoneSpawnTimer = 0.0f;
     }
 
+    // FIX: Use deferred deletion instead of immediate deletion
     if (activeMultiplierZone && activeMultiplierZone->IsCompleted()) {
         currentMultiplier = activeMultiplierZone->GetMultiplier();
-        gameWorld->RemoveGameObject(activeMultiplierZone, true);
+
+        // Option 1: Just make it invisible and mark as inactive (safest)
+        if (activeMultiplierZone->GetRenderObject()) {
+            activeMultiplierZone->GetRenderObject()->SetColour(Vector4(0, 0, 0, 0));
+        }
+
+        // Remove it from world WITHOUT deleting (pass false)
+        gameWorld->RemoveGameObject(activeMultiplierZone, false);
+
+        // Store pointer for later deletion
+        completedZones.push_back(activeMultiplierZone);
         activeMultiplierZone = nullptr;
     }
 
@@ -254,6 +274,7 @@ void SubObjectiveManager::CheckCollectibles() {
     if (!playerObject) return;
 
     Vector3 playerPos = playerObject->GetTransform().GetPosition();
+    std::vector<CollectibleBall*> toRemove;
 
     for (CollectibleBall* ball : collectibles) {
         if (ball && !ball->IsCollected()) {
@@ -265,8 +286,22 @@ void SubObjectiveManager::CheckCollectibles() {
                 ball->Collect();
                 int points = ball->GetScoreValue();
                 AddScore(points);
+
+                // Remove from game world WITHOUT deleting yet (safe removal)
+                gameWorld->RemoveGameObject(ball, false);
+                toRemove.push_back(ball);
             }
         }
+    }
+
+    // Remove collected balls from our tracking list
+    for (CollectibleBall* ball : toRemove) {
+        auto it = std::find(collectibles.begin(), collectibles.end(), ball);
+        if (it != collectibles.end()) {
+            collectibles.erase(it);
+        }
+        // Store for cleanup later
+        collectedBalls.push_back(ball);
     }
 }
 
@@ -361,4 +396,17 @@ bool SubObjectiveManager::IsPositionClear(const Vector3& position, float clearan
 void SubObjectiveManager::SetMeshReferences(Rendering::Mesh* cube, GameTechMaterial& glass) {
     cachedCubeMesh = cube;
     cachedGlassMaterial = &glass;
+}
+
+
+void SubObjectiveManager::Cleanup() {
+    for (MultiplierZone* zone : completedZones) {
+        delete zone;
+    }
+    completedZones.clear();
+
+    for (CollectibleBall* ball : collectedBalls) {
+        delete ball;
+    }
+    collectedBalls.clear();
 }

@@ -74,6 +74,7 @@ namespace NCL {
             ~SubObjectiveManager();
 
             void Update(float dt);
+            void Cleanup();
 
             // Spawning functions (now take mesh and material parameters)
             void SpawnMovingObstacles(int count, Rendering::Mesh* mesh, GameTechMaterial& material);
@@ -104,6 +105,8 @@ namespace NCL {
             std::vector<MovingObstacle*> obstacles;
             std::vector<CollectibleBall*> collectibles;
             MultiplierZone* activeMultiplierZone;
+            std::vector<MultiplierZone*> completedZones;
+            std::vector<CollectibleBall*> collectedBalls;
 
             int currentScore;
             float currentMultiplier;

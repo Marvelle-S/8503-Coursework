@@ -210,7 +210,7 @@ int main() {
 
 	std::cout << "Cleaning up..." << std::endl;
 
-	// Cleanup
+	
 	delete g;
 	delete renderer;
 	delete physics;

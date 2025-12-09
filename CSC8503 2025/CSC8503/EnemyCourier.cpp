@@ -162,7 +162,6 @@ void EnemyCourier::MoveTowardsTarget(const Vector3& target, float dt) {
 
     direction = direction / distance; // normalize
 
-    // Reduce force as we approach waypoint
     float forceMultiplier = 1.0f;
     const float slowRadius = 5.0f;
     if (distance < slowRadius) {
@@ -258,7 +257,7 @@ Vector3 EnemyCourier::GetLookAheadWaypoint() {
     float accumulatedDistance = 0.0f;
     Vector3 lastPoint = startPos;
 
-    // Step along remaining waypoints until we reach look-ahead distance
+    // Step along remaining waypoints until reach look-ahead distance
     while (tempPath.PopWaypoint(nextWaypoint)) {
         Vector3 dir = nextWaypoint - lastPoint;
         dir.y = 0;

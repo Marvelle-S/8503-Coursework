@@ -38,6 +38,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 
 	forceMagnitude	= 10.0f;
 	useGravity		= true;
+	physics.UseGravity(useGravity);
 	inSelectionMode = false;
 
 	carryObject = nullptr;
@@ -76,6 +77,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	kittenMesh	= renderer.LoadMesh("Kitten.msh");
 
 	enemyMesh	= renderer.LoadMesh("Keeper.msh");
+	gooseMesh = renderer.LoadMesh("goose.msh");
 
 	bonusMesh	= renderer.LoadMesh("19463_Kitten_Head_v1.msh");
 	capsuleMesh = renderer.LoadMesh("capsule.msh");
@@ -91,6 +93,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	glassMaterial.diffuseTex	= glassTex;
 
 	navGrid = new NavigationGrid("LevelGrid.txt");
+	navGridMap = new NavigationGrid("NavMeshMap.txt");
 	angryGoose = nullptr;
 	enemyCourier = nullptr;
 
@@ -100,6 +103,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 
 TutorialGame::~TutorialGame()	{
 	delete navGrid;
+	delete navGridMap;
 	delete subObjectiveManager;
 	delete multiplayerManager;
 }
@@ -403,7 +407,7 @@ void TutorialGame::InitLevel_01() {
 	// AddFloorToWorld(Vector3(0, -2.85, 0));
 	
 	/*testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));*/
-	playerObject = AddPlayerToWorld(Vector3(-33.9905f, 5.22618f, 56.1602f));
+	playerObject = AddPlayerToWorld(Vector3(-5.13504f, 6.47239f, -29.7703f));
 
 	InitSubObjectives();
 	InitialiseObjective();
@@ -414,8 +418,8 @@ void TutorialGame::InitLevel_01() {
 		multiplayerManager->UpdateCarryObjectWeight();
 	}
 
-	angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(-20, 5, -20));
-	enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(15.0046f, 5.4213f, 17.6046f));
+	angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(13.9176f, 6.52354f, 14.0346f));
+	enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(-4.42105f, 7.84825f, 38.1152f));
 }
 
 /*
@@ -746,17 +750,17 @@ void TutorialGame::LockedObjectMovement() {
 
 	// Forward
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::UP)) {
-		controlObject->GetPhysicsObject()->AddForce(playerForward * 100.0f);
+		controlObject->GetPhysicsObject()->AddForce(playerForward * 75.0f);
 	}
 
 	// Backward
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::DOWN)) {
-		controlObject->GetPhysicsObject()->AddForce(-playerForward * 100.0f);
+		controlObject->GetPhysicsObject()->AddForce(-playerForward * 75.0f);
 	}
 
 	// Turn left
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::LEFT)) {
-		float turnSpeed = 0.5f;
+		float turnSpeed = 0.7f;
 		currentYaw += turnSpeed;
 		Quaternion newRot = Quaternion::EulerAnglesToQuaternion(0, currentYaw, 0);
 		controlObject->GetTransform().SetOrientation(newRot);
@@ -764,7 +768,7 @@ void TutorialGame::LockedObjectMovement() {
 
 	// Turn right
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::RIGHT)) {
-		float turnSpeed = 0.5f;
+		float turnSpeed = 0.7f;
 		currentYaw -= turnSpeed;
 		Quaternion newRot = Quaternion::EulerAnglesToQuaternion(0, currentYaw, 0);
 		controlObject->GetTransform().SetOrientation(newRot);
@@ -855,12 +859,12 @@ void TutorialGame::InitialiseObjective() {
 	maxCarryObjectHealth = 100.0f;
 	carryObjectRespawning = false;
 	respawnTimer = 0.0f;
-	carryObjectSpawnPos = Vector3(15, 5, 15);
+	carryObjectSpawnPos = Vector3(-5.487828f, 1.0f, -17.4212f);
 	gameTimer = 120.0f;  // 3 minutes
 	objectiveFailed = false;
 
 	// Create carry object (red sphere)
-	carryObject = AddSphereToWorld(Vector3(-5.487828f, 1.0f, -17.4212f), 1.5f, 0.5f);
+	carryObject = AddSphereToWorld(carryObjectSpawnPos, 1.5f, 2.5f);
 	carryObject->GetRenderObject()->SetColour(Vector4(0.1, 1, 0, 1));
 
 	// Create objective zone (green platform)
@@ -994,7 +998,7 @@ void TutorialGame::UpdateCameraFollowPlayer(float dt) {
 
 	world.GetMainCamera().SetPosition(camPos);
 
-	// --- FIX: Look in player's facing direction ---
+	
 	Vector3 playerForward = playerRot * Vector3(0, 0, -1);
 	Vector3 lookTarget = camPos + playerForward;
 
@@ -1085,14 +1089,14 @@ void TutorialGame::UpdateCarryObjectDamage(float dt) {
 		carryObject->GetRenderObject()->SetColour(Vector4(1.0f - healthPercent * 0.9f, healthPercent, 0, 1));
 	}
 
-	// Object broke!
+	// Object broken!
 	if (carryObjectHealth <= 0.0f) {
 		carryObject->GetRenderObject()->SetColour(Vector4(1, 0, 0, 1)); // Turn bright red
 		carryObject->GetPhysicsObject()->SetLinearVelocity(Vector3(0, 0, 0));
 		carryObject->GetPhysicsObject()->SetAngularVelocity(Vector3(0, 0, 0));
 
 		carryObjectRespawning = true;
-		respawnTimer = 1.0f; // 1 second respawn delay
+		respawnTimer = 1.0f; // 1 second respawn delay so it inndicates damage
 
 		Debug::Print("OBJECT DAMAGED! RESPAWNING...", Vector2(5, 40));
 	}
@@ -1112,10 +1116,10 @@ GameObject* TutorialGame::AddAngryGooseToWorld(const Vector3& position) {
 		.SetPosition(position);
 
 	// Use enemy mesh (or you can create a custom goose mesh)
-	goose->SetRenderObject(new RenderObject(goose->GetTransform(), enemyMesh, notexMaterial));
+	goose->SetRenderObject(new RenderObject(goose->GetTransform(), gooseMesh, notexMaterial));
 	goose->SetPhysicsObject(new PhysicsObject(goose->GetTransform(), goose->GetBoundingVolume()));
 
-	// Make goose orange/yellow to distinguish from other enemies
+	// Making goose orange/yellow to distinguish from other enemies
 	goose->GetRenderObject()->SetColour(Vector4(1.0f, 0.8f, 0.0f, 1.0f));
 
 	goose->GetPhysicsObject()->SetInverseMass(inverseMass);
