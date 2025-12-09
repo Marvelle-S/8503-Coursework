@@ -41,6 +41,14 @@ using namespace CSC8503;
 #include <thread>
 #include <sstream>
 
+// Simple function to get local IP - just returns localhost for now
+// User can check their actual IP using ipconfig/ifconfig externally
+std::string GetLocalIPAddress() {
+	// For now, just return localhost
+	// Users can find their actual LAN IP using ipconfig (Windows) or ifconfig (Linux/Mac)
+	return "127.0.0.1 (Use ipconfig/ifconfig to find your LAN IP)";
+}
+
 int main() {
 	WindowInitialisation initInfo;
 	initInfo.width = 1280;
@@ -53,12 +61,10 @@ int main() {
 		return -1;
 	}
 
-	// Setting up the  networking
+	// IMPORTANT: Only initialize NetworkBase ONCE at the start
+	std::cout << "Initializing NetworkBase..." << std::endl;
 	NetworkBase::Initialise();
-
-	// Debugging hosting failure
-	std::cout << "NetworkBase::Initialise() called" << std::endl;
-
+	std::cout << "NetworkBase initialized successfully" << std::endl;
 
 	// Creating temporary world and renderer for menu rendering
 	GameWorld* menuWorld = new GameWorld();
@@ -78,7 +84,7 @@ int main() {
 	std::string selectedIP = "";
 
 	std::cout << "=== MAIN MENU Initialized===" << std::endl;
-	std::cout << "Use uop/down arrows to navigate" << std::endl;
+	std::cout << "Use up/down arrows to navigate" << std::endl;
 	std::cout << "Press ENTER to select" << std::endl;
 
 	w->GetTimer().GetTimeDeltaSeconds(); // Reset timer
@@ -111,7 +117,17 @@ int main() {
 				selectedMode = MultiplayerGameManager::MULTIPLAYER_HOST;
 				gameStarted = true;
 				inMenu = false;
-				std::cout << "Starting as Host..." << std::endl;
+				std::cout << "\n========================================" << std::endl;
+				std::cout << "    HOSTING MULTIPLAYER GAME" << std::endl;
+				std::cout << "========================================" << std::endl;
+				std::cout << "Port: " << NetworkBase::GetDefaultPort() << std::endl;
+				std::cout << "\nTo find your IP address:" << std::endl;
+				std::cout << "  Windows: Open Command Prompt and type 'ipconfig'" << std::endl;
+				std::cout << "  Linux/Mac: Open Terminal and type 'ifconfig'" << std::endl;
+				std::cout << "\nLook for 'IPv4 Address' on your active network adapter" << std::endl;
+				std::cout << "Share that IP with other players to connect!" << std::endl;
+				std::cout << "\nFor testing on the same PC, use: 127.0.0.1" << std::endl;
+				std::cout << "========================================\n" << std::endl;
 				break;
 
 			case MainMenuState::JOIN_GAME:
@@ -124,7 +140,6 @@ int main() {
 						std::cout << "Connecting to " << selectedIP << "..." << std::endl;
 					}
 				}
-				// If IP not confirmed, this just opens the IP entry screen (handled by mainMenu->OnUpdate)
 				break;
 
 			case MainMenuState::EXIT:
@@ -210,7 +225,6 @@ int main() {
 
 	std::cout << "Cleaning up..." << std::endl;
 
-	
 	delete g;
 	delete renderer;
 	delete physics;
