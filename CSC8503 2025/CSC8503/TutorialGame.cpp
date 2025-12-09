@@ -37,7 +37,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 {
 
 	forceMagnitude	= 10.0f;
-	useGravity		= false;
+	useGravity		= true;
 	inSelectionMode = false;
 
 	carryObject = nullptr;
@@ -225,6 +225,14 @@ void TutorialGame::UpdateGame(float dt) {
 		InitCamera(); //F2 will reset the camera to a specific default place
 	}
 
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F6)) {
+		Vector3 camPos = world.GetMainCamera().GetPosition();
+		std::cout << "Vector3("
+			<< camPos.x << "f, "
+			<< camPos.y << "f, "
+			<< camPos.z << "f)" << std::endl;
+	}
+
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::G)) {
 		useGravity = !useGravity; //Toggle gravity!
 		physics.UseGravity(useGravity);
@@ -296,14 +304,15 @@ void TutorialGame::UpdateGame(float dt) {
 	}
 
 	//This year we can draw debug textures as well!
-	Debug::DrawTex(*defaultTex, Vector2(10, 10), Vector2(5, 5), Debug::WHITE);
-	Debug::DrawLine(Vector3(), Vector3(0, 100, 0), Vector4(1, 0, 0, 1));
+	// Debug::DrawTex(*defaultTex, Vector2(10, 10), Vector2(5, 5), Debug::WHITE);
+	
+	/*Debug::DrawLine(Vector3(), Vector3(0, 100, 0), Vector4(1, 0, 0, 1));
 	if (useGravity) {
 		Debug::Print("(G)ravity on", Vector2(5, 95), Debug::RED);
 	}
 	else {
 		Debug::Print("(G)ravity off", Vector2(5, 95), Debug::RED);
-	}
+	}*/
 
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::N)) {
 		bool newState = false;
@@ -318,7 +327,8 @@ void TutorialGame::UpdateGame(float dt) {
 	}
 
 	// Display navigation debug status
-	if ((angryGoose && angryGoose->IsDebugPathVisible()) ||
+
+	/*if ((angryGoose && angryGoose->IsDebugPathVisible()) ||
 		(enemyCourier && enemyCourier->IsDebugPathVisible())) {
 		Debug::Print("Navigation Debug: ON (Press N to toggle)", Vector2(5, 55), Debug::GREEN);
 		Debug::Print("Orange/Yellow = Goose Path", Vector2(5, 60), Debug::YELLOW);
@@ -327,7 +337,7 @@ void TutorialGame::UpdateGame(float dt) {
 	}
 	else {
 		Debug::Print("Navigation Debug: OFF (Press N to toggle)", Vector2(5, 55), Debug::WHITE);
-	}
+	}*/
 
 	SelectObject();
 	MoveSelectedObject();	
@@ -392,8 +402,8 @@ void TutorialGame::InitLevel_01() {
 
 	// AddFloorToWorld(Vector3(0, -2.85, 0));
 	
-	//testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));
-	playerObject = AddPlayerToWorld(Vector3(0, 5, 0));
+	/*testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));*/
+	playerObject = AddPlayerToWorld(Vector3(-33.9905f, 5.22618f, 56.1602f));
 
 	InitSubObjectives();
 	InitialiseObjective();
@@ -404,8 +414,8 @@ void TutorialGame::InitLevel_01() {
 		multiplayerManager->UpdateCarryObjectWeight();
 	}
 
-	// angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(-20, 5, -20));
-	// enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(30, 5, 30));
+	angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(-20, 5, -20));
+	enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(15.0046f, 5.4213f, 17.6046f));
 }
 
 /*
@@ -499,7 +509,7 @@ GameObject* TutorialGame::AddPlayerToWorld(const Vector3& position) {
 		.SetScale(Vector3(meshSize, meshSize, meshSize))
 		.SetPosition(position);
 
-	character->SetRenderObject(new RenderObject(character->GetTransform(), catMesh, notexMaterial));
+	character->SetRenderObject(new RenderObject(character->GetTransform(), sphereMesh, notexMaterial));
 	character->SetPhysicsObject(new PhysicsObject(character->GetTransform(), character->GetBoundingVolume()));
 
 	character->GetPhysicsObject()->SetInverseMass(inverseMass);
@@ -746,7 +756,7 @@ void TutorialGame::LockedObjectMovement() {
 
 	// Turn left
 	if (Window::GetKeyboard()->KeyDown(KeyCodes::LEFT)) {
-		float turnSpeed = 0.25f;
+		float turnSpeed = 0.5f;
 		currentYaw += turnSpeed;
 		Quaternion newRot = Quaternion::EulerAnglesToQuaternion(0, currentYaw, 0);
 		controlObject->GetTransform().SetOrientation(newRot);
@@ -850,15 +860,15 @@ void TutorialGame::InitialiseObjective() {
 	objectiveFailed = false;
 
 	// Create carry object (red sphere)
-	carryObject = AddSphereToWorld(Vector3(15, 5, 15), 1.5f, 0.5f);
+	carryObject = AddSphereToWorld(Vector3(-5.487828f, 1.0f, -17.4212f), 1.5f, 0.5f);
 	carryObject->GetRenderObject()->SetColour(Vector4(0.1, 1, 0, 1));
 
 	// Create objective zone (green platform)
-	objectiveZone = AddCubeToWorld(Vector3(60, -1, 60), Vector3(8, 1, 8), 0.0f);
+	objectiveZone = AddCubeToWorld(Vector3(60, -1, 55), Vector3(4, 1, 4), 0.0f);
 	objectiveZone->GetRenderObject()->SetColour(Vector4(0, 1, 0, 1));
 
 	// Create indicator (yellow capsule)
-	objectiveIndicator = AddCapsuleToWorld(Vector3(60, 15, 60), 1.0f, 5.0f, 0.0f);
+	objectiveIndicator = AddCapsuleToWorld(Vector3(60, 15, 55), 1.0f, 5.0f, 0.0f);
 	objectiveIndicator->GetRenderObject()->SetColour(Vector4(1, 1, 0, 0.6f));
 }
 
