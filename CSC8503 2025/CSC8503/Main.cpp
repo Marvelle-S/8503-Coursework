@@ -192,15 +192,29 @@ int main() {
 	GameTechRenderer* renderer = new GameTechRenderer(*world);
 #endif
 
-	TutorialGame* g = new TutorialGame(*world, *renderer, *physics);
+	// Use NetworkedGame instead of TutorialGame for multiplayer support
+	NetworkedGame* g = new NetworkedGame(*world, *renderer, *physics);
 
 	// IMPORTANT: Initialize the level BEFORE multiplayer
 	std::cout << "Loading level..." << std::endl;
 	g->InitLevel_01();
 
-	// Initialize multiplayer AFTER level is loaded
-	std::cout << "Initializing multiplayer..." << std::endl;
-	g->InitializeMultiplayer(selectedMode, selectedIP);
+	// Initialize multiplayer networking AFTER level is loaded
+	std::cout << "Initializing multiplayer networking..." << std::endl;
+
+	if (selectedMode == MultiplayerGameManager::MULTIPLAYER_HOST) {
+		g->StartAsServer();
+	}
+	else if (selectedMode == MultiplayerGameManager::MULTIPLAYER_CLIENT) {
+		// Parse IP string
+		int a, b, c, d;
+		if (sscanf_s(selectedIP.c_str(), "%d.%d.%d.%d", &a, &b, &c, &d) == 4) {
+			g->StartAsClient(a, b, c, d);
+		}
+		else {
+			std::cout << "ERROR: Invalid IP format!" << std::endl;
+		}
+	}
 
 	std::cout << "Game started! Press ESC to exit." << std::endl;
 

@@ -90,6 +90,9 @@
     <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\CSC8503.dir\Release\cmake_pch.hxx">
       <Filter>Precompile Header File</Filter>
     </ClInclude>
+    <ClInclude Include="GameStatePackets.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\CMakeLists.txt" />

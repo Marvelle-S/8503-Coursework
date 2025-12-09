@@ -8,7 +8,7 @@ namespace NCL::CSC8503 {
 	class NetworkPlayer;
 	class NetworkObject;
 
-	class NetworkedGame : public TutorialGame, public PacketReceiver 
+	class NetworkedGame : public TutorialGame, public PacketReceiver
 	{
 	public:
 		NetworkedGame(GameWorld& gameWorld, GameTechRendererInterface& renderer, PhysicsSystem& physics);
@@ -27,6 +27,8 @@ namespace NCL::CSC8503 {
 
 		void OnPlayerCollision(NetworkPlayer* a, NetworkPlayer* b);
 
+		bool IsNetworkInitialized() const { return networkInitialized; }
+
 	protected:
 		void UpdateAsServer(float dt);
 		void UpdateAsClient(float dt);
@@ -44,5 +46,7 @@ namespace NCL::CSC8503 {
 
 		std::map<int, GameObject*> serverPlayers;
 		GameObject* localPlayer;
+
+		bool networkInitialized;
 	};
 }

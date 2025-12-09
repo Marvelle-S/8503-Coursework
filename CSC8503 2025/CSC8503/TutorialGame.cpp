@@ -243,9 +243,56 @@ void TutorialGame::UpdateGame(float dt) {
 	}
 
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F2)) {
-		selectionObject = nullptr;
+		std::cout << "F2 pressed - Restarting level..." << std::endl;
+
+		// Stop following player during restart
 		cameraFollowPlayer = false;
+		lockedObject = nullptr;
+		selectionObject = nullptr;
+
+		// Clear existing objects safely
+		world.ClearAndErase();
+		physics.Clear();
+
+		// Reset all pointers
+		playerObject = nullptr;
+		player2Object = nullptr;
+		carryObject = nullptr;
+		objectiveZone = nullptr;
+		objectiveIndicator = nullptr;
+		heldObject = nullptr;
+		testStateObject = nullptr;
+		objClosest = nullptr;
+
+		// Clear constraints
+		if (holdConstraint) {
+			holdConstraint = nullptr; // World already cleared it
+		}
+
+		// Reset game state
+		deliveryCount = 0;
+		objectiveComplete = false;
+		objectiveFailed = false;
+		gameTimer = 120.0f;
+
+		// Delete and recreate sub-objectives
+		if (subObjectiveManager) {
+			delete subObjectiveManager;
+			subObjectiveManager = nullptr;
+		}
+
+		// Delete and recreate enemies (making sure since this is apparently a loadbearer on if this code evn works or not, im tired)
+		angryGoose = nullptr;
+		enemyCourier = nullptr;
+
+		// Reload the level
+		std::cout << "Reloading level..." << std::endl;
 		InitLevel_01();
+
+		// Reset camera
+		InitCamera();
+
+		std::cout << "Level restarted successfully!" << std::endl;
 	}
 
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F5)) {
