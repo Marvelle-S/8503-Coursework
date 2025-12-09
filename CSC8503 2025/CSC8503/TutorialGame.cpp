@@ -53,6 +53,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	cameraOffset = Vector3(0, 10, 20);
 	subObjectiveManager = nullptr;
 
+
 	multiplayerManager = new MultiplayerGameManager();
 	multiplayerManager->SetGameWorld(&world);
 	player2Object = nullptr;
@@ -99,6 +100,9 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 
 	InitCamera();
 	InitWorld();
+
+	lockedObject = playerObject;
+	lockedOffset = Vector3(0, 5, 15);
 }
 
 TutorialGame::~TutorialGame()	{
@@ -143,10 +147,29 @@ void TutorialGame::UpdateGame(float dt) {
 
 	// Display objective info with timer
 	// MODIFY: Display objective info with NEW SCORE SYSTEM
-	if (!objectiveComplete) {
+	if (objectiveFailed) {
+		// GAME OVER - Show only failure message
+		Debug::Print("GAME OVER - TIME'S UP!", Vector2(35, 40), Debug::RED);
+		Debug::Print("Press F2 to restart", Vector2(38, 45), Debug::WHITE);
+	}
+	else if (objectiveComplete) {
+		// VICTORY - Show only completion message
+		if (subObjectiveManager) {
+			int finalScore = subObjectiveManager->GetCurrentScore();
+			Debug::Print("OBJECTIVE COMPLETE!", Vector2(35, 35), Debug::GREEN);
+			Debug::Print("Final Score: " + std::to_string(finalScore), Vector2(38, 40), Debug::YELLOW);
+			Debug::Print("Press F2 to restart", Vector2(38, 45), Debug::WHITE);
+		}
+		else {
+			Debug::Print("OBJECTIVE COMPLETE!", Vector2(35, 40), Debug::GREEN);
+			Debug::Print("Press F2 to restart", Vector2(38, 45), Debug::WHITE);
+		}
+	}
+	else {
+		// GAME IN PROGRESS - Show all HUD elements
 		Debug::Print("OBJECTIVE: Deliver object to green zone", Vector2(5, 10));
 
-		// NEW: Show score instead of deliveries
+		// Show score system
 		if (subObjectiveManager) {
 			int score = subObjectiveManager->GetCurrentScore();
 			float multiplier = subObjectiveManager->GetCurrentMultiplier();
@@ -170,7 +193,19 @@ void TutorialGame::UpdateGame(float dt) {
 			Debug::Print("Deliveries: " + std::to_string(deliveryCount) + "/" + std::to_string(requiredDeliveries), Vector2(5, 15));
 		}
 
-		Debug::Print("Press E to Pick Up/Drop Object", Vector2(5, 40));
+		// Show pickup instruction
+		if (heldObject) {
+			Debug::Print("Press E to Drop Object", Vector2(5, 40), Debug::CYAN);
+		}
+		else {
+			GameObject* nearbyObject = GetObjectInRange();
+			if (nearbyObject && nearbyObject == carryObject) {
+				Debug::Print("Press E to Pick Up Object", Vector2(5, 40), Debug::GREEN);
+			}
+			else {
+				Debug::Print("Get near object to pick up (E)", Vector2(5, 40), Debug::WHITE);
+			}
+		}
 
 		// Display timer
 		int minutes = (int)(gameTimer / 60.0f);
@@ -178,25 +213,12 @@ void TutorialGame::UpdateGame(float dt) {
 		Debug::Print("Time: " + std::to_string(minutes) + ":" +
 			(seconds < 10 ? "0" : "") + std::to_string(seconds), Vector2(5, 45));
 
+		// Update timer
 		gameTimer -= dt;
 		if (gameTimer <= 0.0f) {
 			gameTimer = 0.0f;
 			objectiveFailed = true;
 		}
-	}
-	else {
-		if (subObjectiveManager) {
-			int finalScore = subObjectiveManager->GetCurrentScore();
-			Debug::Print("OBJECTIVE COMPLETE! Final Score: " + std::to_string(finalScore), Vector2(5, 10));
-		}
-		else {
-			Debug::Print("OBJECTIVE COMPLETE!", Vector2(5, 10));
-		}
-	}
-
-	if (objectiveFailed) {
-		Debug::Print("TIME'S UP! MISSION FAILED!", Vector2(25, 40));
-		Debug::Print("Press F1 to restart", Vector2(25, 45));
 	}
 
 	//if (lockedObject != nullptr) {
@@ -222,7 +244,8 @@ void TutorialGame::UpdateGame(float dt) {
 
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F2)) {
 		selectionObject = nullptr;
-		InitLevel_01(); //Load a specific level
+		cameraFollowPlayer = false;
+		InitLevel_01();
 	}
 
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F5)) {
@@ -418,8 +441,12 @@ void TutorialGame::InitLevel_01() {
 		multiplayerManager->UpdateCarryObjectWeight();
 	}
 
-	angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(13.9176f, 6.52354f, 14.0346f));
+	angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(61.5679f, 5.9611f, 36.4935f));
 	enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(-4.42105f, 7.84825f, 38.1152f));
+
+	lockedObject = playerObject;
+	lockedOffset = Vector3(0, 5, 15);
+	cameraFollowPlayer = true;
 }
 
 /*

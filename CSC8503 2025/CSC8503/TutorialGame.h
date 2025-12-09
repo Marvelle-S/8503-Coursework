@@ -111,7 +111,7 @@ namespace NCL {
 			GameObject* objClosest = nullptr;
 
 			GameObject* playerObject = nullptr;
-			bool cameraFollowPlayer = false;
+			bool cameraFollowPlayer = true;
 
 			StateGameObject* AddStateObjectToWorld(const Vector3& position);
 			StateGameObject* testStateObject = nullptr;
