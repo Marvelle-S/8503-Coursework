@@ -543,6 +543,8 @@ GameObject* TutorialGame::AddPlayerToWorld(const Vector3& position) {
 	character->SetRenderObject(new RenderObject(character->GetTransform(), sphereMesh, notexMaterial));
 	character->SetPhysicsObject(new PhysicsObject(character->GetTransform(), character->GetBoundingVolume()));
 
+	character->GetRenderObject()->SetColour(Vector4(0.4f, 0.2f, 1.0f, 1.0f));
+
 	character->GetPhysicsObject()->SetInverseMass(inverseMass);
 	character->GetPhysicsObject()->InitSphereInertia();
 
@@ -616,7 +618,7 @@ StateGameObject* TutorialGame::AddStateObjectToWorld(const Vector3& position) {
 }
 
 void TutorialGame::InitGameExamples() {
-	AddPlayerToWorld(Vector3(0, 5, 0));
+	AddPlayerToWorld(Vector3(1, 3, 0));
 	AddEnemyToWorld(Vector3(5, 5, 0));
 	AddBonusToWorld(Vector3(10, 5, 0));
 }
@@ -1262,11 +1264,10 @@ GameObject* TutorialGame::AddPlayer2ToWorld(const Vector3& position) {
 		.SetScale(Vector3(meshSize, meshSize, meshSize))
 		.SetPosition(position);
 
-	// Use kitten mesh to differentiate from player 1
-	character->SetRenderObject(new RenderObject(character->GetTransform(), kittenMesh, notexMaterial));
+	character->SetRenderObject(new RenderObject(character->GetTransform(), sphereMesh, notexMaterial));
 	character->SetPhysicsObject(new PhysicsObject(character->GetTransform(), character->GetBoundingVolume()));
 
-	// Make player 2 a different color (blue)
+	// bluue colour for player 2oo
 	character->GetRenderObject()->SetColour(Vector4(0.2f, 0.2f, 1.0f, 1.0f));
 
 	character->GetPhysicsObject()->SetInverseMass(inverseMass);
