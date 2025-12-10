@@ -95,7 +95,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	glassMaterial.diffuseTex = glassTex;
 
 	navGrid = new NavigationGrid("LevelGrid.txt");
-	navGridMap = new NavigationGrid("NavMeshMap.txt");
+	navGridMap = new NavigationMesh("NavMeshMap.txt");
 	angryGoose = nullptr;
 	enemyCourier = nullptr;
 
@@ -594,7 +594,7 @@ void TutorialGame::InitLevel_01() {
 	}
 
 	try {
-		// enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(-4.42105f, 7.84825f, 38.1152f));
+		enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(-4.42105f, 7.84825f, 38.1152f));
 		std::cout << "Enemy Courier spawned" << std::endl;
 	}
 	catch (const std::exception& e) {
@@ -607,6 +607,17 @@ void TutorialGame::InitLevel_01() {
 	cameraFollowPlayer = true;
 
 	std::cout << "=== Level 01 initialization complete ===" << std::endl;
+
+	NavigationPath testPath;
+	Vector3 start(-5, 6, -29);
+	Vector3 end(60, 5, 55);
+
+	if (navGridMap->FindPath(start, end, testPath)) {
+		std::cout << "NavMesh pathfinding SUCCESS!" << std::endl;
+	}
+	else {
+		std::cout << "NavMesh pathfinding FAILED!" << std::endl;
+	}
 }
 
 /*

@@ -8,11 +8,10 @@ using namespace Maths;
 namespace NCL {
     namespace CSC8503 {
 
-#ifndef CUSTOM_PACKET_TYPES_DEFINED
         const int Game_State_Sync = 30;
         const int Objective_Update = 31;
         const int Multiplier_Zone_Update = 32;
-#endif
+        const int Player_Connected = 33;
 
         struct GameStateSyncPacket : public GamePacket {
             int deliveryCount;
@@ -57,22 +56,35 @@ namespace NCL {
             Vector3 velocity;
 
             PlayerPositionPacket() {
-                type = Player_Connected;
+                type = Player_Connected; 
                 size = sizeof(int) + sizeof(Vector3) * 2 + sizeof(Quaternion);
             }
         };
 
         struct ObjectStatePacket : public GamePacket {
-            int objectID;
-            Vector3 position;
-            Quaternion orientation;
-            Vector3 linearVelocity;
-            Vector3 angularVelocity;
+            int objectID = 0;
+            Vector3 position{};
+            Quaternion orientation{};
+            Vector3 linearVelocity{};
+            Vector3 angularVelocity{};
 
             ObjectStatePacket() {
-                type = Full_State;
+                type = Full_State; 
                 size = sizeof(int) + sizeof(Vector3) * 3 + sizeof(Quaternion);
             }
         };
+
+        struct HighScorePacket : public GamePacket {
+            int playerID;
+            int score;
+            std::time_t timestamp;
+            char playerName[32];  // Optional: Add player names
+
+            HighScorePacket() {
+                type = 40;  // New type for high scores
+                size = sizeof(int) * 2 + sizeof(std::time_t) + 32;
+            }
+        };
+
     }
 }

@@ -143,7 +143,7 @@ namespace NCL {
             bool objectiveFailed;
 
             NavigationGrid* navGrid;
-            NavigationGrid* navGridMap;
+            NavigationMesh* navGridMap;
             AngryGoose* angryGoose;
             EnemyCourier* enemyCourier;
 

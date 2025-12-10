@@ -264,6 +264,29 @@ void NetworkedGame::UpdateGame(float dt) {
 		timeToNextPacket += 1.0f / 20.0f;
 	}
 
+	if (networkInitialized && subObjectiveManager) {
+		// Sync scores more frequently for better multiplayer experience
+		static float scoreSyncTimer = 0.0f;
+		scoreSyncTimer += dt;
+
+		if (scoreSyncTimer >= 0.5f) {  // Sync every 0.5 seconds
+			ScoreUpdatePacket scorePacket;
+			scorePacket.newScore = subObjectiveManager->GetCurrentScore();
+			scorePacket.currentMultiplier = subObjectiveManager->GetCurrentMultiplier();
+			scorePacket.collectiblesRemaining = subObjectiveManager->GetCollectiblesRemaining();
+
+			if (thisServer) {
+				thisServer->SendGlobalPacket(scorePacket);
+			}
+			else if (thisClient) {
+				thisClient->SendPacket(scorePacket);
+			}
+
+			scoreSyncTimer = 0.0f;
+		}
+	}
+
+
 	// Override playerObject for base class to use correct local player
 	if (networkInitialized && localPlayer) {
 		lockedObject = localPlayer;
@@ -437,6 +460,21 @@ void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 		scorePacket.currentMultiplier = subObjectiveManager->GetCurrentMultiplier();
 		scorePacket.collectiblesRemaining = subObjectiveManager->GetCollectiblesRemaining();
 		thisServer->SendGlobalPacket(scorePacket);
+	}
+
+	if (subObjectiveManager && subObjectiveManager->HasActiveMultiplierZone()) {
+		MultiplierZone* activeMultiplierZone = subObjectiveManager->activeMultiplierZone;
+		MultiplierZonePacket zonePacket;
+		zonePacket.playerID = -1; // Or track which player is interacting
+
+		// Get zone state from subObjectiveManager
+		if (activeMultiplierZone) {
+			zonePacket.isInteracting = activeMultiplierZone->IsInteracting();
+			zonePacket.completed = activeMultiplierZone->IsCompleted();
+			zonePacket.progress = activeMultiplierZone->GetProgress();
+		}
+
+		thisServer->SendGlobalPacket(zonePacket);
 	}
 }
 
