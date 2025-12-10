@@ -1,5 +1,3 @@
-// Add this to your MultiplayerGameManager.cpp
-
 #include "MultiplayerGameManager.h"
 #include "GameServer.h"
 #include "GameClient.h"
@@ -38,7 +36,7 @@ void MultiplayerGameManager::InitializeSinglePlayer() {
 }
 
 bool MultiplayerGameManager::InitializeAsHost() {
-    std::cout << "\n=== Initializing MultiplayerGameManager as HOST ===" << std::endl;
+    std::cout << "\n<== Initializing MultiplayerGameManager as HOST ==>" << std::endl;
 
     mode = MULTIPLAYER_HOST;
 
@@ -49,7 +47,7 @@ bool MultiplayerGameManager::InitializeAsHost() {
 }
 
 bool MultiplayerGameManager::InitializeAsClient(const std::string& ipAddress) {
-    std::cout << "\n=== Initializing MultiplayerGameManager as CLIENT ===" << std::endl;
+    std::cout << "\n<== Initializing MultiplayerGameManager as CLIENT ==>" << std::endl;
 
     mode = MULTIPLAYER_CLIENT;
 

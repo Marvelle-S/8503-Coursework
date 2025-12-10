@@ -9,9 +9,6 @@
 using namespace NCL;
 using namespace CSC8503;
 
-// ============================================================================
-// MovingObstacle Implementation
-// ============================================================================
 
 MovingObstacle::MovingObstacle(const Vector3& center, float radius, float speed)
     : GameObject(), circleCenter(center), circleRadius(radius), rotationSpeed(speed) {
@@ -329,9 +326,6 @@ void SubObjectiveManager::AddScore(int points) {
     int actualPoints = (int)(points * currentMultiplier);
     currentScore += actualPoints;
 
-    if (currentMultiplier > 1.0f) {
-        currentMultiplier = 1.0f;
-    }
 }
 
 int SubObjectiveManager::GetCollectiblesRemaining() const {

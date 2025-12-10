@@ -162,6 +162,11 @@ namespace NCL {
             HighScoreManager* highScoreManager;
             void DisplayHighScores(int startY);
 
+            // Add these variables for high score handling
+            bool scoreSaved = false;
+            void SaveFinalScore();
+            void CheckAndSaveHighScore();
+
         };
     }
 }

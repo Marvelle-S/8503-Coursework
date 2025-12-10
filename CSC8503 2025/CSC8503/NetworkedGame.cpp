@@ -79,7 +79,7 @@ NetworkedGame::~NetworkedGame() {
 // These changes prevent double-initialization and null pointer crashes
 
 void NetworkedGame::StartAsServer() {
-	std::cout << "\n=== Starting NetworkedGame as SERVER ===" << std::endl;
+	std::cout << "\n<== Starting NetworkedGame as SERVER ==>" << std::endl;
 
 	// CRITICAL FIX: Check if server already exists
 	if (thisServer) {
@@ -144,7 +144,7 @@ void NetworkedGame::StartAsServer() {
 }
 
 void NetworkedGame::StartAsClient(char a, char b, char c, char d) {
-	std::cout << "\n=== Starting NetworkedGame as CLIENT ===" << std::endl;
+	std::cout << "\n<== Starting NetworkedGame as CLIENT ==>" << std::endl;
 	std::cout << "Connecting to: " << (int)a << "." << (int)b << "." << (int)c << "." << (int)d << std::endl;
 
 	// CRITICAL FIX: Check if client already exists
@@ -212,6 +212,71 @@ void NetworkedGame::StartAsClient(char a, char b, char c, char d) {
 	std::cout << "NetworkedGame client initialized successfully" << std::endl;
 }
 
+// NEW METHOD: Print connected clients
+void NetworkedGame::PrintConnectedClients() {
+	std::cout << "\n<== NETWORK STATUS ==>" << std::endl;
+
+	if (thisServer) {
+		std::cout << "ROLE: SERVER (HOST)" << std::endl;
+		std::cout << "Port: " << NetworkBase::GetDefaultPort() << std::endl;
+
+		std::cout << "Connected Clients: 1 (Player 2)" << std::endl;
+		std::cout << "Max Players: 2" << std::endl;
+
+		std::cout << "\nConnected Players:" << std::endl;
+		std::cout << "1. Player 1 (HOST) - Local" << std::endl;
+		std::cout << "   Position: ";
+		if (playerObject) {
+			Vector3 pos = playerObject->GetTransform().GetPosition();
+			std::cout << "(" << pos.x << ", " << pos.y << ", " << pos.z << ")";
+		}
+		std::cout << std::endl;
+
+		std::cout << "2. Player 2 (CLIENT) - Remote" << std::endl;
+		std::cout << "   Position: ";
+		if (player2Object) {
+			Vector3 pos = player2Object->GetTransform().GetPosition();
+			std::cout << "(" << pos.x << ", " << pos.y << ", " << pos.z << ")";
+		}
+		std::cout << std::endl;
+
+		std::cout << "\nServer Stats:" << std::endl;
+		std::cout << "Packets Sent: " << packetsToSnapshot << std::endl;
+		std::cout << "Time to next packet: " << timeToNextPacket << "s" << std::endl;
+
+	}
+	else if (thisClient) {
+		std::cout << "ROLE: CLIENT" << std::endl;
+		std::cout << "Connected to Server: Yes" << std::endl;
+
+		std::cout << "\nPlayers in Game:" << std::endl;
+		std::cout << "1. Player 1 (HOST) - Remote" << std::endl;
+		std::cout << "   Position: ";
+		if (playerObject) {
+			Vector3 pos = playerObject->GetTransform().GetPosition();
+			std::cout << "(" << pos.x << ", " << pos.y << ", " << pos.z << ")";
+		}
+		std::cout << std::endl;
+
+		std::cout << "2. Player 2 (CLIENT) - Local" << std::endl;
+		std::cout << "   Position: ";
+		if (player2Object) {
+			Vector3 pos = player2Object->GetTransform().GetPosition();
+			std::cout << "(" << pos.x << ", " << pos.y << ", " << pos.z << ")";
+		}
+		std::cout << std::endl;
+
+	}
+	else {
+
+		//OLD CODE
+		std::cout << "Not connected to network" << std::endl;
+		std::cout << "Start as Server (F9) or Client (F10)" << std::endl;
+	}
+
+	std::cout << "<==================>\n" << std::endl;
+}
+
 void NetworkedGame::UpdateGame(float dt) {
 	timeToNextPacket -= dt;
 	if (timeToNextPacket < 0 && networkInitialized) {
@@ -230,7 +295,7 @@ void NetworkedGame::UpdateGame(float dt) {
 		cameraFollowPlayer = true;
 
 		GameObject* originalPlayerObject = playerObject;
-		
+
 		if (networkInitialized && localPlayer) {
 			playerObject = localPlayer;  // Let each player control their own object
 			lockedObject = localPlayer;
@@ -269,6 +334,12 @@ void NetworkedGame::UpdateGame(float dt) {
 				playerObject->GetRenderObject()->SetColour(Vector4(1.0f, 1.0f, 0.2f, 1.0f));
 			}
 		}
+		Debug::Print("Press M for client list", Vector2(5, 100), Debug::CYAN);
+	}
+
+	// ADD THIS: Check for 'M' key press to print connected clients
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::M)) {
+		PrintConnectedClients();
 	}
 }
 

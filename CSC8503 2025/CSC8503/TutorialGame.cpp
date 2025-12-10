@@ -31,13 +31,13 @@ using namespace NCL;
 using namespace CSC8503;
 
 TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRenderer, PhysicsSystem& inPhysics)
-	:	world(inWorld),
-		renderer(inRenderer),
-		physics(inPhysics)
+	: world(inWorld),
+	renderer(inRenderer),
+	physics(inPhysics)
 {
 
-	forceMagnitude	= 10.0f;
-	useGravity		= true;
+	forceMagnitude = 10.0f;
+	useGravity = true;
 	physics.UseGravity(useGravity);
 	inSelectionMode = false;
 
@@ -73,26 +73,26 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	controller->MapAxis(3, "XLook");
 	controller->MapAxis(4, "YLook");
 
-	cubeMesh	= renderer.LoadMesh("cube.msh");
-	sphereMesh	= renderer.LoadMesh("sphere.msh");
-	catMesh		= renderer.LoadMesh("ORIGAMI_Chat.msh");
-	kittenMesh	= renderer.LoadMesh("Kitten.msh");
+	cubeMesh = renderer.LoadMesh("cube.msh");
+	sphereMesh = renderer.LoadMesh("sphere.msh");
+	catMesh = renderer.LoadMesh("ORIGAMI_Chat.msh");
+	kittenMesh = renderer.LoadMesh("Kitten.msh");
 
-	enemyMesh	= renderer.LoadMesh("Keeper.msh");
+	enemyMesh = renderer.LoadMesh("Keeper.msh");
 	gooseMesh = renderer.LoadMesh("goose.msh");
 
-	bonusMesh	= renderer.LoadMesh("19463_Kitten_Head_v1.msh");
+	bonusMesh = renderer.LoadMesh("19463_Kitten_Head_v1.msh");
 	capsuleMesh = renderer.LoadMesh("capsule.msh");
 
-	defaultTex	= renderer.LoadTexture("Default.png");
-	checkerTex	= renderer.LoadTexture("checkerboardCustom.png");
-	glassTex	= renderer.LoadTexture("stainedglass.tga");
+	defaultTex = renderer.LoadTexture("Default.png");
+	checkerTex = renderer.LoadTexture("checkerboardCustom.png");
+	glassTex = renderer.LoadTexture("stainedglass.tga");
 
-	checkerMaterial.type		= MaterialType::Opaque;
-	checkerMaterial.diffuseTex	= checkerTex;
+	checkerMaterial.type = MaterialType::Opaque;
+	checkerMaterial.diffuseTex = checkerTex;
 
-	glassMaterial.type			= MaterialType::Transparent;
-	glassMaterial.diffuseTex	= glassTex;
+	glassMaterial.type = MaterialType::Transparent;
+	glassMaterial.diffuseTex = glassTex;
 
 	navGrid = new NavigationGrid("LevelGrid.txt");
 	navGridMap = new NavigationGrid("NavMeshMap.txt");
@@ -104,9 +104,12 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 
 	lockedObject = playerObject;
 	lockedOffset = Vector3(0, 5, 15);
+
+	// Initialize high score flag
+	scoreSaved = false;
 }
 
-TutorialGame::~TutorialGame()	{
+TutorialGame::~TutorialGame() {
 	delete navGrid;
 	delete navGridMap;
 	delete subObjectiveManager;
@@ -147,23 +150,40 @@ void TutorialGame::UpdateGame(float dt) {
 
 	UpdateMultiplayer(dt);
 
+	// Check and save high score when game ends
+	if ((objectiveFailed || objectiveComplete) && !scoreSaved) {
+		CheckAndSaveHighScore();
+	}
+
 	// Display objective info with timer
 	if (objectiveFailed) {
-		// GAME OVER - Show only failure message
+		// GAME OVER - Show failure message and high scores
 		Debug::Print("GAME OVER - TIME'S UP!", Vector2(35, 40), Debug::RED);
-		Debug::Print("Press F2 to restart", Vector2(38, 45), Debug::WHITE);
+
+		// Display high scores
+		DisplayHighScores(45);
+
+		Debug::Print("Press F2 to restart", Vector2(38, 90), Debug::WHITE);
 	}
 	else if (objectiveComplete) {
-		// VICTORY - Show only completion message
+		// VICTORY - Show completion message and high scores
 		if (subObjectiveManager) {
 			int finalScore = subObjectiveManager->GetCurrentScore();
 			Debug::Print("OBJECTIVE COMPLETE!", Vector2(35, 35), Debug::GREEN);
 			Debug::Print("Final Score: " + std::to_string(finalScore), Vector2(38, 40), Debug::YELLOW);
-			Debug::Print("Press F2 to restart", Vector2(38, 45), Debug::WHITE);
+
+			// Display high scores
+			DisplayHighScores(45);
+
+			Debug::Print("Press F2 to restart", Vector2(38, 90), Debug::WHITE);
 		}
 		else {
 			Debug::Print("OBJECTIVE COMPLETE!", Vector2(35, 40), Debug::GREEN);
-			Debug::Print("Press F2 to restart", Vector2(38, 45), Debug::WHITE);
+
+			// Display high scores
+			DisplayHighScores(45);
+
+			Debug::Print("Press F2 to restart", Vector2(38, 90), Debug::WHITE);
 		}
 	}
 	else {
@@ -246,6 +266,9 @@ void TutorialGame::UpdateGame(float dt) {
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F2)) {
 		std::cout << "F2 pressed - Restarting level..." << std::endl;
 
+		// Reset score saved flag
+		scoreSaved = false;
+
 		// Stop following player during restart
 		cameraFollowPlayer = false;
 		lockedObject = nullptr;
@@ -282,7 +305,7 @@ void TutorialGame::UpdateGame(float dt) {
 			subObjectiveManager = nullptr;
 		}
 
-		// Delete and recreate enemies (making sure since this is apparently a loadbearer on if this code evn works or not, im tired)
+		// Delete and recreate enemies
 		angryGoose = nullptr;
 		enemyCourier = nullptr;
 
@@ -380,7 +403,7 @@ void TutorialGame::UpdateGame(float dt) {
 
 	//This year we can draw debug textures as well!
 	// Debug::DrawTex(*defaultTex, Vector2(10, 10), Vector2(5, 5), Debug::WHITE);
-	
+
 	/*Debug::DrawLine(Vector3(), Vector3(0, 100, 0), Vector4(1, 0, 0, 1));
 	if (useGravity) {
 		Debug::Print("(G)ravity on", Vector2(5, 95), Debug::RED);
@@ -415,13 +438,65 @@ void TutorialGame::UpdateGame(float dt) {
 	}*/
 
 	SelectObject();
-	MoveSelectedObject();	
-	
+	MoveSelectedObject();
+
 	world.OperateOnContents(
 		[dt](GameObject* o) {
 			o->Update(dt);
 		}
 	);
+}
+
+void TutorialGame::CheckAndSaveHighScore() {
+	if (!subObjectiveManager) return;
+
+	int finalScore = subObjectiveManager->GetCurrentScore();
+
+	// Calculate time bonus (more time remaining = higher bonus)
+	float timeBonus = gameTimer * 10; // 10 points per second remaining
+	finalScore += (int)timeBonus;
+
+	// Add delivery bonus
+	finalScore += deliveryCount * 50;
+
+	// Check if it's a high score
+	if (highScoreManager->IsHighScore(finalScore)) {
+		// Save the high score
+		highScoreManager->AddScore(finalScore);
+		Debug::Print("NEW HIGH SCORE! " + std::to_string(finalScore), Vector2(35, 85), Debug::YELLOW);
+	}
+	else {
+		Debug::Print("Final Score: " + std::to_string(finalScore), Vector2(35, 85), Debug::WHITE);
+	}
+
+	scoreSaved = true;
+}
+
+void TutorialGame::DisplayHighScores(int startY) {
+	if (!highScoreManager) return;
+
+	auto topScores = highScoreManager->GetTopScores(3);
+
+	Debug::Print("=== HIGH SCORES ===", Vector2(35, startY), Debug::CYAN);
+
+	if (topScores.empty()) {
+		Debug::Print("No high scores yet!", Vector2(35, startY + 5), Debug::WHITE);
+		return;
+	}
+
+	for (size_t i = 0; i < topScores.size(); i++) {
+		std::string rank;
+		switch (i) {
+		case 0: rank = "1st: "; break;
+		case 1: rank = "2nd: "; break;
+		case 2: rank = "3rd: "; break;
+		default: rank = std::to_string(i + 1) + "th: ";
+		}
+
+		Debug::Print(rank + std::to_string(topScores[i].score),
+			Vector2(35, startY + 5 + (int)i * 5),
+			i == 0 ? Debug::YELLOW : Debug::WHITE);
+	}
 }
 
 void TutorialGame::InitCamera() {
@@ -462,7 +537,7 @@ void TutorialGame::InitWorld() {
 }
 
 void TutorialGame::InitLevel_01() {
-	std::cout << "=== Initializing Level 01 ===" << std::endl;
+	std::cout << "<== Initializing Level 01 ==>" << std::endl;
 
 	world.ClearAndErase();
 	physics.Clear();
@@ -1230,7 +1305,6 @@ GameObject* TutorialGame::AddAngryGooseToWorld(const Vector3& position) {
 		.SetScale(Vector3(meshSize, meshSize, meshSize))
 		.SetPosition(position);
 
-	// Use enemy mesh (or you can create a custom goose mesh)
 	goose->SetRenderObject(new RenderObject(goose->GetTransform(), gooseMesh, notexMaterial));
 	goose->SetPhysicsObject(new PhysicsObject(goose->GetTransform(), goose->GetBoundingVolume()));
 

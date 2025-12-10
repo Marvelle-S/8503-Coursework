@@ -29,6 +29,8 @@ namespace NCL::CSC8503 {
 
 		bool IsNetworkInitialized() const { return networkInitialized; }
 
+		void PrintConnectedClients();
+
 	protected:
 		void UpdateAsServer(float dt);
 		void UpdateAsClient(float dt);
