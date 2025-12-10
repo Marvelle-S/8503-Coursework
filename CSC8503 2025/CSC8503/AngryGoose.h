@@ -63,8 +63,8 @@ namespace NCL {
             float wanderTimer;
             float wanderDuration;
             const float ANNOYING_DURATION = 6.0f;
-            const float MIN_WANDER_TIME = 10.0f;
-            const float MAX_WANDER_TIME = 25.0f;
+            const float MIN_WANDER_TIME = 20.0f;
+            const float MAX_WANDER_TIME = 45.0f;
             const float DETECTION_RANGE = 50.0f;
             const float GRAB_RANGE = 10.0f;
             const float MOVEMENT_FORCE = 25.0f;

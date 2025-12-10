@@ -133,7 +133,7 @@ void TutorialGame::UpdateGame(float dt) {
 
 	HandleObjectInteraction();
 	UpdateObjective(dt);
-	UpdateCarryObjectDamage(dt);  // NEW: Check for object damage
+	UpdateCarryObjectDamage(dt);  // May be deprecated
 
 	UpdateSubObjectives(dt);
 
@@ -148,7 +148,6 @@ void TutorialGame::UpdateGame(float dt) {
 	UpdateMultiplayer(dt);
 
 	// Display objective info with timer
-	// MODIFY: Display objective info with NEW SCORE SYSTEM
 	if (objectiveFailed) {
 		// GAME OVER - Show only failure message
 		Debug::Print("GAME OVER - TIME'S UP!", Vector2(35, 40), Debug::RED);
