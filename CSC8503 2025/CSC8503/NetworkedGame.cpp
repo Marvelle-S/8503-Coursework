@@ -230,11 +230,16 @@ void NetworkedGame::UpdateGame(float dt) {
 		cameraFollowPlayer = true;
 
 		GameObject* originalPlayerObject = playerObject;
-		playerObject = localPlayer;
+		
+		if (networkInitialized && localPlayer) {
+			playerObject = localPlayer;  // Let each player control their own object
+			lockedObject = localPlayer;
+			cameraFollowPlayer = true;
 
-		TutorialGame::UpdateGame(dt);
+			TutorialGame::UpdateGame(dt);
 
-		playerObject = originalPlayerObject;
+			playerObject = originalPlayerObject;  // Restore
+		}
 	}
 	else {
 		TutorialGame::UpdateGame(dt);
@@ -284,6 +289,14 @@ void NetworkedGame::UpdateAsServer(float dt) {
 void NetworkedGame::UpdateAsClient(float dt) {
 	if (!thisClient) return;
 	thisClient->UpdateClient();
+
+	if (subObjectiveManager) {
+		ScoreUpdatePacket scorePacket;
+		scorePacket.newScore = subObjectiveManager->GetCurrentScore();
+		scorePacket.currentMultiplier = subObjectiveManager->GetCurrentMultiplier();
+		scorePacket.collectiblesRemaining = subObjectiveManager->GetCollectiblesRemaining();
+		thisClient->SendPacket(scorePacket);
+	}
 
 	// Send Player 2 state to server
 	if (player2Object) {
@@ -371,6 +384,14 @@ void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 		}
 		thisServer->SendGlobalPacket(packet);
 	}
+
+	if (subObjectiveManager) {
+		ScoreUpdatePacket scorePacket;
+		scorePacket.newScore = subObjectiveManager->GetCurrentScore();
+		scorePacket.currentMultiplier = subObjectiveManager->GetCurrentMultiplier();
+		scorePacket.collectiblesRemaining = subObjectiveManager->GetCollectiblesRemaining();
+		thisServer->SendGlobalPacket(scorePacket);
+	}
 }
 
 void NetworkedGame::UpdateMinimumState() {
@@ -440,6 +461,22 @@ void NetworkedGame::ReceivePacket(int type, GamePacket* payload, int source) {
 			if (targetObject->GetPhysicsObject()) {
 				targetObject->GetPhysicsObject()->SetLinearVelocity(packet->linearVelocity);
 				targetObject->GetPhysicsObject()->SetAngularVelocity(packet->angularVelocity);
+			}
+		}
+		break;
+	}
+
+	case Objective_Update: {
+		ScoreUpdatePacket* packet = (ScoreUpdatePacket*)payload;
+
+		if (thisClient && subObjectiveManager) {
+			subObjectiveManager->SetScore(packet->newScore);
+		}
+		else if (thisServer && subObjectiveManager) {
+			int clientScore = packet->newScore;
+			int serverScore = subObjectiveManager->GetCurrentScore();
+			if (clientScore > serverScore) {
+				subObjectiveManager->SetScore(clientScore);
 			}
 		}
 		break;

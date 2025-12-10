@@ -90,6 +90,10 @@ namespace NCL {
 
             void SetPlayer2(GameObject* player2);
 
+            void SetScore(int score) { currentScore = score; }
+            void SetMultiplier(float multiplier) { currentMultiplier = multiplier; }
+
+
         protected:
             GameWorld* gameWorld;
             NavigationGrid* navGrid;

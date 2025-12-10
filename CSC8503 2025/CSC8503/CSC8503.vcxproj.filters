@@ -43,6 +43,9 @@
     <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\TutorialGame.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="HighScoreManager.cpp">
+      <Filter>Header Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\AngryGoose.h">
@@ -92,6 +95,9 @@
     </ClInclude>
     <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\CSC8503.dir\Release\cmake_pch.hxx">
       <Filter>Precompile Header File</Filter>
+    </ClInclude>
+    <ClInclude Include="HighScoreManager.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

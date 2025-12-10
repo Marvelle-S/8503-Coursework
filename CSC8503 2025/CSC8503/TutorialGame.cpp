@@ -52,6 +52,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	playerYaw = 0.0f;
 	cameraOffset = Vector3(0, 10, 20);
 	subObjectiveManager = nullptr;
+	highScoreManager = new HighScoreManager("highscores.txt");
 
 
 	multiplayerManager = new MultiplayerGameManager();
@@ -110,6 +111,7 @@ TutorialGame::~TutorialGame()	{
 	delete navGridMap;
 	delete subObjectiveManager;
 	delete multiplayerManager;
+	delete highScoreManager;
 }
 
 void TutorialGame::UpdateGame(float dt) {

@@ -1,69 +1,67 @@
 #pragma once
 #include "NetworkBase.h"
-#include "Quaternion.h"
-
-
-using namespace NCL;
-using namespace Maths;
 
 namespace NCL::CSC8503 {
 
-	// Packet types
-	enum CustomPacketType {
-		Game_State_Sync = 100,
-		Objective_Update = 101,
-		Collectible_Collected = 102,
-		Enemy_State = 103
-	};
+    struct GameStateSyncPacket : public GamePacket {
+        int deliveryCount;
+        float gameTimer;
+        int currentScore;  // Already exists
+        bool objectiveComplete;
+        bool objectiveFailed;
 
-	// Sync game state (score, timer, deliveries)
-	struct GameStateSyncPacket : public GamePacket {
-		int deliveryCount;
-		float gameTimer;
-		int currentScore;
-		bool objectiveComplete;
-		bool objectiveFailed;
+        GameStateSyncPacket() {
+            type = Game_State_Sync;
+            size = sizeof(int) * 3 + sizeof(float) + sizeof(bool) * 2;
+        }
+    };
 
-		GameStateSyncPacket() {
-			type = Game_State_Sync;
-			size = sizeof(int) * 3 + sizeof(float) + sizeof(bool) * 2;
-		}
-	};
+    // NEW: Score update packet for real-time score synchronization
+    struct ScoreUpdatePacket : public GamePacket {
+        int newScore;
+        float currentMultiplier;
+        int collectiblesRemaining;
 
-	// Notify when objective delivered
-	struct ObjectiveUpdatePacket : public GamePacket {
-		int deliveryCount;
-		int scoreGained;
+        ScoreUpdatePacket() {
+            type = Objective_Update;
+            size = sizeof(int) * 2 + sizeof(float);
+        }
+    };
 
-		ObjectiveUpdatePacket() {
-			type = Objective_Update;
-			size = sizeof(int) * 2;
-		}
-	};
+    struct MultiplierZonePacket : public GamePacket {
+        int playerID;  // 0 = player1, 1 = player2
+        bool isInteracting;
+        bool completed;
+        float progress;
 
-	// Notify when collectible is collected
-	struct CollectiblePacket : public GamePacket {
-		int collectibleID;
-		int playerID;
+        MultiplierZonePacket() {
+            type = Player_Disconnected;  // Reusing unused packet type
+            size = sizeof(int) + sizeof(bool) * 2 + sizeof(float);
+        }
+    };
 
-		CollectiblePacket() {
-			type = Collectible_Collected;
-			size = sizeof(int) * 2;
-		}
-	};
+    struct PlayerPositionPacket : public GamePacket {
+        int playerID;
+        Vector3 position;
+        Quaternion orientation;
+        Vector3 velocity;
 
-	// Sync enemy AI state
-	struct EnemyStatePacket : public GamePacket {
-		int enemyID;
-		Vector3 position;
-		Quaternion orientation;
-		Vector3 targetPosition;
-		int currentState; // 0 = patrol, 1 = chase, etc.
+        PlayerPositionPacket() {
+            type = Player_Connected;
+            size = sizeof(int) + sizeof(Vector3) * 2 + sizeof(Quaternion);
+        }
+    };
 
-		EnemyStatePacket() {
-			type = Enemy_State;
-			size = sizeof(int) * 2 + sizeof(Vector3) * 2 + sizeof(Quaternion);
-		}
-	};
+    struct ObjectStatePacket : public GamePacket {
+        int objectID;
+        Vector3 position;
+        Quaternion orientation;
+        Vector3 linearVelocity;
+        Vector3 angularVelocity;
 
+        ObjectStatePacket() {
+            type = Full_State;
+            size = sizeof(int) + sizeof(Vector3) * 3 + sizeof(Quaternion);
+        }
+    };
 }
