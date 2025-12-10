@@ -254,9 +254,6 @@ void NetworkedGame::UpdateAsClient(float dt) {
 	// Update client (receive packets from server)
 	thisClient->UpdateClient();
 
-	// Client doesn't need to apply local input here because UpdateGame already handled it
-	// via the base class LockedObjectMovement() which now operates on localPlayer (player2Object)
-
 	// Send Player 2 state to server
 	if (player2Object) {
 		PlayerPositionPacket packet;
@@ -268,9 +265,6 @@ void NetworkedGame::UpdateAsClient(float dt) {
 		}
 		thisClient->SendPacket(packet);
 	}
-
-	// NOTE: Client does NOT control playerObject - that's controlled by the host
-	// The client just receives updates from the server about playerObject's position
 }
 
 void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
@@ -349,15 +343,12 @@ void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 }
 
 void NetworkedGame::UpdateMinimumState() {
-	// Not needed for basic implementation
 }
 
 void NetworkedGame::SpawnPlayer() {
-	// Called when a player connects
 }
 
 void NetworkedGame::StartLevel() {
-	// Initialize level for networked game
 	InitLevel_01();
 }
 
@@ -380,7 +371,7 @@ void NetworkedGame::ReceivePacket(int type, GamePacket* payload, int source) {
 
 		// SERVER: Receives Player 2 updates from client
 		if (thisServer && packet->playerID == 1 && player2Object) {
-			// Client is sending us their player2 position
+			// Client is sending their player2 position
 			player2Object->GetTransform().SetPosition(packet->position);
 			player2Object->GetTransform().SetOrientation(packet->orientation);
 			if (player2Object->GetPhysicsObject()) {
@@ -389,7 +380,7 @@ void NetworkedGame::ReceivePacket(int type, GamePacket* payload, int source) {
 		}
 		// CLIENT: Receives Player 1 updates from server (the host's player)
 		else if (thisClient && packet->playerID == 0 && playerObject) {
-			// Server is sending us player1 position (the host's player)
+			// Server is sending player1 position (the host's player)
 			playerObject->GetTransform().SetPosition(packet->position);
 			playerObject->GetTransform().SetOrientation(packet->orientation);
 			if (playerObject->GetPhysicsObject()) {
