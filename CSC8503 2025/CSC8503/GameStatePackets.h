@@ -1,67 +1,80 @@
 #pragma once
 #include "NetworkBase.h"
+#include "Quaternion.h"
 
-namespace NCL::CSC8503 {
+using namespace NCL;
+using namespace Maths;
 
-    struct GameStateSyncPacket : public GamePacket {
-        int deliveryCount;
-        float gameTimer;
-        int currentScore;  // Already exists
-        bool objectiveComplete;
-        bool objectiveFailed;
+namespace NCL {
+    namespace CSC8503 {
 
-        GameStateSyncPacket() {
-            type = Game_State_Sync;
-            size = sizeof(int) * 3 + sizeof(float) + sizeof(bool) * 2;
-        }
-    };
+        // Make sure these packet type constants exist
+        // If they're already defined elsewhere, remove these
+#ifndef CUSTOM_PACKET_TYPES_DEFINED
+        const int Game_State_Sync = 30;
+        const int Objective_Update = 31;
+        const int Multiplier_Zone_Update = 32;
+#endif
 
-    // NEW: Score update packet for real-time score synchronization
-    struct ScoreUpdatePacket : public GamePacket {
-        int newScore;
-        float currentMultiplier;
-        int collectiblesRemaining;
+        struct GameStateSyncPacket : public GamePacket {
+            int deliveryCount;
+            float gameTimer;
+            int currentScore;
+            bool objectiveComplete;
+            bool objectiveFailed;
 
-        ScoreUpdatePacket() {
-            type = Objective_Update;
-            size = sizeof(int) * 2 + sizeof(float);
-        }
-    };
+            GameStateSyncPacket() {
+                type = Game_State_Sync;
+                size = sizeof(int) * 3 + sizeof(float) + sizeof(bool) * 2;
+            }
+        };
 
-    struct MultiplierZonePacket : public GamePacket {
-        int playerID;  // 0 = player1, 1 = player2
-        bool isInteracting;
-        bool completed;
-        float progress;
+        struct ScoreUpdatePacket : public GamePacket {
+            int newScore;
+            float currentMultiplier;
+            int collectiblesRemaining;
 
-        MultiplierZonePacket() {
-            type = Player_Disconnected;  // Reusing unused packet type
-            size = sizeof(int) + sizeof(bool) * 2 + sizeof(float);
-        }
-    };
+            ScoreUpdatePacket() {
+                type = Objective_Update;
+                size = sizeof(int) * 2 + sizeof(float);
+            }
+        };
 
-    struct PlayerPositionPacket : public GamePacket {
-        int playerID;
-        Vector3 position;
-        Quaternion orientation;
-        Vector3 velocity;
+        struct MultiplierZonePacket : public GamePacket {
+            int playerID;  // 0 = player1, 1 = player2
+            bool isInteracting;
+            bool completed;
+            float progress;
 
-        PlayerPositionPacket() {
-            type = Player_Connected;
-            size = sizeof(int) + sizeof(Vector3) * 2 + sizeof(Quaternion);
-        }
-    };
+            MultiplierZonePacket() {
+                type = Multiplier_Zone_Update;
+                size = sizeof(int) + sizeof(bool) * 2 + sizeof(float);
+            }
+        };
 
-    struct ObjectStatePacket : public GamePacket {
-        int objectID;
-        Vector3 position;
-        Quaternion orientation;
-        Vector3 linearVelocity;
-        Vector3 angularVelocity;
+        struct PlayerPositionPacket : public GamePacket {
+            int playerID;
+            Vector3 position;
+            Quaternion orientation;
+            Vector3 velocity;
 
-        ObjectStatePacket() {
-            type = Full_State;
-            size = sizeof(int) + sizeof(Vector3) * 3 + sizeof(Quaternion);
-        }
-    };
+            PlayerPositionPacket() {
+                type = Player_Connected;
+                size = sizeof(int) + sizeof(Vector3) * 2 + sizeof(Quaternion);
+            }
+        };
+
+        struct ObjectStatePacket : public GamePacket {
+            int objectID;
+            Vector3 position;
+            Quaternion orientation;
+            Vector3 linearVelocity;
+            Vector3 angularVelocity;
+
+            ObjectStatePacket() {
+                type = Full_State;
+                size = sizeof(int) + sizeof(Vector3) * 3 + sizeof(Quaternion);
+            }
+        };
+    }
 }

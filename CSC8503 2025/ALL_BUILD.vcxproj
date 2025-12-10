@@ -17,7 +17,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{93DD2307-C4E1-36D4-B5E5-EB489522E2BD}</ProjectGuid>
+    <ProjectGuid>{C6BD3E77-76F4-36DE-ADCE-00D37CBF637B}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
     <Platform>x64</Platform>
@@ -68,11 +68,11 @@
     </Midl>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMakeLists.txt">
+    <CustomBuild Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMakeLists.txt">
       <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025" "-BC:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025" --check-stamp-file "C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025" "-BC:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025" --check-stamp-file "C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -80,12 +80,12 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\WindowsPaths.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMake\Utils.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0-rc3\CMakeCCompiler.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0-rc3\CMakeCXXCompiler.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0-rc3\CMakeRCCompiler.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0-rc3\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\WindowsPaths.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMake\Utils.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0\CMakeCCompiler.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0\CMakeCXXCompiler.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0\CMakeRCCompiler.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025" "-BC:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025" --check-stamp-file "C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025" "-BC:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025" --check-stamp-file "C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -93,8 +93,8 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\WindowsPaths.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMake\Utils.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0-rc3\CMakeCCompiler.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0-rc3\CMakeCXXCompiler.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0-rc3\CMakeRCCompiler.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0-rc3\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC-C.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.2\Modules\Platform\WindowsPaths.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMake\Utils.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0\CMakeCCompiler.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0\CMakeCXXCompiler.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0\CMakeRCCompiler.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMakeFiles\4.2.0\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
     </CustomBuild>
   </ItemGroup>
@@ -102,30 +102,30 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <ProjectReference Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\ZERO_CHECK.vcxproj">
-      <Project>{1B02F1AB-9C21-3922-93F5-7EE3AB44B572}</Project>
+    <ProjectReference Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\ZERO_CHECK.vcxproj">
+      <Project>{51202D99-52D5-3B2A-BBEE-A8ED4ACB8B69}</Project>
       <Name>ZERO_CHECK</Name>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\CSC8503.vcxproj">
-      <Project>{8FA2DA60-982A-3366-8E89-FFB68E282359}</Project>
+    <ProjectReference Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\CSC8503.vcxproj">
+      <Project>{1B8ADF71-5544-335D-9103-355589D77D39}</Project>
       <Name>CSC8503</Name>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CSC8503CoreClasses.vcxproj">
-      <Project>{4AF5B3C1-4867-3CDE-A82B-7A695C417E4F}</Project>
+    <ProjectReference Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CSC8503CoreClasses.vcxproj">
+      <Project>{078A1759-6926-3A7F-818B-5C3665EAD3AC}</Project>
       <Name>CSC8503CoreClasses</Name>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\GLTFLoader\GLTFLoader.vcxproj">
-      <Project>{DE5CBF1F-443D-3B3E-A8E4-6BFCE0751550}</Project>
+    <ProjectReference Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\GLTFLoader\GLTFLoader.vcxproj">
+      <Project>{C47DB603-1D09-3B95-81EE-C6245BCFE274}</Project>
       <Name>GLTFLoader</Name>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\NCLCoreClasses\NCLCoreClasses.vcxproj">
-      <Project>{9AAF666B-4A7D-33CF-BF23-CF8A9E24791E}</Project>
+    <ProjectReference Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\NCLCoreClasses\NCLCoreClasses.vcxproj">
+      <Project>{ED134023-B9E4-3B05-BC1E-2DF2B42893EE}</Project>
       <Name>NCLCoreClasses</Name>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OpenGLRendering.vcxproj">
-      <Project>{4D54A0D5-06E3-3A2D-A834-07B77828F41D}</Project>
+    <ProjectReference Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OpenGLRendering.vcxproj">
+      <Project>{F7F53E18-E94C-353D-B500-3ABCE4831BE8}</Project>
       <Name>OpenGLRendering</Name>
     </ProjectReference>
   </ItemGroup>

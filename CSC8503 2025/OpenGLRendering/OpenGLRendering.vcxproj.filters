@@ -1,69 +1,69 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\CMakeFiles\OpenGLRendering.dir\cmake_pch.cxx">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\CMakeFiles\OpenGLRendering.dir\cmake_pch.cxx">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLTexture.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLTexture.h">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLShader.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLShader.h">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLRenderer.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLRenderer.h">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLMesh.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLMesh.h">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLComputeShader.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLComputeShader.h">
       <Filter>Header Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLTexture.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLTexture.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLShader.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLShader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLRenderer.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLRenderer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLMesh.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLMesh.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLComputeShader.cpp">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OGLComputeShader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\glad\gl.h">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\glad\gl.h">
       <Filter>GLAD</Filter>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\glad\gl.c">
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\glad\gl.c">
       <Filter>GLAD</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\CMakeFiles\OpenGLRendering.dir\Debug\cmake_pch.hxx">
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\CMakeFiles\OpenGLRendering.dir\Debug\cmake_pch.hxx">
       <Filter>Precompile Header File</Filter>
     </ClInclude>
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\CMakeFiles\OpenGLRendering.dir\Release\cmake_pch.hxx">
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\CMakeFiles\OpenGLRendering.dir\Release\cmake_pch.hxx">
       <Filter>Precompile Header File</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\CMakeLists.txt" />
+    <CustomBuild Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="GLAD">
-      <UniqueIdentifier>{2B5CEFC4-7327-3B22-95EA-A0D1CB912048}</UniqueIdentifier>
+      <UniqueIdentifier>{16A91EA6-2A57-36E2-9365-E8B93BC33964}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
-      <UniqueIdentifier>{CAB97942-FFCD-37CD-A2AC-DB8B9796B4B0}</UniqueIdentifier>
+      <UniqueIdentifier>{14AE9EA8-F4A7-3A7E-BD52-B4EFA85FA28A}</UniqueIdentifier>
     </Filter>
     <Filter Include="Precompile Header File">
-      <UniqueIdentifier>{B9C67174-B5C1-313B-8CD5-E627CAA1AB7F}</UniqueIdentifier>
+      <UniqueIdentifier>{F3BFE7AF-1BAE-3DF2-998A-6B0A5992BEF0}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{840D194A-D76C-3FFE-8C64-637A4773D644}</UniqueIdentifier>
+      <UniqueIdentifier>{56A85209-795A-32E9-9D67-CD05CF0D365E}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

@@ -519,7 +519,7 @@ void TutorialGame::InitLevel_01() {
 	}
 
 	try {
-		enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(-4.42105f, 7.84825f, 38.1152f));
+		// enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(-4.42105f, 7.84825f, 38.1152f));
 		std::cout << "Enemy Courier spawned" << std::endl;
 	}
 	catch (const std::exception& e) {
@@ -1024,7 +1024,6 @@ void TutorialGame::CheckObjectiveCompletion() {
 	if (distance < zoneRadius && heldObject == carryObject) {
 		deliveryCount++;
 
-		// NEW: Add score for delivery (3 points)
 		if (subObjectiveManager) {
 			subObjectiveManager->AddScore(3);
 		}

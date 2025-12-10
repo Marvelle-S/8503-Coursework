@@ -14,6 +14,9 @@ enum BasicNetworkMessages {
 	Received_State, //received from a client, informs that its received packet n
 	Player_Connected,
 	Player_Disconnected,
+	Game_State_Sync,
+	Objective_Update,
+	Multiplier_Zone_Update,
 	Shutdown
 };
 

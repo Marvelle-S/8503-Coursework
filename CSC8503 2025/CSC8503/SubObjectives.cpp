@@ -356,11 +356,12 @@ Vector3 SubObjectiveManager::GetRandomNavGridPosition() {
     int gridHeight = navGrid->GetGridHeight();
     Vector3 offset = navGrid->GetWorldOffset();
 
-    float maxX = (gridWidth - 1) * nodeSize;
-    float maxZ = (gridHeight - 1) * nodeSize;
+    // FIX: Add explicit float casts to prevent warnings
+    float maxX = (float)((gridWidth - 1) * nodeSize);
+    float maxZ = (float)((gridHeight - 1) * nodeSize);
 
-    float x = (rand() % (int)maxX);
-    float z = (rand() % (int)maxZ);
+    float x = (float)(rand() % (int)maxX);
+    float z = (float)(rand() % (int)maxZ);
 
     return Vector3(x, 0, z) + offset;
 }
