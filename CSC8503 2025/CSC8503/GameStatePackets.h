@@ -8,8 +8,6 @@ using namespace Maths;
 namespace NCL {
     namespace CSC8503 {
 
-        // Make sure these packet type constants exist
-        // If they're already defined elsewhere, remove these
 #ifndef CUSTOM_PACKET_TYPES_DEFINED
         const int Game_State_Sync = 30;
         const int Objective_Update = 31;

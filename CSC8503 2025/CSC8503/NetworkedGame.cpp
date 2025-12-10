@@ -28,31 +28,6 @@ struct MessagePacket : public GamePacket {
 	}
 };
 
-struct PlayerPositionPacket : public GamePacket {
-	int playerID;
-	Vector3 position;
-	Quaternion orientation;
-	Vector3 velocity;
-
-	PlayerPositionPacket() {
-		type = Player_Connected;
-		size = sizeof(int) + sizeof(Vector3) * 2 + sizeof(Quaternion);
-	}
-};
-
-struct ObjectStatePacket : public GamePacket {
-	int objectID;
-	Vector3 position;
-	Quaternion orientation;
-	Vector3 linearVelocity;
-	Vector3 angularVelocity;
-
-	ObjectStatePacket() {
-		type = Full_State;
-		size = sizeof(int) + sizeof(Vector3) * 3 + sizeof(Quaternion);
-	}
-};
-
 NetworkedGame::NetworkedGame(GameWorld& gameWorld, GameTechRendererInterface& renderer, PhysicsSystem& physics)
 	: TutorialGame(gameWorld, renderer, physics)
 {
