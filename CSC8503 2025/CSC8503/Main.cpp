@@ -10,7 +10,7 @@
 #include "NavigationGrid.h"
 #include "NavigationMesh.h"
 
-#include "TutorialGame.h"
+// #include "TutorialGame.h"
 #include "NetworkedGame.h"
 
 #include "PushdownMachine.h"
@@ -180,7 +180,7 @@ int main() {
 		return 0;
 	}
 
-	// Now start the actual game
+	// Start upactual game
 	std::cout << "Initializing game world..." << std::endl;
 	w->ShowOSPointer(false);
 	w->LockMouseToWindow(true);
@@ -192,14 +192,12 @@ int main() {
 	GameTechRenderer* renderer = new GameTechRenderer(*world);
 #endif
 
-	// Use NetworkedGame instead of TutorialGame for multiplayer support
+	// Using NetworkedGame for multiplayer functionality
 	NetworkedGame* g = new NetworkedGame(*world, *renderer, *physics);
 
-	// IMPORTANT: Initialize the level BEFORE multiplayer
 	std::cout << "Loading level..." << std::endl;
 	g->InitLevel_01();
 
-	// Initialize multiplayer networking AFTER level is loaded
 	std::cout << "Initializing multiplayer networking..." << std::endl;
 
 	if (selectedMode == MultiplayerGameManager::MULTIPLAYER_HOST) {

@@ -15,7 +15,7 @@ using namespace CSC8503;
 
 MovingObstacle::MovingObstacle(const Vector3& center, float radius, float speed)
     : GameObject(), circleCenter(center), circleRadius(radius), rotationSpeed(speed) {
-    currentAngle = (rand() % 360) * (3.14159f / 180.0f); // Random starting angle
+    currentAngle = (rand() % 360) * (3.14159f / 180.0f);
 }
 
 MovingObstacle::~MovingObstacle() {
@@ -24,26 +24,19 @@ MovingObstacle::~MovingObstacle() {
 void MovingObstacle::Update(float dt) {
     currentAngle += rotationSpeed * dt;
 
-    // Keep angle in range [0, 2*PI]
     if (currentAngle > 6.28318f) {
         currentAngle -= 6.28318f;
     }
 
-    // Calculate new position on circle
     float x = circleCenter.x + circleRadius * cos(currentAngle);
     float z = circleCenter.z + circleRadius * sin(currentAngle);
 
     GetTransform().SetPosition(Vector3(x, circleCenter.y, z));
 
-    // Rotate the obstacle to face movement direction
-    float facingAngle = currentAngle + 1.57079f; // +90 degrees
+    float facingAngle = currentAngle + 1.57079f;
     Quaternion rotation = Quaternion::EulerAnglesToQuaternion(0, facingAngle * (180.0f / 3.14159f), 0);
     GetTransform().SetOrientation(rotation);
 }
-
-// ============================================================================
-// CollectibleBall Implementation
-// ============================================================================
 
 CollectibleBall::CollectibleBall(int scoreVal)
     : GameObject(), scoreValue(scoreVal), collected(false) {
@@ -54,15 +47,10 @@ CollectibleBall::~CollectibleBall() {
 
 void CollectibleBall::Collect() {
     collected = true;
-    // Make invisible
     if (GetRenderObject()) {
         GetRenderObject()->SetColour(Vector4(0, 0, 0, 0));
     }
 }
-
-// ============================================================================
-// MultiplierZone Implementation
-// ============================================================================
 
 MultiplierZone::MultiplierZone(float multiplier)
     : GameObject(), scoreMultiplier(multiplier), interactionProgress(0.0f),
@@ -81,7 +69,6 @@ void MultiplierZone::Update(float dt) {
             interactionProgress = interactionDuration;
         }
 
-        // Update color from blue to green based on progress
         float progress = interactionProgress / interactionDuration;
         Vector4 color = Vector4(0, progress, 1.0f - progress, 0.7f);
         if (GetRenderObject()) {
@@ -96,7 +83,7 @@ bool MultiplierZone::IsPlayerInZone(GameObject* player) {
     Vector3 diff = player->GetTransform().GetPosition() - GetTransform().GetPosition();
     float distance = sqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
 
-    return distance < 5.0f; // Zone radius
+    return distance < 5.0f;
 }
 
 void MultiplierZone::StartInteraction() {
@@ -111,7 +98,7 @@ void MultiplierZone::StopInteraction() {
 
 
 SubObjectiveManager::SubObjectiveManager(GameWorld* world, NavigationGrid* navGrid, GameObject* player)
-    : gameWorld(world), navGrid(navGrid), playerObject(player) {
+    : gameWorld(world), navGrid(navGrid), playerObject(player), player2Object(nullptr) {
     activeMultiplierZone = nullptr;
     currentScore = 0;
     currentMultiplier = 1.0f;
@@ -121,13 +108,11 @@ SubObjectiveManager::SubObjectiveManager(GameWorld* world, NavigationGrid* navGr
 SubObjectiveManager::~SubObjectiveManager() {
     Cleanup();
 
-    // Clean up any remaining collectibles
     for (CollectibleBall* ball : collectibles) {
         delete ball;
     }
     collectibles.clear();
 
-    // Clean up obstacles
     for (MovingObstacle* obs : obstacles) {
         delete obs;
     }
@@ -143,19 +128,14 @@ void SubObjectiveManager::Update(float dt) {
         multiplierZoneSpawnTimer = 0.0f;
     }
 
-    // FIX: Use deferred deletion instead of immediate deletion
     if (activeMultiplierZone && activeMultiplierZone->IsCompleted()) {
         currentMultiplier = activeMultiplierZone->GetMultiplier();
 
-        // Option 1: Just make it invisible and mark as inactive (safest)
         if (activeMultiplierZone->GetRenderObject()) {
             activeMultiplierZone->GetRenderObject()->SetColour(Vector4(0, 0, 0, 0));
         }
 
-        // Remove it from world WITHOUT deleting (pass false)
         gameWorld->RemoveGameObject(activeMultiplierZone, false);
-
-        // Store pointer for later deletion
         completedZones.push_back(activeMultiplierZone);
         activeMultiplierZone = nullptr;
     }
@@ -187,9 +167,8 @@ void SubObjectiveManager::SpawnMovingObstacles(int count, Rendering::Mesh* mesh,
 
         obstacle->GetTransform().SetScale(obstacleSize * 2.0f);
 
-        // Set up rendering with provided mesh and material
         obstacle->SetRenderObject(new RenderObject(obstacle->GetTransform(), mesh, material));
-        obstacle->GetRenderObject()->SetColour(Vector4(0.5f, 0.5f, 0.5f, 1)); // Gray
+        obstacle->GetRenderObject()->SetColour(Vector4(0.5f, 0.5f, 0.5f, 1));
 
         PhysicsObject* physObj = new PhysicsObject(obstacle->GetTransform(), obstacle->GetBoundingVolume());
         physObj->SetInverseMass(0);
@@ -206,7 +185,7 @@ void SubObjectiveManager::SpawnCollectibleBalls(int count, Rendering::Mesh* mesh
 
     for (int i = 0; i < count; ++i) {
         Vector3 position = GetRandomNavGridPosition();
-        position.y = 2.0f; // Hover slightly above ground
+        position.y = 2.0f;
 
         while (!IsPositionClear(position, 3.0f)) {
             position = GetRandomNavGridPosition();
@@ -222,9 +201,8 @@ void SubObjectiveManager::SpawnCollectibleBalls(int count, Rendering::Mesh* mesh
             .SetScale(Vector3(1, 1, 1))
             .SetPosition(position);
 
-        // Set up rendering
         ball->SetRenderObject(new RenderObject(ball->GetTransform(), mesh, material));
-        ball->GetRenderObject()->SetColour(Vector4(1, 1, 0, 1)); // Yellow
+        ball->GetRenderObject()->SetColour(Vector4(1, 1, 0, 1));
 
         PhysicsObject* physObj = new PhysicsObject(ball->GetTransform(), ball->GetBoundingVolume());
         physObj->SetInverseMass(0);
@@ -240,7 +218,7 @@ void SubObjectiveManager::SpawnMultiplierZone(Rendering::Mesh* mesh, GameTechMat
     if (!navGrid || activeMultiplierZone) return;
 
     Vector3 position = GetRandomNavGridPosition();
-    position.y = -1.0f; // Slightly below ground level
+    position.y = -1.0f;
 
     while (!IsPositionClear(position, 6.0f)) {
         position = GetRandomNavGridPosition();
@@ -258,9 +236,8 @@ void SubObjectiveManager::SpawnMultiplierZone(Rendering::Mesh* mesh, GameTechMat
         .SetScale(zoneSize * 2.0f)
         .SetPosition(position);
 
-    // Set up rendering with transparency
     activeMultiplierZone->SetRenderObject(new RenderObject(activeMultiplierZone->GetTransform(), mesh, material));
-    activeMultiplierZone->GetRenderObject()->SetColour(Vector4(0, 0, 1, 0.7f)); // Blue transparent
+    activeMultiplierZone->GetRenderObject()->SetColour(Vector4(0, 0, 1, 0.7f));
 
     PhysicsObject* physObj = new PhysicsObject(activeMultiplierZone->GetTransform(), activeMultiplierZone->GetBoundingVolume());
     physObj->SetInverseMass(0);
@@ -271,36 +248,46 @@ void SubObjectiveManager::SpawnMultiplierZone(Rendering::Mesh* mesh, GameTechMat
 }
 
 void SubObjectiveManager::CheckCollectibles() {
-    if (!playerObject) return;
+    // Check both players for collectible pickup
+    std::vector<GameObject*> players;
+    if (playerObject) players.push_back(playerObject);
+    if (player2Object) players.push_back(player2Object);
 
-    Vector3 playerPos = playerObject->GetTransform().GetPosition();
     std::vector<CollectibleBall*> toRemove;
 
-    for (CollectibleBall* ball : collectibles) {
-        if (ball && !ball->IsCollected()) {
-            Vector3 ballPos = ball->GetTransform().GetPosition();
-            Vector3 diff = playerPos - ballPos;
-            float distance = sqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+    for (GameObject* player : players) {
+        if (!player) continue;
 
-            if (distance < 2.0f) { // Collection radius
-                ball->Collect();
-                int points = ball->GetScoreValue();
-                AddScore(points);
+        Vector3 playerPos = player->GetTransform().GetPosition();
 
-                // Remove from game world WITHOUT deleting yet (safe removal)
-                gameWorld->RemoveGameObject(ball, false);
-                toRemove.push_back(ball);
+        for (CollectibleBall* ball : collectibles) {
+            if (ball && !ball->IsCollected()) {
+                Vector3 ballPos = ball->GetTransform().GetPosition();
+                Vector3 diff = playerPos - ballPos;
+                float distance = sqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+
+                if (distance < 2.0f) {
+                    ball->Collect();
+                    int points = ball->GetScoreValue();
+                    AddScore(points);
+
+                    gameWorld->RemoveGameObject(ball, false);
+
+                    // Only add to removal list once
+                    if (std::find(toRemove.begin(), toRemove.end(), ball) == toRemove.end()) {
+                        toRemove.push_back(ball);
+                    }
+                }
             }
         }
     }
 
-    // Remove collected balls from our tracking list
+    // Remove collected balls from tracking list
     for (CollectibleBall* ball : toRemove) {
         auto it = std::find(collectibles.begin(), collectibles.end(), ball);
         if (it != collectibles.end()) {
             collectibles.erase(it);
         }
-        // Store for cleanup later
         collectedBalls.push_back(ball);
     }
 }
@@ -313,9 +300,24 @@ void SubObjectiveManager::CheckMultiplierInteraction(bool interactPressed, bool 
         return;
     }
 
-    bool inZone = activeMultiplierZone->IsPlayerInZone(playerObject);
+    // Check if EITHER player is in zone and pressing interact
+    bool anyPlayerInZoneAndInteracting = false;
 
-    if (inZone && interactPressed) {
+    if (playerObject) {
+        bool inZone = activeMultiplierZone->IsPlayerInZone(playerObject);
+        if (inZone && interactPressed) {
+            anyPlayerInZoneAndInteracting = true;
+        }
+    }
+
+    if (player2Object) {
+        bool inZone = activeMultiplierZone->IsPlayerInZone(player2Object);
+        if (inZone && interactPressed) {
+            anyPlayerInZoneAndInteracting = true;
+        }
+    }
+
+    if (anyPlayerInZoneAndInteracting) {
         activeMultiplierZone->StartInteraction();
     }
     else {
@@ -327,7 +329,6 @@ void SubObjectiveManager::AddScore(int points) {
     int actualPoints = (int)(points * currentMultiplier);
     currentScore += actualPoints;
 
-    // Reset multiplier after use
     if (currentMultiplier > 1.0f) {
         currentMultiplier = 1.0f;
     }
@@ -365,9 +366,16 @@ Vector3 SubObjectiveManager::GetRandomNavGridPosition() {
 }
 
 bool SubObjectiveManager::IsPositionClear(const Vector3& position, float clearanceRadius) {
-    // Check against player
+    // Check against player 1
     if (playerObject) {
         Vector3 diff = playerObject->GetTransform().GetPosition() - position;
+        float distance = sqrt(diff.x * diff.x + diff.z * diff.z);
+        if (distance < clearanceRadius + 5.0f) return false;
+    }
+
+    // Check against player 2
+    if (player2Object) {
+        Vector3 diff = player2Object->GetTransform().GetPosition() - position;
         float distance = sqrt(diff.x * diff.x + diff.z * diff.z);
         if (distance < clearanceRadius + 5.0f) return false;
     }
@@ -398,6 +406,9 @@ void SubObjectiveManager::SetMeshReferences(Rendering::Mesh* cube, GameTechMater
     cachedGlassMaterial = &glass;
 }
 
+void SubObjectiveManager::SetPlayer2(GameObject* player2) {
+    player2Object = player2;
+}
 
 void SubObjectiveManager::Cleanup() {
     for (MultiplierZone* zone : completedZones) {

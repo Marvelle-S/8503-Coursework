@@ -38,67 +38,28 @@ void MultiplayerGameManager::InitializeSinglePlayer() {
 }
 
 bool MultiplayerGameManager::InitializeAsHost() {
-    std::cout << "\n=== Initializing as HOST ===" << std::endl;
-
-    // Create server
-    server = new GameServer(NetworkBase::GetDefaultPort(), 4);
-
-    if (!server) {
-        std::cout << "ERROR: Failed to create server!" << std::endl;
-        return false;
-    }
-
-    if (gameWorld) {
-        server->SetGameWorld(*gameWorld);
-    }
+    std::cout << "\n=== Initializing MultiplayerGameManager as HOST ===" << std::endl;
 
     mode = MULTIPLAYER_HOST;
-    std::cout << "Successfully initialized as HOST" << std::endl;
+
+    std::cout << "MultiplayerGameManager set to HOST mode" << std::endl;
+    std::cout << "NOTE: Actual server will be created by NetworkedGame" << std::endl;
+
     return true;
 }
 
 bool MultiplayerGameManager::InitializeAsClient(const std::string& ipAddress) {
-    std::cout << "\n=== Initializing as CLIENT ===" << std::endl;
-    std::cout << "Connecting to: " << ipAddress << std::endl;
-
-    // Parse IP address
-    int a, b, c, d;
-    if (sscanf_s(ipAddress.c_str(), "%d.%d.%d.%d", &a, &b, &c, &d) != 4) {
-        std::cout << "ERROR: Invalid IP format!" << std::endl;
-        return false;
-    }
-
-    // Create client
-    client = new GameClient();
-
-    if (!client) {
-        std::cout << "ERROR: Failed to create client!" << std::endl;
-        return false;
-    }
-
-    // Attempt connection
-    std::cout << "Attempting to connect..." << std::endl;
-    if (!client->Connect(a, b, c, d, NetworkBase::GetDefaultPort())) {
-        std::cout << "ERROR: Failed to connect to server!" << std::endl;
-        delete client;
-        client = nullptr;
-        return false;
-    }
+    std::cout << "\n=== Initializing MultiplayerGameManager as CLIENT ===" << std::endl;
 
     mode = MULTIPLAYER_CLIENT;
-    std::cout << "Successfully connected as CLIENT" << std::endl;
+
+    std::cout << "MultiplayerGameManager set to CLIENT mode" << std::endl;
+    std::cout << "NOTE: Actual client connection will be handled by NetworkedGame" << std::endl;
+
     return true;
 }
 
 void MultiplayerGameManager::Update(float dt) {
-    if (mode == MULTIPLAYER_HOST && server) {
-        server->UpdateServer();
-    }
-    else if (mode == MULTIPLAYER_CLIENT && client) {
-        client->UpdateClient();
-    }
-
-    // Update carry object weight based on nearby players
     UpdateCarryObjectWeight();
 }
 

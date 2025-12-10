@@ -28,7 +28,6 @@ struct MessagePacket : public GamePacket {
 	}
 };
 
-// Packet for syncing player positions
 struct PlayerPositionPacket : public GamePacket {
 	int playerID;
 	Vector3 position;
@@ -41,7 +40,6 @@ struct PlayerPositionPacket : public GamePacket {
 	}
 };
 
-// Packet for syncing object positions
 struct ObjectStatePacket : public GamePacket {
 	int objectID;
 	Vector3 position;
@@ -77,10 +75,18 @@ NetworkedGame::~NetworkedGame() {
 	}
 }
 
+// CRITICAL FIXES for NetworkedGame.cpp
+// These changes prevent double-initialization and null pointer crashes
+
 void NetworkedGame::StartAsServer() {
 	std::cout << "\n=== Starting NetworkedGame as SERVER ===" << std::endl;
 
-	// MAX 1 CLIENT (2 players total: host + 1 client)
+	// CRITICAL FIX: Check if server already exists
+	if (thisServer) {
+		std::cout << "WARNING: Server already exists, skipping creation" << std::endl;
+		return;
+	}
+
 	thisServer = new GameServer(NetworkBase::GetDefaultPort(), 1);
 
 	if (!thisServer) {
@@ -94,30 +100,58 @@ void NetworkedGame::StartAsServer() {
 	thisServer->RegisterPacketHandler(Player_Connected, this);
 	thisServer->SetGameWorld(world);
 
-	// Create BOTH player objects on the server
-	// Player 1 (host controls this)
-	if (!playerObject) {
-		std::cout << "ERROR: playerObject not found! Make sure InitLevel_01() was called first!" << std::endl;
-	}
-
-	// Player 2 (client will control this) - spawn at different location
+	// CRITICAL FIX: Only create player2 if it doesn't exist
 	if (!player2Object) {
-		player2Object = AddPlayer2ToWorld(Vector3(5, 6, -29));
+		// Make sure spawn position is valid
+		Vector3 spawnPos = Vector3(5, 6, -29);
+		player2Object = AddPlayer2ToWorld(spawnPos);
 		std::cout << "Created player2Object at spawn position" << std::endl;
+	}
+	else {
+		std::cout << "Player2 already exists, skipping creation" << std::endl;
 	}
 
 	// HOST controls playerObject (Player 1)
 	localPlayer = playerObject;
 
+	// CRITICAL FIX: Check multiplayerManager exists before using
+	if (multiplayerManager) {
+		// Don't call InitializeAsHost again if already initialized
+		if (multiplayerManager->GetMode() != MultiplayerGameManager::MULTIPLAYER_HOST) {
+			multiplayerManager->InitializeAsHost();
+		}
+
+		// Ensure objects exist before setting them
+		if (carryObject) multiplayerManager->SetCarryObject(carryObject);
+		if (playerObject) multiplayerManager->SetPlayer1(playerObject);
+		if (player2Object) multiplayerManager->SetPlayer2(player2Object);
+
+		multiplayerManager->UpdateCarryObjectWeight();
+		std::cout << "Multiplayer manager configured for HOST" << std::endl;
+	}
+	else {
+		std::cout << "WARNING: multiplayerManager is null!" << std::endl;
+	}
+
+	// Update sub-objectives to track both players
+	if (subObjectiveManager) {
+		subObjectiveManager->SetPlayer2(player2Object);
+		std::cout << "Sub-objectives now track both players" << std::endl;
+	}
+
 	networkInitialized = true;
 	std::cout << "NetworkedGame server initialized successfully" << std::endl;
-	std::cout << "Max clients: 1 (2 players total)" << std::endl;
-	std::cout << "HOST controls Player 1 (playerObject)" << std::endl;
 }
 
 void NetworkedGame::StartAsClient(char a, char b, char c, char d) {
 	std::cout << "\n=== Starting NetworkedGame as CLIENT ===" << std::endl;
 	std::cout << "Connecting to: " << (int)a << "." << (int)b << "." << (int)c << "." << (int)d << std::endl;
+
+	// CRITICAL FIX: Check if client already exists
+	if (thisClient) {
+		std::cout << "WARNING: Client already exists, skipping creation" << std::endl;
+		return;
+	}
 
 	thisClient = new GameClient();
 
@@ -140,25 +174,45 @@ void NetworkedGame::StartAsClient(char a, char b, char c, char d) {
 	thisClient->RegisterPacketHandler(Game_State_Sync, this);
 	thisClient->RegisterPacketHandler(Objective_Update, this);
 
-	// Create BOTH player objects on the client
-	// Player 1 exists from InitLevel_01() - this is the REMOTE player (host controls it)
-
-	// Player 2 (client controls this) - spawn at different location
+	// CRITICAL FIX: Only create player2 if it doesn't exist
 	if (!player2Object) {
-		player2Object = AddPlayer2ToWorld(Vector3(5, 6, -29));
+		Vector3 spawnPos = Vector3(5, 6, -29);
+		player2Object = AddPlayer2ToWorld(spawnPos);
 		std::cout << "Created player2Object at spawn position" << std::endl;
 	}
 
-	// CLIENT controls player2Object (Player 2) - THIS IS YOUR LOCAL PLAYER
+	// CLIENT controls player2Object (Player 2)
 	localPlayer = player2Object;
+
+	// CRITICAL FIX: Check multiplayerManager exists
+	if (multiplayerManager) {
+		// Don't re-initialize if already a client
+		if (multiplayerManager->GetMode() != MultiplayerGameManager::MULTIPLAYER_CLIENT) {
+			std::string ipStr = std::to_string((int)a) + "." +
+				std::to_string((int)b) + "." +
+				std::to_string((int)c) + "." +
+				std::to_string((int)d);
+			multiplayerManager->InitializeAsClient(ipStr);
+		}
+
+		if (carryObject) multiplayerManager->SetCarryObject(carryObject);
+		if (playerObject) multiplayerManager->SetPlayer1(playerObject);
+		if (player2Object) multiplayerManager->SetPlayer2(player2Object);
+
+		multiplayerManager->UpdateCarryObjectWeight();
+		std::cout << "Multiplayer manager configured for CLIENT" << std::endl;
+	}
+
+	if (subObjectiveManager) {
+		subObjectiveManager->SetPlayer2(player2Object);
+		std::cout << "Sub-objectives now track both players" << std::endl;
+	}
 
 	networkInitialized = true;
 	std::cout << "NetworkedGame client initialized successfully" << std::endl;
-	std::cout << "CLIENT controls Player 2 (player2Object)" << std::endl;
 }
 
 void NetworkedGame::UpdateGame(float dt) {
-	// Handle networking updates
 	timeToNextPacket -= dt;
 	if (timeToNextPacket < 0 && networkInitialized) {
 		if (thisServer) {
@@ -167,57 +221,45 @@ void NetworkedGame::UpdateGame(float dt) {
 		else if (thisClient) {
 			UpdateAsClient(dt);
 		}
-		timeToNextPacket += 1.0f / 20.0f; // 20hz update rate
+		timeToNextPacket += 1.0f / 20.0f;
 	}
 
-	// CRITICAL FIX: Override the locked object BEFORE calling base UpdateGame
-	// This ensures TutorialGame uses the correct player for camera and movement
+	// Override playerObject for base class to use correct local player
 	if (networkInitialized && localPlayer) {
-		// Force the base class to use our local player
 		lockedObject = localPlayer;
 		cameraFollowPlayer = true;
 
-		// IMPORTANT: Also override playerObject temporarily so LockedObjectMovement works
 		GameObject* originalPlayerObject = playerObject;
-
-		// Make the base class think our localPlayer is the "playerObject"
 		playerObject = localPlayer;
 
-		// Call base game update with our substitution
 		TutorialGame::UpdateGame(dt);
 
-		// Restore the original playerObject
 		playerObject = originalPlayerObject;
 	}
 	else {
-		// Normal single-player behavior
 		TutorialGame::UpdateGame(dt);
 	}
 
-	// Display which player you're controlling with clear visual feedback
+	// Visual feedback
 	if (networkInitialized) {
 		if (thisServer) {
-			Debug::Print("YOU ARE: PLAYER 1 (HOST) - GREEN SPHERE", Vector2(5, 5), Debug::GREEN);
-			Debug::Print("OTHER PLAYER: PLAYER 2 (CLIENT) - BLUE SPHERE", Vector2(5, 10), Debug::BLUE);
+			Debug::Print("YOU ARE: PLAYER 1 (HOST) - GREEN SPHERE", Vector2(5, 90), Debug::GREEN);
+			Debug::Print("OTHER PLAYER: PLAYER 2 (CLIENT) - BLUE SPHERE", Vector2(5, 95), Debug::BLUE);
 
-			// Color YOUR player (Player 1) green
 			if (playerObject && playerObject->GetRenderObject()) {
 				playerObject->GetRenderObject()->SetColour(Vector4(0.2f, 1.0f, 0.2f, 1.0f));
 			}
-			// Color OTHER player (Player 2) blue
 			if (player2Object && player2Object->GetRenderObject()) {
 				player2Object->GetRenderObject()->SetColour(Vector4(0.2f, 0.2f, 1.0f, 1.0f));
 			}
 		}
 		else if (thisClient) {
-			Debug::Print("YOU ARE: PLAYER 2 (CLIENT) - CYAN SPHERE", Vector2(5, 5), Debug::CYAN);
-			Debug::Print("OTHER PLAYER: PLAYER 1 (HOST) - YELLOW SPHERE", Vector2(5, 10), Debug::YELLOW);
+			Debug::Print("YOU ARE: PLAYER 2 (CLIENT) - CYAN SPHERE", Vector2(5, 90), Debug::CYAN);
+			Debug::Print("OTHER PLAYER: PLAYER 1 (HOST) - YELLOW SPHERE", Vector2(5, 95), Debug::YELLOW);
 
-			// Color YOUR player (Player 2) cyan
 			if (player2Object && player2Object->GetRenderObject()) {
 				player2Object->GetRenderObject()->SetColour(Vector4(0.2f, 1.0f, 1.0f, 1.0f));
 			}
-			// Color OTHER player (Player 1) yellow
 			if (playerObject && playerObject->GetRenderObject()) {
 				playerObject->GetRenderObject()->SetColour(Vector4(1.0f, 1.0f, 0.2f, 1.0f));
 			}
@@ -227,17 +269,8 @@ void NetworkedGame::UpdateGame(float dt) {
 
 void NetworkedGame::UpdateAsServer(float dt) {
 	if (!thisServer) return;
-
-	// Update server (process incoming packets)
 	thisServer->UpdateServer();
 
-	// Server doesn't need to apply local input here because UpdateGame already handled it
-	// via the base class LockedObjectMovement() which now operates on localPlayer (playerObject)
-
-	// NOTE: Server does NOT control player2Object - that's controlled by the client
-	// The server just receives updates from the client about player2Object's position
-
-	// Broadcast game state to all clients
 	packetsToSnapshot--;
 	if (packetsToSnapshot < 0) {
 		BroadcastSnapshot(false);
@@ -250,14 +283,12 @@ void NetworkedGame::UpdateAsServer(float dt) {
 
 void NetworkedGame::UpdateAsClient(float dt) {
 	if (!thisClient) return;
-
-	// Update client (receive packets from server)
 	thisClient->UpdateClient();
 
 	// Send Player 2 state to server
 	if (player2Object) {
 		PlayerPositionPacket packet;
-		packet.playerID = 1; // Player 2
+		packet.playerID = 1;
 		packet.position = player2Object->GetTransform().GetPosition();
 		packet.orientation = player2Object->GetTransform().GetOrientation();
 		if (player2Object->GetPhysicsObject()) {
@@ -279,7 +310,7 @@ void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 	statePacket.objectiveFailed = objectiveFailed;
 	thisServer->SendGlobalPacket(statePacket);
 
-	// Broadcast Player 1 position (host-controlled)
+	// Broadcast Player 1 position
 	if (playerObject) {
 		PlayerPositionPacket packet;
 		packet.playerID = 0;
@@ -291,7 +322,7 @@ void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 		thisServer->SendGlobalPacket(packet);
 	}
 
-	// Broadcast Player 2 position (client-controlled, server echoes back to all clients)
+	// Broadcast Player 2 position
 	if (player2Object) {
 		PlayerPositionPacket packet;
 		packet.playerID = 1;
@@ -355,7 +386,6 @@ void NetworkedGame::StartLevel() {
 void NetworkedGame::ReceivePacket(int type, GamePacket* payload, int source) {
 	switch (type) {
 	case Game_State_Sync: {
-		// Received game state update from server (clients only)
 		if (thisClient) {
 			GameStateSyncPacket* packet = (GameStateSyncPacket*)payload;
 			deliveryCount = packet->deliveryCount;
@@ -371,33 +401,24 @@ void NetworkedGame::ReceivePacket(int type, GamePacket* payload, int source) {
 
 		// SERVER: Receives Player 2 updates from client
 		if (thisServer && packet->playerID == 1 && player2Object) {
-			// Client is sending their player2 position
 			player2Object->GetTransform().SetPosition(packet->position);
 			player2Object->GetTransform().SetOrientation(packet->orientation);
 			if (player2Object->GetPhysicsObject()) {
 				player2Object->GetPhysicsObject()->SetLinearVelocity(packet->velocity);
 			}
 		}
-		// CLIENT: Receives Player 1 updates from server (the host's player)
+		// CLIENT: Receives Player 1 updates from server
 		else if (thisClient && packet->playerID == 0 && playerObject) {
-			// Server is sending player1 position (the host's player)
 			playerObject->GetTransform().SetPosition(packet->position);
 			playerObject->GetTransform().SetOrientation(packet->orientation);
 			if (playerObject->GetPhysicsObject()) {
 				playerObject->GetPhysicsObject()->SetLinearVelocity(packet->velocity);
 			}
 		}
-		// CLIENT: Also receives Player 2 echoed back (for smoothing, optional)
-		else if (thisClient && packet->playerID == 1 && player2Object) {
-			// Server echoing back our own position (we can use this for lag compensation)
-			// For now, we'll trust our local simulation more than the echo
-			// So we don't apply this update to avoid jitter
-		}
 		break;
 	}
 
 	case Full_State: {
-		// Received object state update (only clients process this)
 		if (!thisClient) break;
 
 		ObjectStatePacket* packet = (ObjectStatePacket*)payload;

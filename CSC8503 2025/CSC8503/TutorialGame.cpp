@@ -461,39 +461,76 @@ void TutorialGame::InitWorld() {
 }
 
 void TutorialGame::InitLevel_01() {
+	std::cout << "=== Initializing Level 01 ===" << std::endl;
+
 	world.ClearAndErase();
 	physics.Clear();
 
 	deliveryCount = 0;
 	objectiveComplete = false;
+	objectiveFailed = false;
+	gameTimer = 120.0f;
 	heldObject = nullptr;
 	holdConstraint = nullptr;
 
 	angryGoose = nullptr;
 	enemyCourier = nullptr;
 
+	std::cout << "Loading map..." << std::endl;
 	LoadMap();
 
-	// AddFloorToWorld(Vector3(0, -2.85, 0));
-	
-	/*testStateObject = AddStateObjectToWorld(Vector3(0, 20, 0));*/
-	playerObject = AddPlayerToWorld(Vector3(-5.13504f, 6.47239f, -29.7703f));
-
-	InitSubObjectives();
-	InitialiseObjective();
-
-	if (multiplayerManager) {
-		multiplayerManager->SetCarryObject(carryObject);
-		multiplayerManager->SetPlayer1(playerObject);
-		multiplayerManager->UpdateCarryObjectWeight();
+	std::cout << "Creating player..." << std::endl;
+	if (!playerObject) {
+		playerObject = AddPlayerToWorld(Vector3(-5.13504f, 6.47239f, -29.7703f));
+		std::cout << "Player created at spawn" << std::endl;
 	}
 
-	angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(61.5679f, 5.9611f, 36.4935f));
-	enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(-4.42105f, 7.84825f, 38.1152f));
+	std::cout << "Initializing objective..." << std::endl;
+	InitialiseObjective();
 
+	if (!navGrid) {
+		std::cout << "ERROR: navGrid is null! Cannot spawn enemies." << std::endl;
+		return;
+	}
+
+	std::cout << "Initializing sub-objectives..." << std::endl;
+	InitSubObjectives();
+
+	if (multiplayerManager) {
+		std::cout << "Configuring multiplayer manager..." << std::endl;
+
+		if (carryObject) multiplayerManager->SetCarryObject(carryObject);
+		if (playerObject) multiplayerManager->SetPlayer1(playerObject);
+
+		if (!multiplayerManager->IsMultiplayer()) {
+			multiplayerManager->UpdateCarryObjectWeight();
+		}
+	}
+
+	// trying and catching to avoid hard crash
+	std::cout << "Spawning enemies..." << std::endl;
+	try {
+		angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(61.5679f, 5.9611f, 36.4935f));
+		std::cout << "Angry Goose spawned" << std::endl;
+	}
+	catch (const std::exception& e) {
+		std::cout << "ERROR spawning goose: " << e.what() << std::endl;
+	}
+
+	try {
+		enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(-4.42105f, 7.84825f, 38.1152f));
+		std::cout << "Enemy Courier spawned" << std::endl;
+	}
+	catch (const std::exception& e) {
+		std::cout << "ERROR spawning courier: " << e.what() << std::endl;
+	}
+
+	std::cout << "Setting up camera..." << std::endl;
 	lockedObject = playerObject;
 	lockedOffset = Vector3(0, 5, 15);
 	cameraFollowPlayer = true;
+
+	std::cout << "=== Level 01 initialization complete ===" << std::endl;
 }
 
 /*
@@ -732,7 +769,7 @@ bool TutorialGame::SelectObject() {
 		}
 	}
 	if (inSelectionMode) {
-		Debug::Print("Press Q to change to camera mode!", Vector2(5, 85));
+		// Debug::Print("Press Q to change to camera mode!", Vector2(5, 85));
 
 		if (Window::GetMouse()->ButtonDown(NCL::MouseButtons::Left)) {
 			if (selectionObject) {	//set colour to deselected;
@@ -765,7 +802,7 @@ bool TutorialGame::SelectObject() {
 		}
 	}
 	else {
-		Debug::Print("Press Q to change to select mode!", Vector2(5, 85));
+		// Debug::Print("Press Q to change to select mode!", Vector2(5, 85));
 	}
 	return false;
 }
@@ -778,7 +815,7 @@ line - after the third, they'll be able to twist under torque aswell.
 */
 
 void TutorialGame::MoveSelectedObject() {
-	Debug::Print("Click Force:" + std::to_string(forceMagnitude), Vector2(5, 90));
+	// Debug::Print("Click Force:" + std::to_string(forceMagnitude), Vector2(5, 90));
 	forceMagnitude += Window::GetMouse()->GetWheelMovement() * 100.0f;
 
 	if (!selectionObject) {
@@ -857,7 +894,7 @@ void TutorialGame::LockedObjectMovement() {
 
 	// Jump
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::SPACE)) {
-		controlObject->GetPhysicsObject()->AddForce(Vector3(0, 500, 0));
+		controlObject->GetPhysicsObject()->AddForce(Vector3(0, 2000, 0));
 	}
 }
 
@@ -898,7 +935,7 @@ void TutorialGame::DebugObjectMovement() {
 			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, -10, 0));
 		}
 		if (Window::GetKeyboard()->KeyPressed(KeyCodes::SPACE)) {
-			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, 200, 0));
+			selectionObject->GetPhysicsObject()->AddForce(Vector3(0, 2000, 0));
 		}
 	}
 }
@@ -1045,9 +1082,11 @@ void TutorialGame::DropObject() {
 }
 
 GameObject* TutorialGame::GetObjectInRange() {
-	if (!playerObject || !carryObject) return nullptr;
+	GameObject* controllingPlayer = playerObject; 
 
-	Vector3 playerPos = playerObject->GetTransform().GetPosition();
+	if (!controllingPlayer || !carryObject) return nullptr;
+
+	Vector3 playerPos = controllingPlayer->GetTransform().GetPosition();
 	Vector3 objectPos = carryObject->GetTransform().GetPosition();
 
 	// Calculate distance manually
@@ -1058,7 +1097,7 @@ GameObject* TutorialGame::GetObjectInRange() {
 	if (distance <= pickupRange) {
 		return carryObject;
 	}
-	 //sdd
+
 	return nullptr;
 }
 
@@ -1346,19 +1385,17 @@ void TutorialGame::UpdateMultiplayer(float dt) {
 }
 
 void TutorialGame::HandleMultiplayerPickup() {
-	// This replaces/enhances your existing PickupObject() method
 	if (!playerObject || !multiplayerManager) return;
 
 	GameObject* nearbyObject = GetObjectInRange();
 
 	if (nearbyObject && nearbyObject == carryObject) {
-		// Check if we can pick up in multiplayer
+		// Check if can pick up in multiplayer
 		if (multiplayerManager->IsMultiplayer() && !multiplayerManager->CanPickUpObject()) {
 			Debug::Print("Both players must be near object!", Vector2(5, 50), Debug::RED);
 			return;
 		}
 
-		// Proceed with normal pickup
 		heldObject = nearbyObject;
 		holdConstraint = new PositionConstraint(playerObject, heldObject, 3.0f);
 		world.AddConstraint(holdConstraint);
@@ -1376,7 +1413,7 @@ void TutorialGame::LoadMap() {
 GameObject* TutorialGame::AddRotatedCubeToWorld(const Vector3& position, Vector3 dimensions, const Quaternion& orientation, float inverseMass) {
 	GameObject* cube = new GameObject();
 
-	// Use OBBVolume for rotated objects
+	// Using OBBVolume for rotated objects
 	OBBVolume* volume = new OBBVolume(dimensions);
 	cube->SetBoundingVolume(volume);
 
