@@ -26,13 +26,13 @@ namespace NCL {
             void PatrolBehavior(float dt);
             void ChaseBehavior(float dt);
             void UpdatePathfinding(float dt);
-            void MoveTowardsTarget(const Vector3& target, float dt);
+            void MoveTowardsTarget(const Vector3& target, float dt, float distance);
             void UpdateRotation(const Vector3& direction, float dt);
             Vector3 GetNextPatrolPoint();
             bool IsPlayerNearby(float range);
-            Vector3 GetLookAheadWaypoint();
+            // REMOVED: Vector3 GetLookAheadWaypoint();
 
-            NavigationMap* navMap;  // Changed from NavigationGrid*
+            NavigationMap* navMap;
             NavigationPath currentPath;
             Vector3 currentWaypoint;
             bool hasWaypoint;
@@ -45,12 +45,12 @@ namespace NCL {
             std::vector<Vector3> patrolPoints;
             int currentPatrolIndex;
 
-            const float MOVEMENT_FORCE = 25.0f;
-            const float COLLISION_FORCE = 50000.0f;
-            const float DETECTION_RANGE = 500.0f;
+            const float MOVEMENT_FORCE = 10.0f;
+            const float COLLISION_FORCE = 10000.0f;
+            const float DETECTION_RANGE = 15.0f;
             const float PATH_UPDATE_INTERVAL = 1.0f;
             const float COLLISION_COOLDOWN = 1.0f;
-            const float LOOK_AHEAD_DISTANCE = 10.0f;
+            // REMOVED: const float LOOK_AHEAD_DISTANCE = 25.0f;
             const float ROTATION_SPEED = 5.0f;
 
             float collisionTimer;

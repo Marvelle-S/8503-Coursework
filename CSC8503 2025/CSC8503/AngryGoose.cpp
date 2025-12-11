@@ -132,7 +132,6 @@ void AngryGoose::WanderBehavior(float dt) {
     }
 }
 
-
 void AngryGoose::AnnoyingBehavior(float dt) {
     annoyingTimer += dt;
 
@@ -195,7 +194,8 @@ void AngryGoose::UpdatePathfinding(float dt) {
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
-    if (distance < 1.5f) {
+    // CRITICAL FIX: Use smaller waypoint reach distance
+    if (distance < 3.0f) {  // Increased from 1.5f for more reliable waypoint detection
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
 
         if (hasWaypoint && !IsValidPosition(currentWaypoint)) {
@@ -204,21 +204,16 @@ void AngryGoose::UpdatePathfinding(float dt) {
         }
     }
     else {
-        Vector3 lookAheadTarget = GetLookAheadWaypoint();
-        if (!IsValidPosition(lookAheadTarget)) {
-            hasWaypoint = false;
-            currentPath.Clear();
-        }
-        else {
-            // Update rotation to face movement direction
-            Vector3 moveDir = lookAheadTarget - currentPos;
-            moveDir.y = 0;
-            if (Vector::Length(moveDir) > 0.01f) {
-                UpdateRotation(moveDir, dt);
-            }
+        // CRITICAL FIX: Move directly toward current waypoint, not look-ahead
+        // Update rotation to face current waypoint
+        Vector3 moveDir = currentWaypoint - currentPos;
+        moveDir.y = 0;
 
-            MoveTowardsTarget(lookAheadTarget, dt, distance);
+        if (Vector::Length(moveDir) > 0.01f) {
+            UpdateRotation(moveDir, dt);
         }
+
+        MoveTowardsTarget(currentWaypoint, dt, distance);
     }
 }
 
@@ -257,7 +252,14 @@ void AngryGoose::MoveTowardsTarget(const Vector3& target, float dt, float distan
     if (length < 0.01f) return;
 
     direction = direction / length;
-    float forceMultiplier = distance < 5.0f ? distance / 5.0f : 1.0f;
+
+    // Smooth deceleration near waypoint
+    float forceMultiplier = 1.0f;
+    if (distance < 5.0f) {
+        forceMultiplier = distance / 5.0f;
+        forceMultiplier = std::max(0.3f, forceMultiplier); // Minimum 30% speed
+    }
+
     GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE * forceMultiplier);
 }
 
@@ -293,7 +295,6 @@ void AngryGoose::ReleaseObject() {
 }
 
 void AngryGoose::DrawDebugPath() {
-    // Safety check: Don't draw if no render object
     if (!GetRenderObject()) {
         std::cout << "WARNING: Cannot draw debug path - no render object" << std::endl;
         return;
@@ -301,30 +302,29 @@ void AngryGoose::DrawDebugPath() {
 
     Vector3 goosePos = GetTransform().GetPosition();
 
-    // Validate goose position
     if (!IsValidPosition(goosePos)) {
         std::cout << "WARNING: Invalid goose position for debug draw" << std::endl;
         return;
     }
 
-    // Draw current waypoint
+    // Draw current waypoint with emphasis
     if (hasWaypoint && IsValidPosition(currentWaypoint)) {
-        Debug::DrawLine(goosePos, currentWaypoint, Vector4(1, 0.5f, 0, 1), 0.0f);
+        Debug::DrawLine(goosePos, currentWaypoint, Vector4(1, 0, 0, 1), 0.0f);  // Red = current target
 
         // Draw vertical marker at waypoint
         Vector3 waypointTop = currentWaypoint;
         waypointTop.y += 3.0f;
-        Debug::DrawLine(currentWaypoint, waypointTop, Vector4(1, 0.5f, 0, 1), 0.0f);
+        Debug::DrawLine(currentWaypoint, waypointTop, Vector4(1, 0, 0, 1), 0.0f);
     }
 
     // Draw remaining path
     NavigationPath tempPath = currentPath;
     std::vector<Vector3> pathWaypoints;
-    pathWaypoints.reserve(50); // Pre-allocate to avoid reallocation
+    pathWaypoints.reserve(50);
 
     Vector3 waypoint;
     int waypointCount = 0;
-    const int MAX_WAYPOINTS = 100; // Safety limit
+    const int MAX_WAYPOINTS = 100;
 
     while (tempPath.PopWaypoint(waypoint) && waypointCount < MAX_WAYPOINTS) {
         if (IsValidPosition(waypoint)) {
@@ -338,7 +338,7 @@ void AngryGoose::DrawDebugPath() {
 
     for (size_t i = 0; i < pathWaypoints.size(); ++i) {
         if (IsValidPosition(prevPoint) && IsValidPosition(pathWaypoints[i])) {
-            Debug::DrawLine(prevPoint, pathWaypoints[i], Vector4(1, 1, 0, 1), 0.0f);
+            Debug::DrawLine(prevPoint, pathWaypoints[i], Vector4(1, 1, 0, 1), 0.0f);  // Yellow = future path
 
             // Draw vertical marker
             Vector3 markerTop = pathWaypoints[i];
@@ -353,48 +353,4 @@ void AngryGoose::SetDebugPathVisible(bool visible) {
     showDebugPath = visible;
 }
 
-Vector3 AngryGoose::GetLookAheadWaypoint() {
-    if (!hasWaypoint) return currentWaypoint;
-
-    Vector3 goosePos = GetTransform().GetPosition();
-    Vector3 target = currentWaypoint;
-
-    if (!IsValidPosition(goosePos)) return target;
-
-    NavigationPath tempPath = currentPath;
-    Vector3 nextWaypoint;
-    float accumulatedDistance = 0.0f;
-    Vector3 lastPoint = goosePos;
-
-    while (tempPath.PopWaypoint(nextWaypoint)) {
-        if (!IsValidPosition(nextWaypoint)) continue;
-
-        Vector3 dir = nextWaypoint - lastPoint;
-        dir.y = 0;
-        float segmentLength = sqrt(dir.x * dir.x + dir.z * dir.z);
-
-        if (accumulatedDistance + segmentLength >= LOOK_AHEAD_DISTANCE) {
-            float remaining = LOOK_AHEAD_DISTANCE - accumulatedDistance;
-
-            if (segmentLength > 0.0001f) {
-                Vector3 normalizedDir = dir / segmentLength;
-                target = lastPoint + normalizedDir * remaining;
-            }
-            else {
-                target = nextWaypoint;
-            }
-
-            target.x = std::clamp(target.x, -9999.0f, 9999.0f);
-            target.y = 0;
-            target.z = std::clamp(target.z, -9999.0f, 9999.0f);
-
-            return target;
-        }
-
-        accumulatedDistance += segmentLength;
-        lastPoint = nextWaypoint;
-    }
-
-    target = lastPoint;
-    return target;
-}
+// REMOVED GetLookAheadWaypoint() - not needed anymore, we move directly to current waypoint

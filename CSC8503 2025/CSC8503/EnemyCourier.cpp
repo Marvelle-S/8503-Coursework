@@ -21,10 +21,9 @@ EnemyCourier::EnemyCourier(NavigationMap* nav, GameObject* player, GameWorld* wo
     chaseTimer = 0.0f;
     showDebugPath = false;
 
-    // FIXED: Patrol points now within NavMesh bounds
-    // NavMesh bounds: X[-38 to +67] Z[-70 to +60]
+    // Patrol points within NavMesh bounds
     patrolPoints = {
-        Vector3(30, 0.05, 30),   // Changed Y to match NavMesh
+        Vector3(30, 0.05, 30),
         Vector3(-30, 0.05, 30),
         Vector3(-30, 0.05, -30),
         Vector3(30, 0.05, -30)
@@ -138,7 +137,6 @@ void EnemyCourier::PatrolBehavior(float dt) {
     }
 }
 
-
 void EnemyCourier::ChaseBehavior(float dt) {
     chaseTimer += dt;
     pathUpdateTimer += dt;
@@ -165,20 +163,21 @@ void EnemyCourier::UpdatePathfinding(float dt) {
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
-    if (distance < 2.0f) {
+    // CRITICAL FIX: Use reasonable waypoint reach distance
+    if (distance < 4.0f) {  // Increased from 2.0f for more reliable detection
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
     }
     else {
-        Vector3 lookAheadTarget = GetLookAheadWaypoint();
-
-        // Update rotation to face movement direction
-        Vector3 moveDir = lookAheadTarget - currentPos;
+        // CRITICAL FIX: Move directly toward current waypoint, not look-ahead
+        // Update rotation to face current waypoint
+        Vector3 moveDir = currentWaypoint - currentPos;
         moveDir.y = 0;
+
         if (Vector::Length(moveDir) > 0.01f) {
             UpdateRotation(moveDir, dt);
         }
 
-        MoveTowardsTarget(lookAheadTarget, dt);
+        MoveTowardsTarget(currentWaypoint, dt, distance);
     }
 }
 
@@ -208,19 +207,20 @@ void EnemyCourier::UpdateRotation(const Vector3& direction, float dt) {
     GetTransform().SetOrientation(newOrientation);
 }
 
-void EnemyCourier::MoveTowardsTarget(const Vector3& target, float dt) {
+void EnemyCourier::MoveTowardsTarget(const Vector3& target, float dt, float distance) {
     Vector3 direction = target - GetTransform().GetPosition();
     direction.y = 0;
 
-    float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
-    if (distance < 0.01f) return;
+    float dirLength = sqrt(direction.x * direction.x + direction.z * direction.z);
+    if (dirLength < 0.01f) return;
 
-    direction = direction / distance;
+    direction = direction / dirLength;
 
+    // Smooth deceleration near waypoint
     float forceMultiplier = 1.0f;
-    const float slowRadius = 5.0f;
-    if (distance < slowRadius) {
-        forceMultiplier = distance / slowRadius;
+    if (distance < 6.0f) {
+        forceMultiplier = distance / 6.0f;
+        forceMultiplier = std::max(0.3f, forceMultiplier); // Minimum 30% speed
     }
 
     GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE * forceMultiplier);
@@ -262,16 +262,15 @@ void EnemyCourier::DrawDebugPath() {
 
     Vector3 courierPos = GetTransform().GetPosition();
 
-    // Validate position
     if (!std::isfinite(courierPos.x) || !std::isfinite(courierPos.y) || !std::isfinite(courierPos.z)) {
         std::cout << "WARNING: Invalid courier position" << std::endl;
         return;
     }
 
-    // Draw current waypoint
+    // Draw current waypoint with emphasis
     if (hasWaypoint) {
         if (std::isfinite(currentWaypoint.x) && std::isfinite(currentWaypoint.y) && std::isfinite(currentWaypoint.z)) {
-            Debug::DrawLine(courierPos, currentWaypoint, Vector4(1, 0, 0, 1), 0.0f);
+            Debug::DrawLine(courierPos, currentWaypoint, Vector4(1, 0, 0, 1), 0.0f);  // Red = current target
 
             Vector3 top = currentWaypoint;
             top.y += 3.0f;
@@ -299,7 +298,7 @@ void EnemyCourier::DrawDebugPath() {
 
     for (const auto& wp : validWaypoints) {
         if (std::isfinite(prevPoint.x) && std::isfinite(wp.x)) {
-            Debug::DrawLine(prevPoint, wp, Vector4(1, 0, 1, 1), 0.0f);
+            Debug::DrawLine(prevPoint, wp, Vector4(1, 0, 1, 1), 0.0f);  // Magenta = future path
         }
         prevPoint = wp;
     }
@@ -335,38 +334,4 @@ void EnemyCourier::SetDebugPathVisible(bool visible) {
     showDebugPath = visible;
 }
 
-Vector3 EnemyCourier::GetLookAheadWaypoint() {
-    if (!hasWaypoint) return currentWaypoint;
-
-    Vector3 startPos = GetTransform().GetPosition();
-    Vector3 target = currentWaypoint;
-
-    NavigationPath tempPath = currentPath;
-    Vector3 nextWaypoint;
-    float accumulatedDistance = 0.0f;
-    Vector3 lastPoint = startPos;
-
-    while (tempPath.PopWaypoint(nextWaypoint)) {
-        Vector3 dir = nextWaypoint - lastPoint;
-        dir.y = 0;
-        float segmentLength = sqrt(dir.x * dir.x + dir.z * dir.z);
-
-        if (segmentLength < 0.001f) {
-            lastPoint = nextWaypoint;
-            continue;
-        }
-
-        if (accumulatedDistance + segmentLength >= LOOK_AHEAD_DISTANCE) {
-            float remaining = LOOK_AHEAD_DISTANCE - accumulatedDistance;
-            Vector3 normalizedDir = dir / segmentLength;
-            target = lastPoint + normalizedDir * remaining;
-            return target;
-        }
-
-        accumulatedDistance += segmentLength;
-        lastPoint = nextWaypoint;
-    }
-
-    target = lastPoint;
-    return target;
-}
+// REMOVED GetLookAheadWaypoint() - not needed anymore, we move directly to current waypoint

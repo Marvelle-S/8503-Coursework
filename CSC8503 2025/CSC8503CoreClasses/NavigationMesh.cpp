@@ -192,7 +192,7 @@ bool NavigationMesh::FindPath(const Vector3& from, const Vector3& to, Navigation
 	return false;
 }
 
-const NavigationMesh::NavTri* NavigationMesh::GetTriForPosition(const Vector3& pos) const {
+const NavTri* NavigationMesh::GetTriForPosition(const Vector3& pos) const {
 	// Project to NavMesh height
 	Vector3 queryPos = pos;
 	queryPos.y = 0.05f;

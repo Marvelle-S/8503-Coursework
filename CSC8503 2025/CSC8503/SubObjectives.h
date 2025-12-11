@@ -53,8 +53,8 @@ namespace NCL {
             bool IsPlayerInZone(GameObject* player);
             void StartInteraction();
             void StopInteraction();
-			bool IsInteracting() const { return isInteracting; }
-			float GetProgress() const { return interactionProgress; }
+            bool IsInteracting() const { return isInteracting; }
+            float GetProgress() const { return interactionProgress; }
             bool IsCompleted() const { return completed; }
             float GetMultiplier() const { return scoreMultiplier; }
             float GetInteractionProgress() const { return interactionProgress / interactionDuration; }
@@ -69,10 +69,10 @@ namespace NCL {
 
         class SubObjectiveManager {
         public:
-            SubObjectiveManager(GameWorld* world, NavigationGrid* navGrid, GameObject* player);
+            // CHANGED: Now takes NavigationMesh instead of NavigationGrid
+            SubObjectiveManager(GameWorld* world, NavigationMesh* navMesh, GameObject* player);
             ~SubObjectiveManager();
 
-            // Exposing to cut down on some lengthy code workarounds (I would replace all points of use of HasActiveMultiplierZone() but im not going to do that.)
             MultiplierZone* activeMultiplierZone;
 
             void Update(float dt);
@@ -93,18 +93,15 @@ namespace NCL {
             bool HasActiveMultiplierZone() const;
 
             void SetMeshReferences(Rendering::Mesh* cube, GameTechMaterial& glass);
-
             void SetPlayer2(GameObject* player2);
-
             void SetScore(int score) { currentScore = score; }
             void SetMultiplier(float multiplier) { currentMultiplier = multiplier; }
 
-
         protected:
             GameWorld* gameWorld;
-            NavigationGrid* navGrid;
+            NavigationMesh* navMesh;  // CHANGED: Using NavigationMesh
             GameObject* playerObject;
-            GameObject* player2Object; 
+            GameObject* player2Object;
 
             std::vector<MovingObstacle*> obstacles;
             std::vector<CollectibleBall*> collectibles;
@@ -119,7 +116,8 @@ namespace NCL {
             Rendering::Mesh* cachedCubeMesh;
             GameTechMaterial* cachedGlassMaterial;
 
-            Vector3 GetRandomNavGridPosition();
+            // CHANGED: New method to get random position from NavMesh
+            Vector3 GetRandomNavMeshPosition();
             bool IsPositionClear(const Vector3& position, float clearanceRadius);
         };
     }

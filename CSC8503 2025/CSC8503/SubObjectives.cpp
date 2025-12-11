@@ -9,7 +9,6 @@
 using namespace NCL;
 using namespace CSC8503;
 
-
 MovingObstacle::MovingObstacle(const Vector3& center, float radius, float speed)
     : GameObject(), circleCenter(center), circleRadius(radius), rotationSpeed(speed) {
     currentAngle = (rand() % 360) * (3.14159f / 180.0f);
@@ -93,9 +92,9 @@ void MultiplierZone::StopInteraction() {
     isInteracting = false;
 }
 
-
-SubObjectiveManager::SubObjectiveManager(GameWorld* world, NavigationGrid* navGrid, GameObject* player)
-    : gameWorld(world), navGrid(navGrid), playerObject(player), player2Object(nullptr) {
+// UPDATED CONSTRUCTOR: Now takes NavigationMesh
+SubObjectiveManager::SubObjectiveManager(GameWorld* world, NavigationMesh* navMeshMap, GameObject* player)
+    : gameWorld(world), navMesh(navMeshMap), playerObject(player), player2Object(nullptr) {
     activeMultiplierZone = nullptr;
     currentScore = 0;
     currentMultiplier = 1.0f;
@@ -141,21 +140,21 @@ void SubObjectiveManager::Update(float dt) {
 }
 
 void SubObjectiveManager::SpawnMovingObstacles(int count, Rendering::Mesh* mesh, GameTechMaterial& material) {
-    if (!navGrid) return;
+    if (!navMesh) {
+        std::cout << "ERROR: NavMesh is null, cannot spawn obstacles!" << std::endl;
+        return;
+    }
 
-    Vector3 offset = navGrid->GetWorldOffset();
-    int nodeSize = navGrid->GetNodeSize();
-    int gridWidth = navGrid->GetGridWidth();
-    int gridHeight = navGrid->GetGridHeight();
+    // UPDATED: Use NavMesh center for obstacles
+    // Calculate approximate center from the map (based on your Level_01 layout)
+    Vector3 center = Vector3(15, 5, 15);  // Approximate map center
 
-    float centerX = (gridWidth * nodeSize) / 2.0f + offset.x;
-    float centerZ = (gridHeight * nodeSize) / 2.0f + offset.z;
+    std::cout << "Spawning " << count << " moving obstacles around center..." << std::endl;
 
     for (int i = 0; i < count; ++i) {
-        float radius = 30.0f + (i * 15.0f);
+        float radius = 15.0f + (i * 8.0f);  // Smaller radii to fit within NavMesh
         float speed = 0.5f + ((rand() % 100) / 200.0f);
 
-        Vector3 center = Vector3(centerX, 5, centerZ);
         MovingObstacle* obstacle = new MovingObstacle(center, radius, speed);
 
         Vector3 obstacleSize = Vector3(2, 4, 2);
@@ -175,18 +174,35 @@ void SubObjectiveManager::SpawnMovingObstacles(int count, Rendering::Mesh* mesh,
         obstacles.push_back(obstacle);
         gameWorld->AddGameObject(obstacle);
     }
+
+    std::cout << "Successfully spawned " << count << " moving obstacles" << std::endl;
 }
 
 void SubObjectiveManager::SpawnCollectibleBalls(int count, Rendering::Mesh* mesh, GameTechMaterial& material) {
-    if (!navGrid) return;
+    if (!navMesh) {
+        std::cout << "ERROR: NavMesh is null, cannot spawn collectibles!" << std::endl;
+        return;
+    }
+
+    std::cout << "Spawning " << count << " collectible balls on NavMesh..." << std::endl;
+
+    int successfulSpawns = 0;
 
     for (int i = 0; i < count; ++i) {
-        Vector3 position = GetRandomNavGridPosition();
-        position.y = 2.0f;
+        Vector3 position = GetRandomNavMeshPosition();
+        position.y = 2.0f;  // Place balls slightly above NavMesh surface
 
-        while (!IsPositionClear(position, 3.0f)) {
-            position = GetRandomNavGridPosition();
+        // Keep trying until we find a clear position
+        int attempts = 0;
+        while (!IsPositionClear(position, 3.0f) && attempts < 30) {
+            position = GetRandomNavMeshPosition();
             position.y = 2.0f;
+            attempts++;
+        }
+
+        if (attempts >= 30) {
+            std::cout << "Warning: Could not find clear position for collectible " << i << " after 30 attempts" << std::endl;
+            continue;
         }
 
         CollectibleBall* ball = new CollectibleBall(1);
@@ -208,18 +224,32 @@ void SubObjectiveManager::SpawnCollectibleBalls(int count, Rendering::Mesh* mesh
 
         collectibles.push_back(ball);
         gameWorld->AddGameObject(ball);
+
+        successfulSpawns++;
+        std::cout << "  Collectible " << successfulSpawns << " spawned at ("
+            << position.x << ", " << position.y << ", " << position.z << ")" << std::endl;
     }
+
+    std::cout << "Successfully spawned " << successfulSpawns << "/" << count << " collectibles" << std::endl;
 }
 
 void SubObjectiveManager::SpawnMultiplierZone(Rendering::Mesh* mesh, GameTechMaterial& material) {
-    if (!navGrid || activeMultiplierZone) return;
+    if (!navMesh || activeMultiplierZone) return;
 
-    Vector3 position = GetRandomNavGridPosition();
-    position.y = -1.0f;
+    Vector3 position = GetRandomNavMeshPosition();
+    position.y = -1.0f;  // Place zone at NavMesh height
 
-    while (!IsPositionClear(position, 6.0f)) {
-        position = GetRandomNavGridPosition();
+    // Keep trying until we find a clear position
+    int attempts = 0;
+    while (!IsPositionClear(position, 6.0f) && attempts < 30) {
+        position = GetRandomNavMeshPosition();
         position.y = -1.0f;
+        attempts++;
+    }
+
+    if (attempts >= 30) {
+        std::cout << "Warning: Could not find clear position for multiplier zone after 30 attempts" << std::endl;
+        return;
     }
 
     float multiplier = 2.0f;
@@ -242,10 +272,11 @@ void SubObjectiveManager::SpawnMultiplierZone(Rendering::Mesh* mesh, GameTechMat
     activeMultiplierZone->SetPhysicsObject(physObj);
 
     gameWorld->AddGameObject(activeMultiplierZone);
+
+    std::cout << "Spawned multiplier zone at (" << position.x << ", " << position.y << ", " << position.z << ")" << std::endl;
 }
 
 void SubObjectiveManager::CheckCollectibles() {
-    // Check both players for collectible pickup
     std::vector<GameObject*> players;
     if (playerObject) players.push_back(playerObject);
     if (player2Object) players.push_back(player2Object);
@@ -270,7 +301,6 @@ void SubObjectiveManager::CheckCollectibles() {
 
                     gameWorld->RemoveGameObject(ball, false);
 
-                    // Only add to removal list once
                     if (std::find(toRemove.begin(), toRemove.end(), ball) == toRemove.end()) {
                         toRemove.push_back(ball);
                     }
@@ -279,7 +309,6 @@ void SubObjectiveManager::CheckCollectibles() {
         }
     }
 
-    // Remove collected balls from tracking list
     for (CollectibleBall* ball : toRemove) {
         auto it = std::find(collectibles.begin(), collectibles.end(), ball);
         if (it != collectibles.end()) {
@@ -297,7 +326,6 @@ void SubObjectiveManager::CheckMultiplierInteraction(bool interactPressed, bool 
         return;
     }
 
-    // Check if EITHER player is in zone and pressing interact
     bool anyPlayerInZoneAndInteracting = false;
 
     if (playerObject) {
@@ -325,7 +353,6 @@ void SubObjectiveManager::CheckMultiplierInteraction(bool interactPressed, bool 
 void SubObjectiveManager::AddScore(int points) {
     int actualPoints = (int)(points * currentMultiplier);
     currentScore += actualPoints;
-
 }
 
 int SubObjectiveManager::GetCollectiblesRemaining() const {
@@ -342,22 +369,30 @@ bool SubObjectiveManager::HasActiveMultiplierZone() const {
     return activeMultiplierZone != nullptr && !activeMultiplierZone->IsCompleted();
 }
 
-Vector3 SubObjectiveManager::GetRandomNavGridPosition() {
-    if (!navGrid) return Vector3(0, 0, 0);
+// NEW METHOD: Get random position from NavMesh
+Vector3 SubObjectiveManager::GetRandomNavMeshPosition() {
+    if (!navMesh) {
+        std::cout << "ERROR: NavMesh is null!" << std::endl;
+        return Vector3(0, 0.05f, 0);
+    }
 
-    int nodeSize = navGrid->GetNodeSize();
-    int gridWidth = navGrid->GetGridWidth();
-    int gridHeight = navGrid->GetGridHeight();
-    Vector3 offset = navGrid->GetWorldOffset();
+    // Get all triangles from the NavMesh
+    const std::vector<NavTri>& triangles = navMesh->GetAllTris();
 
-    // FIX: Add explicit float casts to prevent warnings
-    float maxX = (float)((gridWidth - 1) * nodeSize);
-    float maxZ = (float)((gridHeight - 1) * nodeSize);
+    if (triangles.empty()) {
+        std::cout << "ERROR: NavMesh has no triangles!" << std::endl;
+        return Vector3(0, 0.05f, 0);
+    }
 
-    float x = (float)(rand() % (int)maxX);
-    float z = (float)(rand() % (int)maxZ);
+    // Pick a random triangle
+    int randomTriIndex = rand() % triangles.size();
+    const NavTri& triangle = triangles[randomTriIndex];
 
-    return Vector3(x, 0, z) + offset;
+    // Use the triangle's centroid as spawn position
+    Vector3 position = triangle.centroid;
+    position.y = 0.05f;  // Set to NavMesh surface height
+
+    return position;
 }
 
 bool SubObjectiveManager::IsPositionClear(const Vector3& position, float clearanceRadius) {

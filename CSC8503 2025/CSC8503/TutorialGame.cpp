@@ -1458,16 +1458,22 @@ void TutorialGame::InitSubObjectives() {
 		delete subObjectiveManager;
 	}
 
-	subObjectiveManager = new SubObjectiveManager(&world, navGrid, playerObject);
+	std::cout << "Initializing SubObjectiveManager with NavigationMesh..." << std::endl;
 
-	// Cache mesh references for dynamic spawning
+	if (!navGridMap) {
+		std::cout << "ERROR: navGridMap is null! Cannot initialize sub-objectives." << std::endl;
+		return;
+	}
+
+	subObjectiveManager = new SubObjectiveManager(&world, navGridMap, playerObject);
+
 	subObjectiveManager->SetMeshReferences(cubeMesh, glassMaterial);
 
-	// Spawn 3 moving obstacles (gray pillars that move in circles)
 	subObjectiveManager->SpawnMovingObstacles(3, cubeMesh, checkerMaterial);
 
-	// Spawn 10 collectible balls (yellow spheres)
 	subObjectiveManager->SpawnCollectibleBalls(10, sphereMesh, glassMaterial);
+
+	std::cout << "Sub-objectives initialization complete!" << std::endl;
 }
 
 void TutorialGame::UpdateSubObjectives(float dt) {
