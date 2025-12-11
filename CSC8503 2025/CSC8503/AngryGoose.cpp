@@ -29,6 +29,7 @@ AngryGoose::AngryGoose(NavigationMap* nav, GameObject* target, GameWorld* world)
     showDebugPath = false;
     stuckTimer = 0.0f;
     lastPosition = Vector3(0, 0, 0);
+    cooldownTimer = 0.0f;
 
     stateMachine = new StateMachine();
 
@@ -43,12 +44,23 @@ AngryGoose::AngryGoose(NavigationMap* nav, GameObject* target, GameWorld* world)
     stateMachine->AddState(wanderState);
     stateMachine->AddState(annoyingState);
 
-    // Transition to annoying when ball is nearby
+    // Transition to annoying when ball is nearby AND cooldown is over
     stateMachine->AddTransition(new StateTransition(
         wanderState,
         annoyingState,
         [&](void) -> bool {
-            return IsObjectNearby(targetObject, DETECTION_RANGE);
+            bool shouldTransition = IsObjectNearby(targetObject, DETECTION_RANGE) && cooldownTimer >= GRAB_COOLDOWN;
+
+            if (shouldTransition) {
+                std::cout << "AngryGoose transitioning from WANDER to ANNOYING (ball detected!)" << std::endl;
+
+                // Reset annoying timer when entering annoying state
+                annoyingTimer = 0.0f;
+                pathUpdateTimer = 0.0f;
+                stuckTimer = 0.0f;
+            }
+
+            return shouldTransition;
         }
     ));
 
@@ -57,12 +69,31 @@ AngryGoose::AngryGoose(NavigationMap* nav, GameObject* target, GameWorld* world)
         annoyingState,
         wanderState,
         [&](void) -> bool {
-            if (annoyingTimer >= ANNOYING_DURATION) {
+            bool shouldTransition = (annoyingTimer >= ANNOYING_DURATION);
+
+            if (shouldTransition) {
+                //std::cout << "AngryGoose transitioning from ANNOYING to WANDER" << std::endl;
+
+                // Release object if still holding it
+                if (heldObject) {
+                    ReleaseObject();
+                }
+
+                // Reset timers for fresh wander behavior
                 annoyingTimer = 0.0f;
-                wanderTimer = 0.0f; // Reset wander timer when returning to wander
-                return true;
+                wanderTimer = 0.0f;
+                pathUpdateTimer = 0.0f;
+                stuckTimer = 0.0f;
+
+                // Start cooldown timer so goose can't immediately grab again
+                cooldownTimer = 0.0f;
+
+                // Clear current path so it generates a new wander path
+                currentPath.Clear();
+                hasWaypoint = false;
             }
-            return false;
+
+            return shouldTransition;
         }
     ));
 
@@ -74,6 +105,9 @@ AngryGoose::AngryGoose(NavigationMap* nav, GameObject* target, GameWorld* world)
     if (navMap->FindPath(startPos, randomPoint, currentPath)) {
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
     }
+
+    // Start with cooldown complete so goose can grab on first encounter
+    cooldownTimer = GRAB_COOLDOWN;
 }
 
 AngryGoose::~AngryGoose() {
@@ -84,6 +118,14 @@ AngryGoose::~AngryGoose() {
 }
 
 void AngryGoose::Update(float dt) {
+    // Update cooldown timer if in cooldown
+    if (cooldownTimer < GRAB_COOLDOWN) {
+        cooldownTimer += dt;
+        /*if (cooldownTimer >= GRAB_COOLDOWN) {
+            std::cout << "AngryGoose grab cooldown complete! Can grab ball again." << std::endl;
+        }*/
+    }
+
     stateMachine->Update(dt);
 
     if (showDebugPath) {
@@ -98,10 +140,11 @@ void AngryGoose::WanderBehavior(float dt) {
     // Check if stuck
     CheckIfStuck(dt);
 
-    // Generate new wander target when:
-    // 1. We don't have a waypoint (reached destination)
-    // 2. Wander timer expired (time to pick new destination)
-    // 3. We're stuck for too long
+    if (cooldownTimer < GRAB_COOLDOWN) {
+        float timeRemaining = GRAB_COOLDOWN - cooldownTimer;
+        //std::cout << "AngryGoose in WANDER (cooldown: " << timeRemaining << "s remaining)" << std::endl;
+    }
+
     if ((!hasWaypoint || wanderTimer >= wanderDuration || stuckTimer >= STUCK_THRESHOLD)
         && pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
 
@@ -117,9 +160,10 @@ void AngryGoose::WanderBehavior(float dt) {
         Vector3 currentPos = GetTransform().GetPosition();
         Vector3 randomPoint = GetRandomWanderPoint();
 
-        std::cout << "\n=== AngryGoose Wander ===" << std::endl;
+        /*std::cout << "\n=== AngryGoose Wander ===" << std::endl;
         std::cout << "Current pos: (" << currentPos.x << ", " << currentPos.z << ")" << std::endl;
         std::cout << "Wander target: (" << randomPoint.x << ", " << randomPoint.z << ")" << std::endl;
+        std::cout << "Next wander change in: " << wanderDuration << "s" << std::endl;*/
 
         currentPath.Clear();
         hasWaypoint = false;
@@ -128,16 +172,16 @@ void AngryGoose::WanderBehavior(float dt) {
             hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
 
             if (hasWaypoint && IsValidPosition(currentWaypoint)) {
-                std::cout << "Wander path found!" << std::endl;
+                // std::cout << "Wander path found with waypoint at: (" << currentWaypoint.x << ", " << currentWaypoint.z << ")" << std::endl;
             }
             else {
-                std::cout << "Invalid waypoint, will retry..." << std::endl;
+                // std::cout << "Invalid waypoint, will retry..." << std::endl;
                 hasWaypoint = false;
                 currentPath.Clear();
             }
         }
         else {
-            std::cout << "Wander FindPath FAILED! Will retry..." << std::endl;
+            // std::cout << "Wander FindPath FAILED! Will retry..." << std::endl;
         }
     }
 
@@ -155,12 +199,10 @@ void AngryGoose::AnnoyingBehavior(float dt) {
         return;
     }
 
-    // Try to grab object if nearby and not already holding it
     if (!heldObject && IsObjectNearby(targetObject, GRAB_RANGE)) {
         GrabObject();
     }
 
-    // If holding object, run around randomly
     if (heldObject) {
         Vector3 randomDir = Vector3(
             (rand() % 200 - 100) / 100.0f,
@@ -170,11 +212,9 @@ void AngryGoose::AnnoyingBehavior(float dt) {
         GetPhysicsObject()->AddForce(randomDir * MOVEMENT_FORCE * 2.0f);
     }
     else {
-        // Chase the ball
         CheckIfStuck(dt);
 
-        // Recalculate path to ball periodically or if stuck or no waypoint
-        if ((pathUpdateTimer >= PATH_UPDATE_INTERVAL * 0.5f) || // Update more frequently when chasing
+        if ((pathUpdateTimer >= PATH_UPDATE_INTERVAL * 0.5f) ||
             (stuckTimer >= STUCK_THRESHOLD) ||
             (!hasWaypoint)) {
 
@@ -184,8 +224,8 @@ void AngryGoose::AnnoyingBehavior(float dt) {
             Vector3 currentPos = GetTransform().GetPosition();
             Vector3 targetPos = targetObject->GetTransform().GetPosition();
 
-            std::cout << "\n=== AngryGoose Chase ===" << std::endl;
-            std::cout << "Chasing ball at: (" << targetPos.x << ", " << targetPos.z << ")" << std::endl;
+            /*std::cout << "\n=== AngryGoose Chase ===" << std::endl;
+            std::cout << "Chasing ball at: (" << targetPos.x << ", " << targetPos.z << ")" << std::endl;*/
 
             currentPath.Clear();
             hasWaypoint = false;
@@ -199,7 +239,7 @@ void AngryGoose::AnnoyingBehavior(float dt) {
                 }
             }
             else {
-                std::cout << "Chase path FAILED!" << std::endl;
+                // std::cout << "Chase path FAILED!" << std::endl;
             }
         }
 
@@ -208,7 +248,6 @@ void AngryGoose::AnnoyingBehavior(float dt) {
         }
     }
 
-    // Release object when annoying duration expires
     if (annoyingTimer >= ANNOYING_DURATION && heldObject) {
         ReleaseObject();
     }
@@ -225,40 +264,41 @@ void AngryGoose::UpdatePathfinding(float dt) {
         return;
     }
 
-    Vector3 direction = currentWaypoint - currentPos;
-    direction.y = 0;
+    Vector3 directionToWaypoint = currentWaypoint - currentPos;
+    directionToWaypoint.y = 0;
 
-    float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
+    float distanceToWaypoint = sqrt(directionToWaypoint.x * directionToWaypoint.x +
+        directionToWaypoint.z * directionToWaypoint.z);
 
-    // Check if we've reached current waypoint
-    if (distance < 2.0f) {  // Smaller threshold for more precise waypoint following
-        // Pop next waypoint from path
+    if (distanceToWaypoint < 2.0f) {
+        /*std::cout << "AngryGoose reached waypoint at ("
+            << currentWaypoint.x << ", " << currentWaypoint.z << ")" << std::endl;*/
+
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
 
-        if (hasWaypoint && !IsValidPosition(currentWaypoint)) {
-            hasWaypoint = false;
-            currentPath.Clear();
-        }
-
-        // If no more waypoints, we've completed the path
-        if (!hasWaypoint) {
-            std::cout << "AngryGoose reached destination!" << std::endl;
-            stuckTimer = 0.0f;
+        if (hasWaypoint) {
+            if (!IsValidPosition(currentWaypoint)) {
+                // std::cout << "  Invalid next waypoint!" << std::endl;
+                hasWaypoint = false;
+                currentPath.Clear();
+            }
+            else {
+                /*std::cout << "  Next waypoint: ("
+                    << currentWaypoint.x << ", " << currentWaypoint.z << ")" << std::endl;*/
+                stuckTimer = 0.0f;
+            }
         }
         else {
-            std::cout << "AngryGoose reached waypoint, moving to next" << std::endl;
+            // std::cout << "  Path complete!" << std::endl;
+            stuckTimer = 0.0f;
         }
+        return;
     }
 
-    // Always move toward CURRENT waypoint if we have one
-    if (hasWaypoint) {
-        Vector3 moveDir = currentWaypoint - currentPos;
-        moveDir.y = 0;
+    if (hasWaypoint && distanceToWaypoint > 0.01f) {
+        UpdateRotation(directionToWaypoint, dt);
 
-        if (Vector::Length(moveDir) > 0.01f) {
-            UpdateRotation(moveDir, dt);
-            MoveTowardsTarget(currentWaypoint, dt, distance);
-        }
+        MoveTowardsTarget(currentWaypoint, dt, distanceToWaypoint);
     }
 }
 
@@ -268,8 +308,7 @@ void AngryGoose::CheckIfStuck(float dt) {
     diff.y = 0; // Ignore Y axis
     float distanceMoved = Vector::Length(diff);
 
-    // If we haven't moved much, increment stuck timer
-    if (distanceMoved < 0.5f && hasWaypoint) { // 0.5 units per check
+    if (distanceMoved < 0.5f && hasWaypoint) {
         stuckTimer += dt;
     }
     else {
@@ -282,25 +321,19 @@ void AngryGoose::CheckIfStuck(float dt) {
 void AngryGoose::UpdateRotation(const Vector3& direction, float dt) {
     Vector3 normalizedDir = Vector::Normalise(direction);
 
-    // Calculate target yaw angle
     float targetYaw = atan2(normalizedDir.x, normalizedDir.z);
 
-    // Get current yaw
     Vector3 currentEuler = GetTransform().GetOrientation().ToEuler();
     float currentYaw = Maths::DegreesToRadians(currentEuler.y);
 
-    // Smoothly interpolate to target yaw
     float angleDiff = targetYaw - currentYaw;
 
-    // Normalize angle difference to [-PI, PI]
     while (angleDiff > Maths::PI) angleDiff -= 2.0f * Maths::PI;
     while (angleDiff < -Maths::PI) angleDiff += 2.0f * Maths::PI;
 
-    // Apply rotation speed
     float rotationAmount = angleDiff * ROTATION_SPEED * dt;
     float newYaw = currentYaw + rotationAmount;
 
-    // Convert back to quaternion
     Quaternion newOrientation = Quaternion::EulerAnglesToQuaternion(0, Maths::RadiansToDegrees(newYaw), 0);
     GetTransform().SetOrientation(newOrientation);
 }
@@ -308,18 +341,19 @@ void AngryGoose::UpdateRotation(const Vector3& direction, float dt) {
 void AngryGoose::MoveTowardsTarget(const Vector3& target, float dt, float distance) {
     if (!IsValidPosition(target)) return;
 
-    Vector3 direction = target - GetTransform().GetPosition();
+    Vector3 currentPos = GetTransform().GetPosition();
+    Vector3 direction = target - currentPos;
     direction.y = 0;
+
     float length = sqrt(direction.x * direction.x + direction.z * direction.z);
     if (length < 0.01f) return;
 
     direction = direction / length;
 
-    // Smooth deceleration near waypoint
     float forceMultiplier = 1.0f;
-    if (distance < 5.0f) {
-        forceMultiplier = distance / 5.0f;
-        forceMultiplier = std::max(0.3f, forceMultiplier); // Minimum 30% speed
+
+    if (distance < 3.0f) {
+        forceMultiplier = std::max(0.4f, distance / 3.0f);
     }
 
     GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE * forceMultiplier);
@@ -347,7 +381,7 @@ void AngryGoose::GrabObject() {
     holdConstraint = new PositionConstraint(this, heldObject, 4.0f);
     gameWorld->AddConstraint(holdConstraint);
 
-    std::cout << "AngryGoose grabbed the ball!" << std::endl;
+    // std::cout << "AngryGoose grabbed the ball!" << std::endl;
 }
 
 void AngryGoose::ReleaseObject() {
@@ -357,7 +391,7 @@ void AngryGoose::ReleaseObject() {
     holdConstraint = nullptr;
     heldObject = nullptr;
 
-    std::cout << "AngryGoose released the ball!" << std::endl;
+    // std::cout << "AngryGoose released the ball!" << std::endl;
 }
 
 void AngryGoose::DrawDebugPath() {

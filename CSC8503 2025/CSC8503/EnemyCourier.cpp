@@ -123,9 +123,9 @@ void EnemyCourier::PatrolBehavior(float dt) {
         Vector3 currentPos = GetTransform().GetPosition();
         Vector3 targetPoint = GetNextPatrolPoint();
 
-        std::cout << "\n=== EnemyCourier Patrol ===" << std::endl;
+        /*std::cout << "\n=== EnemyCourier Patrol ===" << std::endl;
         std::cout << "Current pos: (" << currentPos.x << ", " << currentPos.z << ")" << std::endl;
-        std::cout << "Patrol target: (" << targetPoint.x << ", " << targetPoint.z << ")" << std::endl;
+        std::cout << "Patrol target: (" << targetPoint.x << ", " << targetPoint.z << ")" << std::endl;*/
 
         currentPath.Clear();
         hasWaypoint = false;
@@ -133,13 +133,13 @@ void EnemyCourier::PatrolBehavior(float dt) {
         if (navMap->FindPath(currentPos, targetPoint, currentPath)) {
             hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
 
-            if (hasWaypoint) {
+            /*if (hasWaypoint) {
                 std::cout << "Path found with waypoint at: ("
                     << currentWaypoint.x << ", " << currentWaypoint.z << ")" << std::endl;
-            }
+            }*/
         }
         else {
-            std::cout << "FindPath FAILED! Trying next patrol point..." << std::endl;
+            // std::cout << "FindPath FAILED! Trying next patrol point..." << std::endl;
             // Skip to next patrol point if pathfinding fails
             GetNextPatrolPoint();
         }
@@ -157,8 +157,8 @@ void EnemyCourier::ChaseBehavior(float dt) {
     // Check if stuck
     CheckIfStuck(dt);
 
-    // Recalculate path to player periodically or if stuck
-    if ((pathUpdateTimer >= PATH_UPDATE_INTERVAL * 0.5f) || // Update more frequently when chasing
+    // Recalculate path to player periodically or if stuck or no waypoint
+    if ((pathUpdateTimer >= PATH_UPDATE_INTERVAL) || // Update every 0.5 seconds when chasing
         (stuckTimer >= STUCK_THRESHOLD) ||
         (!hasWaypoint)) {
 
@@ -169,14 +169,20 @@ void EnemyCourier::ChaseBehavior(float dt) {
             Vector3 currentPos = GetTransform().GetPosition();
             Vector3 playerPos = playerObject->GetTransform().GetPosition();
 
-            std::cout << "\n=== EnemyCourier Chase ===" << std::endl;
-            std::cout << "Chasing player at: (" << playerPos.x << ", " << playerPos.z << ")" << std::endl;
+            /*std::cout << "\n=== EnemyCourier Chase ===" << std::endl;
+            std::cout << "Current pos: (" << currentPos.x << ", " << currentPos.z << ")" << std::endl;
+            std::cout << "Chasing player at: (" << playerPos.x << ", " << playerPos.z << ")" << std::endl;*/
 
             currentPath.Clear();
             hasWaypoint = false;
 
             if (navMap->FindPath(currentPos, playerPos, currentPath)) {
                 hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
+
+                if (hasWaypoint) {
+                    /*std::cout << "Chase path found with waypoint at: ("
+                        << currentWaypoint.x << ", " << currentWaypoint.z << ")" << std::endl;*/
+                }
             }
             else {
                 std::cout << "Chase path FAILED!" << std::endl;
@@ -184,6 +190,7 @@ void EnemyCourier::ChaseBehavior(float dt) {
         }
     }
 
+    // Follow the path using waypoints (same as patrol)
     if (hasWaypoint) {
         UpdatePathfinding(dt);
     }
@@ -193,35 +200,38 @@ void EnemyCourier::UpdatePathfinding(float dt) {
     if (!hasWaypoint) return;
 
     Vector3 currentPos = GetTransform().GetPosition();
-    Vector3 direction = currentWaypoint - currentPos;
-    direction.y = 0;
 
-    float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
+    Vector3 directionToWaypoint = currentWaypoint - currentPos;
+    directionToWaypoint.y = 0;
 
-    // Check if we've reached current waypoint
-    if (distance < 2.0f) {  // Smaller threshold for more precise waypoint following
+    float distanceToWaypoint = sqrt(directionToWaypoint.x * directionToWaypoint.x +
+        directionToWaypoint.z * directionToWaypoint.z);
+
+
+    if (distanceToWaypoint < 2.0f) {
+        /*std::cout << "EnemyCourier reached waypoint at ("
+            << currentWaypoint.x << ", " << currentWaypoint.z << ")" << std::endl;*/
+
         // Pop next waypoint from path
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
 
-        // If no more waypoints, we've completed the path
-        if (!hasWaypoint) {
-            std::cout << "EnemyCourier reached destination!" << std::endl;
+        if (hasWaypoint) {
+            /*std::cout << "  Next waypoint: ("
+                << currentWaypoint.x << ", " << currentWaypoint.z << ")" << std::endl;*/
+            // Reset stuck timer when successfully reaching waypoints
             stuckTimer = 0.0f;
         }
         else {
-            std::cout << "EnemyCourier reached waypoint, moving to next" << std::endl;
+            std::cout << "  Path complete!" << std::endl;
+            stuckTimer = 0.0f;
         }
+        return;
     }
 
-    // Always move toward CURRENT waypoint if we have one
-    if (hasWaypoint) {
-        Vector3 moveDir = currentWaypoint - currentPos;
-        moveDir.y = 0;
+    if (hasWaypoint && distanceToWaypoint > 0.01f) {
+        UpdateRotation(directionToWaypoint, dt);
 
-        if (Vector::Length(moveDir) > 0.01f) {
-            UpdateRotation(moveDir, dt);
-            MoveTowardsTarget(currentWaypoint, dt, distance);
-        }
+        MoveTowardsTarget(currentWaypoint, dt, distanceToWaypoint);
     }
 }
 
@@ -231,8 +241,7 @@ void EnemyCourier::CheckIfStuck(float dt) {
     diff.y = 0; // Ignore Y axis
     float distanceMoved = Vector::Length(diff);
 
-    // If we haven't moved much, increment stuck timer
-    if (distanceMoved < 0.5f && hasWaypoint) { // 0.5 units per check
+    if (distanceMoved < 0.5f && hasWaypoint) {
         stuckTimer += dt;
     }
     else {
@@ -245,31 +254,26 @@ void EnemyCourier::CheckIfStuck(float dt) {
 void EnemyCourier::UpdateRotation(const Vector3& direction, float dt) {
     Vector3 normalizedDir = Vector::Normalise(direction);
 
-    // Calculate target yaw angle
     float targetYaw = atan2(normalizedDir.x, normalizedDir.z);
 
-    // Get current yaw
     Vector3 currentEuler = GetTransform().GetOrientation().ToEuler();
     float currentYaw = Maths::DegreesToRadians(currentEuler.y);
 
-    // Smoothly interpolate to target yaw
     float angleDiff = targetYaw - currentYaw;
 
-    // Normalize angle difference to [-PI, PI]
     while (angleDiff > Maths::PI) angleDiff -= 2.0f * Maths::PI;
     while (angleDiff < -Maths::PI) angleDiff += 2.0f * Maths::PI;
 
-    // Apply rotation speed
     float rotationAmount = angleDiff * ROTATION_SPEED * dt;
     float newYaw = currentYaw + rotationAmount;
 
-    // Convert back to quaternion
     Quaternion newOrientation = Quaternion::EulerAnglesToQuaternion(0, Maths::RadiansToDegrees(newYaw), 0);
     GetTransform().SetOrientation(newOrientation);
 }
 
 void EnemyCourier::MoveTowardsTarget(const Vector3& target, float dt, float distance) {
-    Vector3 direction = target - GetTransform().GetPosition();
+    Vector3 currentPos = GetTransform().GetPosition();
+    Vector3 direction = target - currentPos;
     direction.y = 0;
 
     float dirLength = sqrt(direction.x * direction.x + direction.z * direction.z);
@@ -277,11 +281,10 @@ void EnemyCourier::MoveTowardsTarget(const Vector3& target, float dt, float dist
 
     direction = direction / dirLength;
 
-    // Smooth deceleration near waypoint
     float forceMultiplier = 1.0f;
-    if (distance < 6.0f) {
-        forceMultiplier = distance / 6.0f;
-        forceMultiplier = std::max(0.3f, forceMultiplier); // Minimum 30% speed
+
+    if (distance < 3.0f) {
+        forceMultiplier = std::max(0.4f, distance / 3.0f);
     }
 
     GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE * forceMultiplier);

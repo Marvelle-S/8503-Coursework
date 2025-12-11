@@ -50,7 +50,7 @@ NetworkedGame::~NetworkedGame() {
 	}
 }
 
-// These changes prevent double-initialization and null pointer crashes
+// These changes prevent double initand null pointer crashes
 
 void NetworkedGame::StartAsServer() {
 	std::cout << "\n<== Starting NetworkedGame as SERVER ==>" << std::endl;

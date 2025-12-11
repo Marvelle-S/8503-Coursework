@@ -87,7 +87,7 @@ bool MultiplayerGameManager::AreBothPlayersNearObject() {
 
 bool MultiplayerGameManager::CanPickUpObject() {
     if (mode == SINGLE_PLAYER) {
-        return true; // In single player, always allow pickup
+        return true;
     }
 
     // In multiplayer, require both players near object

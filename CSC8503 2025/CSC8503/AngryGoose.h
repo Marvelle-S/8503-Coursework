@@ -56,17 +56,20 @@ namespace NCL {
             float wanderDuration;
 			float stuckTimer;
 			Vector3 lastPosition;
+			float cooldownTimer;
 
 			// Basically just asked gpt what parameters to use for an angry goose AI
             const float ANNOYING_DURATION = 6.0f;
             const float MIN_WANDER_TIME = 20.0f;
             const float MAX_WANDER_TIME = 45.0f;
-            const float DETECTION_RANGE = 10.0f;
+            const float DETECTION_RANGE = 20.0f;
             const float GRAB_RANGE = 10.0f;
             const float MOVEMENT_FORCE = 15.0f;
             const float PATH_UPDATE_INTERVAL = 0.5f;
             const float ROTATION_SPEED = 5.0f;
 			const float STUCK_THRESHOLD = 3.0f;
+            const float GRAB_COOLDOWN = 5.0f;
+			const float ANNOYING_DURATION_AFTER_GRAB = 10.0f;
         };
     }
 }

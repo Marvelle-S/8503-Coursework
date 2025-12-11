@@ -114,7 +114,7 @@ void MainMenuState::UpdateIPInput() {
 
 void MainMenuState::RenderMenu() {
     // Menu title
-    Debug::Print("COOPERATIVE GAME MENU", Vector2(35.0f, 20.0f), Vector4(0.0f, 0.0f, 0.0f, 1.0f));
+    Debug::Print("GLASS DELIVERY GAME MENU", Vector2(35.0f, 20.0f), Vector4(0.0f, 0.0f, 0.0f, 1.0f));
 
     // Menu options
     std::string options[NUM_OPTIONS] = {
