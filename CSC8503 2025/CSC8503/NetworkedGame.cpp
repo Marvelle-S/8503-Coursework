@@ -50,14 +50,12 @@ NetworkedGame::~NetworkedGame() {
 	}
 }
 
-// CRITICAL FIXES for NetworkedGame.cpp
 // These changes prevent double-initialization and null pointer crashes
 
 void NetworkedGame::StartAsServer() {
 	std::cout << "\n<== Starting NetworkedGame as SERVER ==>" << std::endl;
 
-	// CRITICAL FIX: Check if server already exists
-	if (thisServer) {
+		if (thisServer) {
 		std::cout << "WARNING: Server already exists, skipping creation" << std::endl;
 		return;
 	}
@@ -75,31 +73,27 @@ void NetworkedGame::StartAsServer() {
 	thisServer->RegisterPacketHandler(Player_Connected, this);
 	thisServer->SetGameWorld(world);
 
-	// CRITICAL FIX: Only create player2 if it doesn't exist
-	if (!player2Object) {
-		// Make sure spawn position is valid
-		Vector3 spawnPos = Vector3(5, 6, -29);
-		player2Object = AddPlayer2ToWorld(spawnPos);
-		std::cout << "Created player2Object at spawn position" << std::endl;
+		if (!player2Object) {
+		// Make sure spawn position is valid and works
+			Vector3 spawnPos = Vector3(5, 6, -29);
+			player2Object = AddPlayer2ToWorld(spawnPos);
+			std::cout << "Created player2Object at spawn position" << std::endl;
 	}
 	else {
 		std::cout << "Player2 already exists, skipping creation" << std::endl;
 	}
 
-	// HOST controls playerObject (Player 1)
 	localPlayer = playerObject;
 
-	// CRITICAL FIX: Check multiplayerManager exists before using
-	if (multiplayerManager) {
-		// Don't call InitializeAsHost again if already initialized
-		if (multiplayerManager->GetMode() != MultiplayerGameManager::MULTIPLAYER_HOST) {
-			multiplayerManager->InitializeAsHost();
-		}
+		if (multiplayerManager) {
+			if (multiplayerManager->GetMode() != MultiplayerGameManager::MULTIPLAYER_HOST) {
+				multiplayerManager->InitializeAsHost();
+			}
 
 		// Ensure objects exist before setting them
-		if (carryObject) multiplayerManager->SetCarryObject(carryObject);
-		if (playerObject) multiplayerManager->SetPlayer1(playerObject);
-		if (player2Object) multiplayerManager->SetPlayer2(player2Object);
+			if (carryObject) multiplayerManager->SetCarryObject(carryObject);
+			if (playerObject) multiplayerManager->SetPlayer1(playerObject);
+			if (player2Object) multiplayerManager->SetPlayer2(player2Object);
 
 		multiplayerManager->UpdateCarryObjectWeight();
 		std::cout << "Multiplayer manager configured for HOST" << std::endl;
@@ -122,8 +116,7 @@ void NetworkedGame::StartAsClient(char a, char b, char c, char d) {
 	std::cout << "\n<== Starting NetworkedGame as CLIENT ==>" << std::endl;
 	std::cout << "Connecting to: " << (int)a << "." << (int)b << "." << (int)c << "." << (int)d << std::endl;
 
-	// CRITICAL FIX: Check if client already exists
-	if (thisClient) {
+		if (thisClient) {
 		std::cout << "WARNING: Client already exists, skipping creation" << std::endl;
 		return;
 	}
@@ -149,33 +142,29 @@ void NetworkedGame::StartAsClient(char a, char b, char c, char d) {
 	thisClient->RegisterPacketHandler(Game_State_Sync, this);
 	thisClient->RegisterPacketHandler(Objective_Update, this);
 
-	// CRITICAL FIX: Only create player2 if it doesn't exist
-	if (!player2Object) {
+		if (!player2Object) {
 		Vector3 spawnPos = Vector3(5, 6, -29);
 		player2Object = AddPlayer2ToWorld(spawnPos);
 		std::cout << "Created player2Object at spawn position" << std::endl;
 	}
 
-	// CLIENT controls player2Object (Player 2)
 	localPlayer = player2Object;
 
-	// CRITICAL FIX: Check multiplayerManager exists
-	if (multiplayerManager) {
-		// Don't re-initialize if already a client
-		if (multiplayerManager->GetMode() != MultiplayerGameManager::MULTIPLAYER_CLIENT) {
-			std::string ipStr = std::to_string((int)a) + "." +
-				std::to_string((int)b) + "." +
-				std::to_string((int)c) + "." +
-				std::to_string((int)d);
-			multiplayerManager->InitializeAsClient(ipStr);
-		}
+		if (multiplayerManager) {
+			if (multiplayerManager->GetMode() != MultiplayerGameManager::MULTIPLAYER_CLIENT) {
+				std::string ipStr = std::to_string((int)a) + "." +
+					std::to_string((int)b) + "." +
+					std::to_string((int)c) + "." +
+					std::to_string((int)d);
+				multiplayerManager->InitializeAsClient(ipStr);
+			}
 
-		if (carryObject) multiplayerManager->SetCarryObject(carryObject);
-		if (playerObject) multiplayerManager->SetPlayer1(playerObject);
-		if (player2Object) multiplayerManager->SetPlayer2(player2Object);
+			if (carryObject) multiplayerManager->SetCarryObject(carryObject);
+			if (playerObject) multiplayerManager->SetPlayer1(playerObject);
+			if (player2Object) multiplayerManager->SetPlayer2(player2Object);
 
-		multiplayerManager->UpdateCarryObjectWeight();
-		std::cout << "Multiplayer manager configured for CLIENT" << std::endl;
+			multiplayerManager->UpdateCarryObjectWeight();
+			std::cout << "Multiplayer manager configured for CLIENT" << std::endl;
 	}
 
 	if (subObjectiveManager) {
@@ -187,7 +176,7 @@ void NetworkedGame::StartAsClient(char a, char b, char c, char d) {
 	std::cout << "NetworkedGame client initialized successfully" << std::endl;
 }
 
-// NEW METHOD: Print connected clients
+// NEW METHOD: Print out connected clients
 void NetworkedGame::PrintConnectedClients() {
 	std::cout << "\n<== NETWORK STATUS ==>" << std::endl;
 
@@ -243,8 +232,6 @@ void NetworkedGame::PrintConnectedClients() {
 
 	}
 	else {
-
-		//OLD CODE
 		std::cout << "Not connected to network" << std::endl;
 		std::cout << "Start as Server (F9) or Client (F10)" << std::endl;
 	}
@@ -265,7 +252,6 @@ void NetworkedGame::UpdateGame(float dt) {
 	}
 
 	if (networkInitialized && subObjectiveManager) {
-		// Sync scores more frequently for better multiplayer experience
 		static float scoreSyncTimer = 0.0f;
 		scoreSyncTimer += dt;
 
@@ -287,7 +273,6 @@ void NetworkedGame::UpdateGame(float dt) {
 	}
 
 
-	// Override playerObject for base class to use correct local player
 	if (networkInitialized && localPlayer) {
 		lockedObject = localPlayer;
 		cameraFollowPlayer = true;
@@ -295,20 +280,20 @@ void NetworkedGame::UpdateGame(float dt) {
 		GameObject* originalPlayerObject = playerObject;
 
 		if (networkInitialized && localPlayer) {
-			playerObject = localPlayer;  // Let each player control their own object
+			playerObject = localPlayer;
 			lockedObject = localPlayer;
 			cameraFollowPlayer = true;
 
 			TutorialGame::UpdateGame(dt);
 
-			playerObject = originalPlayerObject;  // Restore
+			playerObject = originalPlayerObject;
 		}
 	}
 	else {
 		TutorialGame::UpdateGame(dt);
 	}
 
-	// Visual feedback
+	// Visual feedbacking
 	if (networkInitialized) {
 		if (thisServer) {
 			Debug::Print("YOU ARE: PLAYER 1 (HOST) - GREEN SPHERE", Vector2(5, 90), Debug::GREEN);
@@ -335,8 +320,7 @@ void NetworkedGame::UpdateGame(float dt) {
 		Debug::Print("Press M for client list", Vector2(5, 100), Debug::CYAN);
 	}
 
-	// ADD THIS: Check for 'M' key press to print connected clients
-	if (Window::GetKeyboard()->KeyPressed(KeyCodes::M)) {
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::C)) {
 		PrintConnectedClients();
 	}
 }
@@ -367,7 +351,6 @@ void NetworkedGame::UpdateAsClient(float dt) {
 		thisClient->SendPacket(scorePacket);
 	}
 
-	// Send Player 2 state to server
 	if (player2Object) {
 		PlayerPositionPacket packet;
 		packet.playerID = 1;
@@ -383,7 +366,6 @@ void NetworkedGame::UpdateAsClient(float dt) {
 void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 	if (!thisServer) return;
 
-	// Broadcast game state
 	GameStateSyncPacket statePacket;
 	statePacket.deliveryCount = deliveryCount;
 	statePacket.gameTimer = gameTimer;
@@ -392,7 +374,6 @@ void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 	statePacket.objectiveFailed = objectiveFailed;
 	thisServer->SendGlobalPacket(statePacket);
 
-	// Broadcast Player 1 position
 	if (playerObject) {
 		PlayerPositionPacket packet;
 		packet.playerID = 0;
@@ -404,7 +385,6 @@ void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 		thisServer->SendGlobalPacket(packet);
 	}
 
-	// Broadcast Player 2 position
 	if (player2Object) {
 		PlayerPositionPacket packet;
 		packet.playerID = 1;
@@ -416,7 +396,6 @@ void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 		thisServer->SendGlobalPacket(packet);
 	}
 
-	// Broadcast carry object state
 	if (carryObject) {
 		ObjectStatePacket packet;
 		packet.objectID = 999;
@@ -429,7 +408,6 @@ void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 		thisServer->SendGlobalPacket(packet);
 	}
 
-	// Sync enemies
 	if (angryGoose) {
 		ObjectStatePacket packet;
 		packet.objectID = 1000;
@@ -465,9 +443,9 @@ void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 	if (subObjectiveManager && subObjectiveManager->HasActiveMultiplierZone()) {
 		MultiplierZone* activeMultiplierZone = subObjectiveManager->activeMultiplierZone;
 		MultiplierZonePacket zonePacket;
-		zonePacket.playerID = -1; // Or track which player is interacting
+		zonePacket.playerID = -1;
 
-		// Get zone state from subObjectiveManager
+		// Get zone states from subObjectiveManager,
 		if (activeMultiplierZone) {
 			zonePacket.isInteracting = activeMultiplierZone->IsInteracting();
 			zonePacket.completed = activeMultiplierZone->IsCompleted();
@@ -588,7 +566,6 @@ void NavigationMesh::DrawNavMesh(bool drawTriangles, bool drawConnections) {
 		return;
 	}
 
-	// Calculate bounds for visualization
 	if (allVerts.empty()) {
 		return;
 	}
@@ -606,25 +583,21 @@ void NavigationMesh::DrawNavMesh(bool drawTriangles, bool drawConnections) {
 		maxBounds.z = std::max(maxBounds.z, vert.z);
 	}
 
-	// Draw navigation mesh bounds (red box)
 	Debug::DrawLine(Vector3(minBounds.x, 0.1f, minBounds.z), Vector3(maxBounds.x, 0.1f, minBounds.z), Vector4(1, 0, 0, 1));
 	Debug::DrawLine(Vector3(maxBounds.x, 0.1f, minBounds.z), Vector3(maxBounds.x, 0.1f, maxBounds.z), Vector4(1, 0, 0, 1));
 	Debug::DrawLine(Vector3(maxBounds.x, 0.1f, maxBounds.z), Vector3(minBounds.x, 0.1f, maxBounds.z), Vector4(1, 0, 0, 1));
 	Debug::DrawLine(Vector3(minBounds.x, 0.1f, maxBounds.z), Vector3(minBounds.x, 0.1f, minBounds.z), Vector4(1, 0, 0, 1));
 
-	// Draw triangles
 	if (drawTriangles) {
 		for (const auto& tri : allTris) {
 			if (tri.indices[0] >= 0 && tri.indices[0] < (int)allVerts.size() &&
 				tri.indices[1] >= 0 && tri.indices[1] < (int)allVerts.size() &&
 				tri.indices[2] >= 0 && tri.indices[2] < (int)allVerts.size()) {
 
-				// Draw triangle edges in green
 				Vector3 v0 = allVerts[tri.indices[0]];
 				Vector3 v1 = allVerts[tri.indices[1]];
 				Vector3 v2 = allVerts[tri.indices[2]];
 
-				// Raise slightly above ground for visibility
 				v0.y = 0.1f;
 				v1.y = 0.1f;
 				v2.y = 0.1f;
@@ -644,7 +617,6 @@ void NavigationMesh::DrawNavMesh(bool drawTriangles, bool drawConnections) {
 		}
 	}
 
-	// Draw connections between triangles
 	if (drawConnections) {
 		for (const auto& tri : allTris) {
 			for (int i = 0; i < 3; ++i) {

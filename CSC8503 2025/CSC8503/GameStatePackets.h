@@ -78,10 +78,10 @@ namespace NCL {
             int playerID;
             int score;
             std::time_t timestamp;
-            char playerName[32];  // Optional: Add player names
+            char playerName[32];
 
             HighScorePacket() {
-                type = 40;  // New type for high scores
+                type = 40;  // New type for high scores (told to use this but removed since implementation crash)
                 size = sizeof(int) * 2 + sizeof(std::time_t) + 32;
             }
         };

@@ -19,27 +19,22 @@ namespace NCL {
             MultiplayerGameManager();
             ~MultiplayerGameManager();
 
-            // Initialization
             void InitializeSinglePlayer();
             bool InitializeAsHost();
             bool InitializeAsClient(const std::string& ipAddress);
 
-            // Update
             void Update(float dt);
 
-            // Setters
             void SetGameWorld(GameWorld* world);
             void SetPlayer1(GameObject* p);
             void SetPlayer2(GameObject* p);
             void SetCarryObject(GameObject* obj);
 
-            // Getters
             bool IsMultiplayer() const;
             bool IsHost() const;
             bool IsClient() const;
             GameMode GetMode() const { return mode; }
 
-            // Multiplayer mechanics
             bool AreBothPlayersNearObject();
             bool CanPickUpObject();
             void UpdateCarryObjectWeight();

@@ -69,7 +69,6 @@ namespace NCL {
 
         class SubObjectiveManager {
         public:
-            // CHANGED: Now takes NavigationMesh instead of NavigationGrid
             SubObjectiveManager(GameWorld* world, NavigationMesh* navMesh, GameObject* player);
             ~SubObjectiveManager();
 
@@ -99,7 +98,7 @@ namespace NCL {
 
         protected:
             GameWorld* gameWorld;
-            NavigationMesh* navMesh;  // CHANGED: Using NavigationMesh
+            NavigationMesh* navMesh;
             GameObject* playerObject;
             GameObject* player2Object;
 
@@ -116,7 +115,6 @@ namespace NCL {
             Rendering::Mesh* cachedCubeMesh;
             GameTechMaterial* cachedGlassMaterial;
 
-            // CHANGED: New method to get random position from NavMesh
             Vector3 GetRandomNavMeshPosition();
             bool IsPositionClear(const Vector3& position, float clearanceRadius);
         };

@@ -92,7 +92,7 @@ void MultiplierZone::StopInteraction() {
     isInteracting = false;
 }
 
-// UPDATED CONSTRUCTOR: Now takes NavigationMesh
+
 SubObjectiveManager::SubObjectiveManager(GameWorld* world, NavigationMesh* navMeshMap, GameObject* player)
     : gameWorld(world), navMesh(navMeshMap), playerObject(player), player2Object(nullptr) {
     activeMultiplierZone = nullptr;

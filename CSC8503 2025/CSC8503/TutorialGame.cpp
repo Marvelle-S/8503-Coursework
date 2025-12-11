@@ -105,7 +105,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	lockedObject = playerObject;
 	lockedOffset = Vector3(0, 5, 15);
 
-	// Initialize high score flag
+	// high score flag
 	scoreSaved = false;
 }
 
@@ -126,7 +126,6 @@ void TutorialGame::UpdateGame(float dt) {
 		DebugObjectMovement();
 	}
 
-	// THEN update camera to follow
 	if (cameraFollowPlayer && playerObject) {
 		UpdateCameraFollowPlayer(dt);
 	}
@@ -136,7 +135,7 @@ void TutorialGame::UpdateGame(float dt) {
 
 	HandleObjectInteraction();
 	UpdateObjective(dt);
-	UpdateCarryObjectDamage(dt);  // May be deprecated
+	UpdateCarryObjectDamage(dt);  // May be deprecated, use later
 
 	UpdateSubObjectives(dt);
 
@@ -150,29 +149,24 @@ void TutorialGame::UpdateGame(float dt) {
 
 	UpdateMultiplayer(dt);
 
-	// Check and save high score when game ends
+	// Checks and save high score when game ends
 	if ((objectiveFailed || objectiveComplete) && !scoreSaved) {
 		CheckAndSaveHighScore();
 	}
 
-	// Display objective info with timer
 	if (objectiveFailed) {
-		// GAME OVER - Show failure message and high scores
 		Debug::Print("GAME OVER - TIME'S UP!", Vector2(35, 40), Debug::RED);
 
-		// Display high scores
 		DisplayHighScores(45);
 
 		Debug::Print("Press F2 to restart", Vector2(38, 90), Debug::WHITE);
 	}
 	else if (objectiveComplete) {
-		// VICTORY - Show completion message and high scores
 		if (subObjectiveManager) {
 			int finalScore = subObjectiveManager->GetCurrentScore();
 			Debug::Print("OBJECTIVE COMPLETE!", Vector2(35, 35), Debug::GREEN);
 			Debug::Print("Final Score: " + std::to_string(finalScore), Vector2(38, 40), Debug::YELLOW);
 
-			// Display high scores
 			DisplayHighScores(45);
 
 			Debug::Print("Press F2 to restart", Vector2(38, 90), Debug::WHITE);
@@ -180,17 +174,14 @@ void TutorialGame::UpdateGame(float dt) {
 		else {
 			Debug::Print("OBJECTIVE COMPLETE!", Vector2(35, 40), Debug::GREEN);
 
-			// Display high scores
 			DisplayHighScores(45);
 
 			Debug::Print("Press F2 to restart", Vector2(38, 90), Debug::WHITE);
 		}
 	}
 	else {
-		// GAME IN PROGRESS - Show all HUD elements
 		Debug::Print("OBJECTIVE: Deliver object to green zone", Vector2(5, 10));
 
-		// Show score system
 		if (subObjectiveManager) {
 			int score = subObjectiveManager->GetCurrentScore();
 			float multiplier = subObjectiveManager->GetCurrentMultiplier();
@@ -234,7 +225,6 @@ void TutorialGame::UpdateGame(float dt) {
 		Debug::Print("Time: " + std::to_string(minutes) + ":" +
 			(seconds < 10 ? "0" : "") + std::to_string(seconds), Vector2(5, 45));
 
-		// Update timer
 		gameTimer -= dt;
 		if (gameTimer <= 0.0f) {
 			gameTimer = 0.0f;
@@ -276,12 +266,10 @@ void TutorialGame::UpdateGame(float dt) {
 		}
 	}
 
-	// Draw NavMesh every frame if enabled
 	if (navGridMap && navGridMap->IsVisualizationEnabled()) {
 		navGridMap->DrawNavMesh(true, true);
 	}
 
-	// Press 'N' to toggle enemy path debug (existing functionality)
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::N)) {
 		bool newState = false;
 
@@ -304,8 +292,8 @@ void TutorialGame::UpdateGame(float dt) {
 		}
 	}
 
-	// Press 'B' for position/bounds diagnostics (existing functionality)
-	if (Window::GetKeyboard()->KeyPressed(KeyCodes::B)) {
+	// Debug Text stuff
+	/*if (Window::GetKeyboard()->KeyPressed(KeyCodes::B)) {
 		std::cout << "\n=== MAP GEOMETRY vs NAVMESH ===" << std::endl;
 
 		std::cout << "Map Floor:" << std::endl;
@@ -333,9 +321,8 @@ void TutorialGame::UpdateGame(float dt) {
 
 		std::cout << "\nObjective Zone: (60, -1, 55)" << std::endl;
 		std::cout << "================================\n" << std::endl;
-	}
+	}*/
 
-	// Display current visualization status in HUD
 	if (navGridMap && navGridMap->IsVisualizationEnabled()) {
 		Debug::Print("NavMesh Visible (M to toggle)", Vector2(5, 85), Debug::GREEN);
 	}
@@ -351,7 +338,7 @@ void TutorialGame::UpdateGame(float dt) {
 		Debug::Print("Press N to show enemy paths", Vector2(5, 90), Debug::WHITE);
 	}
 
-	Debug::Print("Press B for diagnostics", Vector2(5, 95), Debug::CYAN);
+	// Debug::Print("Press B for diagnostics", Vector2(5, 95), Debug::CYAN);
 
 	//dggggggggggggggggggggggggebugging options!
 
@@ -363,7 +350,6 @@ void TutorialGame::UpdateGame(float dt) {
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F2)) {
 		std::cout << "F2 pressed - Restarting level..." << std::endl;
 
-		// Reset score saved flag
 		scoreSaved = false;
 
 		// Stop following player during restart
@@ -371,11 +357,10 @@ void TutorialGame::UpdateGame(float dt) {
 		lockedObject = nullptr;
 		selectionObject = nullptr;
 
-		// Clear existing objects safely
 		world.ClearAndErase();
 		physics.Clear();
 
-		// Reset all pointers
+		// Resetting all pointers
 		playerObject = nullptr;
 		player2Object = nullptr;
 		carryObject = nullptr;
@@ -385,39 +370,33 @@ void TutorialGame::UpdateGame(float dt) {
 		testStateObject = nullptr;
 		objClosest = nullptr;
 
-		// Clear constraints
 		if (holdConstraint) {
 			holdConstraint = nullptr; // World already cleared it
 		}
 
-		// Reset game state
 		deliveryCount = 0;
 		objectiveComplete = false;
 		objectiveFailed = false;
 		gameTimer = 120.0f;
 
-		// Delete and recreate sub-objectives
 		if (subObjectiveManager) {
 			delete subObjectiveManager;
 			subObjectiveManager = nullptr;
 		}
 
-		// Delete and recreate enemies
 		angryGoose = nullptr;
 		enemyCourier = nullptr;
 
-		// Reload the level
 		std::cout << "Reloading level..." << std::endl;
 		InitLevel_01();
 
-		// Reset camera
 		InitCamera();
 
 		std::cout << "Level restarted successfully!" << std::endl;
 	}
 
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F5)) {
-		InitCamera(); //F2 will reset the camera to a specific default place
+		InitCamera();
 	}
 
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F6)) {
@@ -432,10 +411,7 @@ void TutorialGame::UpdateGame(float dt) {
 		useGravity = !useGravity; //Toggle gravity!
 		physics.UseGravity(useGravity);
 	}
-	//Running certain physics updates in a consistent order might cause some
-	//bias in the calculations - the same objects might keep 'winning' the constraint
-	//allowing the other one to stretch too much etc. Shuffling the order so that it
-	//is random every frame can help reduce such bias.
+
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F9)) {
 		world.ShuffleConstraints(true);
 	}
@@ -454,7 +430,7 @@ void TutorialGame::UpdateGame(float dt) {
 
 		if (cameraFollowPlayer) {
 			lockedObject = playerObject;
-			lockedOffset = Vector3(0, 5, 15);   // camera offset behind player
+			lockedOffset = Vector3(0, 5, 15);
 		}
 		else {
 			lockedObject = nullptr;

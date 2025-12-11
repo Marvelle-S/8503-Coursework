@@ -61,7 +61,6 @@ int main() {
 		return -1;
 	}
 
-	// IMPORTANT: Only initialize NetworkBase ONCE at the start
 	std::cout << "Initializing NetworkBase..." << std::endl;
 	NetworkBase::Initialise();
 	std::cout << "NetworkBase initialized successfully" << std::endl;

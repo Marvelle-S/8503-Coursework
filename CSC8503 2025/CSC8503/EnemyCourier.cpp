@@ -163,13 +163,11 @@ void EnemyCourier::UpdatePathfinding(float dt) {
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
-    // CRITICAL FIX: Use reasonable waypoint reach distance
-    if (distance < 4.0f) {  // Increased from 2.0f for more reliable detection
+        if (distance < 4.0f) {  // Increased from 2.0f for more reliable detection
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
     }
     else {
-        // CRITICAL FIX: Move directly toward current waypoint, not look-ahead
-        // Update rotation to face current waypoint
+                // Update rotation to face current waypoint
         Vector3 moveDir = currentWaypoint - currentPos;
         moveDir.y = 0;
 
@@ -334,4 +332,3 @@ void EnemyCourier::SetDebugPathVisible(bool visible) {
     showDebugPath = visible;
 }
 
-// REMOVED GetLookAheadWaypoint() - not needed anymore, we move directly to current waypoint

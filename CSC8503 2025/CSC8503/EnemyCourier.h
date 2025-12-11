@@ -30,8 +30,7 @@ namespace NCL {
             void UpdateRotation(const Vector3& direction, float dt);
             Vector3 GetNextPatrolPoint();
             bool IsPlayerNearby(float range);
-            // REMOVED: Vector3 GetLookAheadWaypoint();
-
+            
             NavigationMap* navMap;
             NavigationPath currentPath;
             Vector3 currentWaypoint;
@@ -47,10 +46,9 @@ namespace NCL {
 
             const float MOVEMENT_FORCE = 10.0f;
             const float COLLISION_FORCE = 10000.0f;
-            const float DETECTION_RANGE = 15.0f;
+            const float DETECTION_RANGE = 25.0f;
             const float PATH_UPDATE_INTERVAL = 1.0f;
             const float COLLISION_COOLDOWN = 1.0f;
-            // REMOVED: const float LOOK_AHEAD_DISTANCE = 25.0f;
             const float ROTATION_SPEED = 5.0f;
 
             float collisionTimer;

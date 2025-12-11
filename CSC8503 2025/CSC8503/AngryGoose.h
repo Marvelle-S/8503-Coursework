@@ -32,8 +32,7 @@ namespace NCL {
             Vector3 GetRandomWanderPoint();
             bool IsObjectNearby(GameObject* obj, float range);
             void GrabObject();
-            // REMOVED: Vector3 GetLookAheadWaypoint();
-
+            
             StateMachine* stateMachine;
             State* wanderState;
             State* annoyingState;
@@ -60,8 +59,7 @@ namespace NCL {
             const float GRAB_RANGE = 10.0f;
             const float MOVEMENT_FORCE = 15.0f;
             const float PATH_UPDATE_INTERVAL = 0.5f;
-            // REMOVED: const float LOOK_AHEAD_DISTANCE = 5.0f;
-            const float ROTATION_SPEED = 5.0f;
+                        const float ROTATION_SPEED = 5.0f;
         };
     }
 }

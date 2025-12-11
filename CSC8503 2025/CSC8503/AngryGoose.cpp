@@ -194,8 +194,7 @@ void AngryGoose::UpdatePathfinding(float dt) {
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
-    // CRITICAL FIX: Use smaller waypoint reach distance
-    if (distance < 3.0f) {  // Increased from 1.5f for more reliable waypoint detection
+        if (distance < 3.0f) {  // Increased from 1.5f for more reliable waypoint detection
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
 
         if (hasWaypoint && !IsValidPosition(currentWaypoint)) {
@@ -204,8 +203,7 @@ void AngryGoose::UpdatePathfinding(float dt) {
         }
     }
     else {
-        // CRITICAL FIX: Move directly toward current waypoint, not look-ahead
-        // Update rotation to face current waypoint
+                // Update rotation to face current waypoint
         Vector3 moveDir = currentWaypoint - currentPos;
         moveDir.y = 0;
 
@@ -264,9 +262,9 @@ void AngryGoose::MoveTowardsTarget(const Vector3& target, float dt, float distan
 }
 
 Vector3 AngryGoose::GetRandomWanderPoint() {
-    float x = -30.0f + (rand() % 90);  // Range: -30 to +60
-    float z = -60.0f + (rand() % 110); // Range: -60 to +50
-    return Vector3(x, 0.05f, z);  // Use NavMesh height
+    float x = -30.0f + (rand() % 90); 
+    float z = -60.0f + (rand() % 110); 
+    return Vector3(x, 0.05f, z);
 }
 
 bool AngryGoose::IsObjectNearby(GameObject* obj, float range) {
@@ -307,17 +305,14 @@ void AngryGoose::DrawDebugPath() {
         return;
     }
 
-    // Draw current waypoint with emphasis
     if (hasWaypoint && IsValidPosition(currentWaypoint)) {
         Debug::DrawLine(goosePos, currentWaypoint, Vector4(1, 0, 0, 1), 0.0f);  // Red = current target
 
-        // Draw vertical marker at waypoint
         Vector3 waypointTop = currentWaypoint;
         waypointTop.y += 3.0f;
         Debug::DrawLine(currentWaypoint, waypointTop, Vector4(1, 0, 0, 1), 0.0f);
     }
 
-    // Draw remaining path
     NavigationPath tempPath = currentPath;
     std::vector<Vector3> pathWaypoints;
     pathWaypoints.reserve(50);
@@ -333,14 +328,12 @@ void AngryGoose::DrawDebugPath() {
         }
     }
 
-    // Draw path segments
     Vector3 prevPoint = hasWaypoint ? currentWaypoint : goosePos;
 
     for (size_t i = 0; i < pathWaypoints.size(); ++i) {
         if (IsValidPosition(prevPoint) && IsValidPosition(pathWaypoints[i])) {
             Debug::DrawLine(prevPoint, pathWaypoints[i], Vector4(1, 1, 0, 1), 0.0f);  // Yellow = future path
 
-            // Draw vertical marker
             Vector3 markerTop = pathWaypoints[i];
             markerTop.y += 2.0f;
             Debug::DrawLine(pathWaypoints[i], markerTop, Vector4(1, 1, 0, 0.5f), 0.0f);
@@ -353,4 +346,3 @@ void AngryGoose::SetDebugPathVisible(bool visible) {
     showDebugPath = visible;
 }
 
-// REMOVED GetLookAheadWaypoint() - not needed anymore, we move directly to current waypoint
