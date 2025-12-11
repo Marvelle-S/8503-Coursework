@@ -1,6 +1,6 @@
 #pragma once
 #include "GameObject.h"
-#include "NavigationGrid.h"
+#include "NavigationMap.h"
 #include "NavigationPath.h"
 #include "StateMachine.h"
 #include "Debug.h"
@@ -12,12 +12,11 @@ namespace NCL {
 
         class AngryGoose : public GameObject {
         public:
-            AngryGoose(NavigationGrid* grid, GameObject* target, GameWorld* world);
+            AngryGoose(NavigationMap* nav, GameObject* target, GameWorld* world);
             ~AngryGoose();
 
             virtual void Update(float dt);
 
-            // Move these methods to public so they are accessible
             void DrawDebugPath();
             void SetDebugPathVisible(bool visible);
             bool IsDebugPathVisible() const { return showDebugPath; }
@@ -25,40 +24,32 @@ namespace NCL {
             void ReleaseObject();
 
         protected:
-            // State machine functions
             void WanderBehavior(float dt);
             void AnnoyingBehavior(float dt);
-
-            // Helper functions
             void UpdatePathfinding(float dt);
             void MoveTowardsTarget(const Vector3& target, float dt, float distance);
+            void UpdateRotation(const Vector3& direction, float dt);
             Vector3 GetRandomWanderPoint();
             bool IsObjectNearby(GameObject* obj, float range);
             void GrabObject();
-            
-
             Vector3 GetLookAheadWaypoint();
 
-            // State machine
             StateMachine* stateMachine;
             State* wanderState;
             State* annoyingState;
 
-            // Navigation
-            NavigationGrid* navGrid;
+            NavigationMap* navMap;
             NavigationPath currentPath;
             Vector3 currentWaypoint;
             bool hasWaypoint;
             float pathUpdateTimer;
             bool showDebugPath;
 
-            // References
-            GameObject* targetObject;  // The carry object
+            GameObject* targetObject;
             GameWorld* gameWorld;
             GameObject* heldObject;
             PositionConstraint* holdConstraint;
 
-            // Timers and state tracking
             float annoyingTimer;
             float wanderTimer;
             float wanderDuration;
@@ -70,6 +61,7 @@ namespace NCL {
             const float MOVEMENT_FORCE = 25.0f;
             const float PATH_UPDATE_INTERVAL = 0.5f;
             const float LOOK_AHEAD_DISTANCE = 15.0f;
+            const float ROTATION_SPEED = 5.0f;  // Radians per second
         };
     }
 }

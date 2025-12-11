@@ -1,18 +1,27 @@
+// NavigationMesh.h - Add visualization methods
+
 #pragma once
 #include "NavigationMap.h"
 #include "Plane.h"
 #include <string>
 #include <vector>
+#include <map>
+
 namespace NCL {
 	namespace CSC8503 {
-		class NavigationMesh : public NavigationMap	{
+		class NavigationMesh : public NavigationMap {
 		public:
 			NavigationMesh();
-			NavigationMesh(const std::string&filename);
+			NavigationMesh(const std::string& filename);
 			~NavigationMesh();
 
 			bool FindPath(const Vector3& from, const Vector3& to, NavigationPath& outPath) override;
-		
+
+			// NEW: Visualization methods
+			void DrawNavMesh(bool drawTriangles = true, bool drawConnections = true);
+			void SetVisualizationEnabled(bool enabled) { visualizationEnabled = enabled; }
+			bool IsVisualizationEnabled() const { return visualizationEnabled; }
+
 		protected:
 			struct NavTri {
 				Plane   triPlane;
@@ -38,6 +47,9 @@ namespace NCL {
 
 			std::vector<NavTri>		allTris;
 			std::vector<Vector3>	allVerts;
+
+			// NEW: Visualization state
+			bool visualizationEnabled = false;
 		};
 	}
 }

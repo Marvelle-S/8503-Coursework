@@ -582,3 +582,83 @@ void NetworkedGame::OnPlayerCollision(NetworkPlayer* a, NetworkPlayer* b) {
 		thisServer->SendGlobalPacket(newPacket);
 	}
 }
+
+void NavigationMesh::DrawNavMesh(bool drawTriangles, bool drawConnections) {
+	if (!visualizationEnabled) {
+		return;
+	}
+
+	// Calculate bounds for visualization
+	if (allVerts.empty()) {
+		return;
+	}
+
+	Vector3 minBounds = allVerts[0];
+	Vector3 maxBounds = allVerts[0];
+
+	for (const auto& vert : allVerts) {
+		minBounds.x = std::min(minBounds.x, vert.x);
+		minBounds.y = std::min(minBounds.y, vert.y);
+		minBounds.z = std::min(minBounds.z, vert.z);
+
+		maxBounds.x = std::max(maxBounds.x, vert.x);
+		maxBounds.y = std::max(maxBounds.y, vert.y);
+		maxBounds.z = std::max(maxBounds.z, vert.z);
+	}
+
+	// Draw navigation mesh bounds (red box)
+	Debug::DrawLine(Vector3(minBounds.x, 0.1f, minBounds.z), Vector3(maxBounds.x, 0.1f, minBounds.z), Vector4(1, 0, 0, 1));
+	Debug::DrawLine(Vector3(maxBounds.x, 0.1f, minBounds.z), Vector3(maxBounds.x, 0.1f, maxBounds.z), Vector4(1, 0, 0, 1));
+	Debug::DrawLine(Vector3(maxBounds.x, 0.1f, maxBounds.z), Vector3(minBounds.x, 0.1f, maxBounds.z), Vector4(1, 0, 0, 1));
+	Debug::DrawLine(Vector3(minBounds.x, 0.1f, maxBounds.z), Vector3(minBounds.x, 0.1f, minBounds.z), Vector4(1, 0, 0, 1));
+
+	// Draw triangles
+	if (drawTriangles) {
+		for (const auto& tri : allTris) {
+			if (tri.indices[0] >= 0 && tri.indices[0] < (int)allVerts.size() &&
+				tri.indices[1] >= 0 && tri.indices[1] < (int)allVerts.size() &&
+				tri.indices[2] >= 0 && tri.indices[2] < (int)allVerts.size()) {
+
+				// Draw triangle edges in green
+				Vector3 v0 = allVerts[tri.indices[0]];
+				Vector3 v1 = allVerts[tri.indices[1]];
+				Vector3 v2 = allVerts[tri.indices[2]];
+
+				// Raise slightly above ground for visibility
+				v0.y = 0.1f;
+				v1.y = 0.1f;
+				v2.y = 0.1f;
+
+				Debug::DrawLine(v0, v1, Vector4(0, 1, 0, 1));
+				Debug::DrawLine(v1, v2, Vector4(0, 1, 0, 1));
+				Debug::DrawLine(v2, v0, Vector4(0, 1, 0, 1));
+
+				// Draw small cross at triangle centroid
+				Vector3 center = tri.centroid;
+				center.y = 0.1f;
+
+				Debug::DrawLine(center - Vector3(0.2f, 0, 0), center + Vector3(0.2f, 0, 0), Vector4(0, 1, 1, 1));
+				Debug::DrawLine(center - Vector3(0, 0, 0.2f), center + Vector3(0, 0, 0.2f), Vector4(0, 1, 1, 1));
+				Debug::DrawLine(center - Vector3(0, 0.2f, 0), center + Vector3(0, 0.2f, 0), Vector4(0, 1, 1, 1));
+			}
+		}
+	}
+
+	// Draw connections between triangles
+	if (drawConnections) {
+		for (const auto& tri : allTris) {
+			for (int i = 0; i < 3; ++i) {
+				if (tri.neighbours[i]) {
+					// Draw connections in yellow (slightly above ground)
+					Vector3 start = tri.centroid;
+					Vector3 end = tri.neighbours[i]->centroid;
+					start.y = 0.2f;
+					end.y = 0.2f;
+
+					Debug::DrawLine(start, end, Vector4(1, 1, 0, 0.5f));
+				}
+			}
+		}
+	}
+}
+
