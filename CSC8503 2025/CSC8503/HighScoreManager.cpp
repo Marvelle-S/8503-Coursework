@@ -58,7 +58,6 @@ void HighScoreManager::LoadScores() {
 
     std::cout << "Loaded " << scores.size() << " high scores from file." << std::endl;
 
-    // Display loaded scores for debugging
     for (const auto& entry : scores) {
         std::cout << "Score: " << entry.score << " Date: " << entry.dateString << std::endl;
     }
@@ -86,16 +85,12 @@ void HighScoreManager::AddScore(int score) {
 
     std::cout << "Adding new score: " << score << " at time: " << now << std::endl;
 
-    // Create new entry
     HighScoreEntry newEntry(score, now);
 
-    // Add to scores list
     scores.push_back(newEntry);
 
-    // Sort scores
     SortScores();
 
-    // Keep only top MAX_SCORES
     if (scores.size() > MAX_SCORES) {
         std::cout << "Trimming scores from " << scores.size() << " to " << MAX_SCORES << std::endl;
         scores.resize(MAX_SCORES);
@@ -106,7 +101,6 @@ void HighScoreManager::AddScore(int score) {
 
     std::cout << "New score added successfully: " << score << std::endl;
 
-    // Display updated scores
     std::cout << "Updated High Scores:" << std::endl;
     for (size_t i = 0; i < scores.size(); i++) {
         std::cout << i + 1 << ". " << scores[i].score << " (Date: " << scores[i].dateString << ")" << std::endl;
@@ -129,7 +123,7 @@ bool HighScoreManager::IsHighScore(int score) const {
     if (scores.size() < MAX_SCORES) {
         std::cout << "High score list not full (" << scores.size() << "/" << MAX_SCORES
             << "), any score qualifies" << std::endl;
-        return true;  // If we don't have 10 scores yet, any score qualifies
+        return true;
     }
 
     // Check if score is better than the worst high score

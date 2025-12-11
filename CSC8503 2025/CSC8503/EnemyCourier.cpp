@@ -20,6 +20,8 @@ EnemyCourier::EnemyCourier(NavigationMap* nav, GameObject* player, GameWorld* wo
     collisionTimer = 0.0f;
     chaseTimer = 0.0f;
     showDebugPath = false;
+    stuckTimer = 0.0f;
+    lastPosition = Vector3(0, 0, 0);
 
     // Patrol points within NavMesh bounds
     patrolPoints = {
@@ -37,6 +39,7 @@ EnemyCourier::EnemyCourier(NavigationMap* nav, GameObject* player, GameWorld* wo
     stateMachine->AddState(patrolState);
     stateMachine->AddState(chaseState);
 
+    // Transition to chase when player is detected
     stateMachine->AddTransition(new StateTransition(
         patrolState,
         chaseState,
@@ -48,15 +51,34 @@ EnemyCourier::EnemyCourier(NavigationMap* nav, GameObject* player, GameWorld* wo
         }
     ));
 
+    // Transition back to patrol when chase duration expires OR player is too far
     stateMachine->AddTransition(new StateTransition(
         chaseState,
         patrolState,
-        [&]() { return chaseTimer >= CHASE_DURATION; }
+        [&]() {
+            if (chaseTimer >= CHASE_DURATION) {
+                chaseTimer = 0.0f;
+                return true;
+            }
+
+            // Also return to patrol if player is too far away
+            if (playerObject) {
+                Vector3 diff = playerObject->GetTransform().GetPosition() - GetTransform().GetPosition();
+                float distance = sqrt(diff.x * diff.x + diff.y * diff.y + diff.z * diff.z);
+                if (distance > DETECTION_RANGE * 1.5f) {
+                    chaseTimer = 0.0f;
+                    return true;
+                }
+            }
+
+            return false;
+        }
     ));
 
-    // Initialize first path
+    // Initialize first path to patrol point
+    lastPosition = GetTransform().GetPosition();
     if (!patrolPoints.empty()) {
-        Vector3 startPoint = patrolPoints[0];
+        Vector3 startPoint = patrolPoints[currentPatrolIndex];
         if (navMap->FindPath(GetTransform().GetPosition(), startPoint, currentPath)) {
             hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
         }
@@ -87,53 +109,44 @@ void EnemyCourier::Update(float dt) {
 void EnemyCourier::PatrolBehavior(float dt) {
     pathUpdateTimer += dt;
 
-    if (pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
+    // Check if stuck
+    CheckIfStuck(dt);
+
+    // Request new patrol path if:
+    // 1. We don't have a waypoint (reached destination)
+    // 2. We're stuck for too long
+    // 3. Enough time has passed for a path update
+    if ((!hasWaypoint || stuckTimer >= STUCK_THRESHOLD) && pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
         pathUpdateTimer = 0.0f;
+        stuckTimer = 0.0f;
 
-        if (!hasWaypoint) {
-            Vector3 currentPos = GetTransform().GetPosition();
-            Vector3 targetPoint = GetNextPatrolPoint();
+        Vector3 currentPos = GetTransform().GetPosition();
+        Vector3 targetPoint = GetNextPatrolPoint();
 
-            std::cout << "\n=== EnemyCourier Pathfinding ===" << std::endl;
-            std::cout << "Current pos: (" << currentPos.x << ", " << currentPos.y << ", " << currentPos.z << ")" << std::endl;
-            std::cout << "Patrol target: (" << targetPoint.x << ", " << targetPoint.y << ", " << targetPoint.z << ")" << std::endl;
+        std::cout << "\n=== EnemyCourier Patrol ===" << std::endl;
+        std::cout << "Current pos: (" << currentPos.x << ", " << currentPos.z << ")" << std::endl;
+        std::cout << "Patrol target: (" << targetPoint.x << ", " << targetPoint.z << ")" << std::endl;
 
-            currentPath.Clear();
+        currentPath.Clear();
+        hasWaypoint = false;
 
-            if (navMap->FindPath(currentPos, targetPoint, currentPath)) {
-                hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
+        if (navMap->FindPath(currentPos, targetPoint, currentPath)) {
+            hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
 
-                if (hasWaypoint) {
-                    std::cout << "Path found! First waypoint: ("
-                        << currentWaypoint.x << ", "
-                        << currentWaypoint.y << ", "
-                        << currentWaypoint.z << ")" << std::endl;
-                }
-                else {
-                    std::cout << "Path empty after pop!" << std::endl;
-                }
+            if (hasWaypoint) {
+                std::cout << "Path found with waypoint at: ("
+                    << currentWaypoint.x << ", " << currentWaypoint.z << ")" << std::endl;
             }
-            else {
-                std::cout << "FindPath FAILED!" << std::endl;
-            }
+        }
+        else {
+            std::cout << "FindPath FAILED! Trying next patrol point..." << std::endl;
+            // Skip to next patrol point if pathfinding fails
+            GetNextPatrolPoint();
         }
     }
 
     if (hasWaypoint) {
         UpdatePathfinding(dt);
-    }
-    else {
-        // If stuck, move toward patrol point directly
-        Vector3 targetPoint = patrolPoints[currentPatrolIndex];
-        Vector3 currentPos = GetTransform().GetPosition();
-        Vector3 direction = targetPoint - currentPos;
-        direction.y = 0;
-
-        float distance = Vector::Length(direction);
-        if (distance > 0.01f) {
-            direction = direction / distance;
-            GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE * 0.5f);
-        }
     }
 }
 
@@ -141,11 +154,33 @@ void EnemyCourier::ChaseBehavior(float dt) {
     chaseTimer += dt;
     pathUpdateTimer += dt;
 
-    if (pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
+    // Check if stuck
+    CheckIfStuck(dt);
+
+    // Recalculate path to player periodically or if stuck
+    if ((pathUpdateTimer >= PATH_UPDATE_INTERVAL * 0.5f) || // Update more frequently when chasing
+        (stuckTimer >= STUCK_THRESHOLD) ||
+        (!hasWaypoint)) {
+
         pathUpdateTimer = 0.0f;
-        currentPath.Clear();
-        if (playerObject && navMap->FindPath(GetTransform().GetPosition(), playerObject->GetTransform().GetPosition(), currentPath)) {
-            hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
+        stuckTimer = 0.0f;
+
+        if (playerObject) {
+            Vector3 currentPos = GetTransform().GetPosition();
+            Vector3 playerPos = playerObject->GetTransform().GetPosition();
+
+            std::cout << "\n=== EnemyCourier Chase ===" << std::endl;
+            std::cout << "Chasing player at: (" << playerPos.x << ", " << playerPos.z << ")" << std::endl;
+
+            currentPath.Clear();
+            hasWaypoint = false;
+
+            if (navMap->FindPath(currentPos, playerPos, currentPath)) {
+                hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
+            }
+            else {
+                std::cout << "Chase path FAILED!" << std::endl;
+            }
         }
     }
 
@@ -163,20 +198,48 @@ void EnemyCourier::UpdatePathfinding(float dt) {
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
-        if (distance < 4.0f) {  // Increased from 2.0f for more reliable detection
+    // Check if we've reached current waypoint
+    if (distance < 2.0f) {  // Smaller threshold for more precise waypoint following
+        // Pop next waypoint from path
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
+
+        // If no more waypoints, we've completed the path
+        if (!hasWaypoint) {
+            std::cout << "EnemyCourier reached destination!" << std::endl;
+            stuckTimer = 0.0f;
+        }
+        else {
+            std::cout << "EnemyCourier reached waypoint, moving to next" << std::endl;
+        }
     }
-    else {
-                // Update rotation to face current waypoint
+
+    // Always move toward CURRENT waypoint if we have one
+    if (hasWaypoint) {
         Vector3 moveDir = currentWaypoint - currentPos;
         moveDir.y = 0;
 
         if (Vector::Length(moveDir) > 0.01f) {
             UpdateRotation(moveDir, dt);
+            MoveTowardsTarget(currentWaypoint, dt, distance);
         }
-
-        MoveTowardsTarget(currentWaypoint, dt, distance);
     }
+}
+
+void EnemyCourier::CheckIfStuck(float dt) {
+    Vector3 currentPos = GetTransform().GetPosition();
+    Vector3 diff = currentPos - lastPosition;
+    diff.y = 0; // Ignore Y axis
+    float distanceMoved = Vector::Length(diff);
+
+    // If we haven't moved much, increment stuck timer
+    if (distanceMoved < 0.5f && hasWaypoint) { // 0.5 units per check
+        stuckTimer += dt;
+    }
+    else {
+        stuckTimer = 0.0f;
+    }
+
+    lastPosition = currentPos;
 }
 
 void EnemyCourier::UpdateRotation(const Vector3& direction, float dt) {
@@ -331,4 +394,3 @@ void EnemyCourier::DrawDebugPath() {
 void EnemyCourier::SetDebugPathVisible(bool visible) {
     showDebugPath = visible;
 }
-

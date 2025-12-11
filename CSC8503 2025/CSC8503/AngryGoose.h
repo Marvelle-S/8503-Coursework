@@ -32,6 +32,8 @@ namespace NCL {
             Vector3 GetRandomWanderPoint();
             bool IsObjectNearby(GameObject* obj, float range);
             void GrabObject();
+			void CheckIfStuck(float dt);
+
             
             StateMachine* stateMachine;
             State* wanderState;
@@ -52,6 +54,10 @@ namespace NCL {
             float annoyingTimer;
             float wanderTimer;
             float wanderDuration;
+			float stuckTimer;
+			Vector3 lastPosition;
+
+			// Basically just asked gpt what parameters to use for an angry goose AI
             const float ANNOYING_DURATION = 6.0f;
             const float MIN_WANDER_TIME = 20.0f;
             const float MAX_WANDER_TIME = 45.0f;
@@ -59,7 +65,8 @@ namespace NCL {
             const float GRAB_RANGE = 10.0f;
             const float MOVEMENT_FORCE = 15.0f;
             const float PATH_UPDATE_INTERVAL = 0.5f;
-                        const float ROTATION_SPEED = 5.0f;
+            const float ROTATION_SPEED = 5.0f;
+			const float STUCK_THRESHOLD = 3.0f;
         };
     }
 }

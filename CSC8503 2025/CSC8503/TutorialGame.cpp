@@ -254,7 +254,7 @@ void TutorialGame::UpdateGame(float dt) {
 			navGridMap->SetVisualizationEnabled(!currentState);
 
 			if (!currentState) {
-				std::cout << "NavMesh visualization ENABLED (Press M to toggle)" << std::endl;
+				std::cout << "NavMesh visualization ENABLED (Press V to toggle)" << std::endl;
 				std::cout << "  Green lines = Triangle edges" << std::endl;
 				std::cout << "  Cyan markers = Triangle centroids" << std::endl;
 				std::cout << "  Yellow lines = Neighbor connections" << std::endl;

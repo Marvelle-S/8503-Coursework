@@ -27,6 +27,8 @@ AngryGoose::AngryGoose(NavigationMap* nav, GameObject* target, GameWorld* world)
     holdConstraint = nullptr;
     pathUpdateTimer = 0.0f;
     showDebugPath = false;
+    stuckTimer = 0.0f;
+    lastPosition = Vector3(0, 0, 0);
 
     stateMachine = new StateMachine();
 
@@ -41,21 +43,37 @@ AngryGoose::AngryGoose(NavigationMap* nav, GameObject* target, GameWorld* world)
     stateMachine->AddState(wanderState);
     stateMachine->AddState(annoyingState);
 
+    // Transition to annoying when ball is nearby
     stateMachine->AddTransition(new StateTransition(
         wanderState,
         annoyingState,
         [&](void) -> bool {
-            return IsObjectNearby(targetObject, DETECTION_RANGE) && wanderTimer >= 10.0f;
+            return IsObjectNearby(targetObject, DETECTION_RANGE);
         }
     ));
 
+    // Transition back to wander when annoying duration expires
     stateMachine->AddTransition(new StateTransition(
         annoyingState,
         wanderState,
         [&](void) -> bool {
-            return annoyingTimer >= ANNOYING_DURATION;
+            if (annoyingTimer >= ANNOYING_DURATION) {
+                annoyingTimer = 0.0f;
+                wanderTimer = 0.0f; // Reset wander timer when returning to wander
+                return true;
+            }
+            return false;
         }
     ));
+
+    // Initialize first wander path immediately
+    lastPosition = GetTransform().GetPosition();
+    Vector3 startPos = GetTransform().GetPosition();
+    Vector3 randomPoint = GetRandomWanderPoint();
+
+    if (navMap->FindPath(startPos, randomPoint, currentPath)) {
+        hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
+    }
 }
 
 AngryGoose::~AngryGoose() {
@@ -77,73 +95,72 @@ void AngryGoose::WanderBehavior(float dt) {
     wanderTimer += dt;
     pathUpdateTimer += dt;
 
-    if (pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
-        pathUpdateTimer = 0.0f;
+    // Check if stuck
+    CheckIfStuck(dt);
 
-        if (wanderTimer >= wanderDuration) {
+    // Generate new wander target when:
+    // 1. We don't have a waypoint (reached destination)
+    // 2. Wander timer expired (time to pick new destination)
+    // 3. We're stuck for too long
+    if ((!hasWaypoint || wanderTimer >= wanderDuration || stuckTimer >= STUCK_THRESHOLD)
+        && pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
+
+        pathUpdateTimer = 0.0f;
+        stuckTimer = 0.0f;
+
+        // Reset wander timer when getting new destination
+        if (wanderTimer >= wanderDuration || !hasWaypoint) {
             wanderTimer = 0.0f;
             wanderDuration = MIN_WANDER_TIME + (rand() % (int)(MAX_WANDER_TIME - MIN_WANDER_TIME));
+        }
 
-            Vector3 currentPos = GetTransform().GetPosition();
-            Vector3 randomPoint = GetRandomWanderPoint();
+        Vector3 currentPos = GetTransform().GetPosition();
+        Vector3 randomPoint = GetRandomWanderPoint();
 
-            std::cout << "\n=== AngryGoose Pathfinding ===" << std::endl;
-            std::cout << "Current pos: (" << currentPos.x << ", " << currentPos.y << ", " << currentPos.z << ")" << std::endl;
-            std::cout << "Target pos: (" << randomPoint.x << ", " << randomPoint.y << ", " << randomPoint.z << ")" << std::endl;
+        std::cout << "\n=== AngryGoose Wander ===" << std::endl;
+        std::cout << "Current pos: (" << currentPos.x << ", " << currentPos.z << ")" << std::endl;
+        std::cout << "Wander target: (" << randomPoint.x << ", " << randomPoint.z << ")" << std::endl;
 
-            currentPath.Clear();
+        currentPath.Clear();
+        hasWaypoint = false;
 
-            if (navMap->FindPath(currentPos, randomPoint, currentPath)) {
-                hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
+        if (navMap->FindPath(currentPos, randomPoint, currentPath)) {
+            hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
 
-                if (hasWaypoint) {
-                    std::cout << "Path found! First waypoint: ("
-                        << currentWaypoint.x << ", "
-                        << currentWaypoint.y << ", "
-                        << currentWaypoint.z << ")" << std::endl;
-                }
-                else {
-                    std::cout << "Path empty after pop!" << std::endl;
-                }
-
-                if (!hasWaypoint || !IsValidPosition(currentWaypoint)) {
-                    std::cout << "Invalid waypoint position" << std::endl;
-                    hasWaypoint = false;
-                    currentPath.Clear();
-                }
+            if (hasWaypoint && IsValidPosition(currentWaypoint)) {
+                std::cout << "Wander path found!" << std::endl;
             }
             else {
-                std::cout << "FindPath FAILED!" << std::endl;
+                std::cout << "Invalid waypoint, will retry..." << std::endl;
+                hasWaypoint = false;
+                currentPath.Clear();
             }
+        }
+        else {
+            std::cout << "Wander FindPath FAILED! Will retry..." << std::endl;
         }
     }
 
     if (hasWaypoint) {
         UpdatePathfinding(dt);
     }
-    else {
-        // Move randomly if no path
-        Vector3 randomForce = Vector3(
-            (rand() % 200 - 100) / 100.0f * MOVEMENT_FORCE * 0.5f,
-            0,
-            (rand() % 200 - 100) / 100.0f * MOVEMENT_FORCE * 0.5f
-        );
-        GetPhysicsObject()->AddForce(randomForce);
-    }
 }
 
 void AngryGoose::AnnoyingBehavior(float dt) {
     annoyingTimer += dt;
+    pathUpdateTimer += dt;
 
     if (!targetObject) {
         annoyingTimer = ANNOYING_DURATION;
         return;
     }
 
+    // Try to grab object if nearby and not already holding it
     if (!heldObject && IsObjectNearby(targetObject, GRAB_RANGE)) {
         GrabObject();
     }
 
+    // If holding object, run around randomly
     if (heldObject) {
         Vector3 randomDir = Vector3(
             (rand() % 200 - 100) / 100.0f,
@@ -153,13 +170,36 @@ void AngryGoose::AnnoyingBehavior(float dt) {
         GetPhysicsObject()->AddForce(randomDir * MOVEMENT_FORCE * 2.0f);
     }
     else {
-        pathUpdateTimer += dt;
-        if (pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
-            pathUpdateTimer = 0.0f;
-            currentPath.Clear();
+        // Chase the ball
+        CheckIfStuck(dt);
 
-            if (navMap->FindPath(GetTransform().GetPosition(), targetObject->GetTransform().GetPosition(), currentPath)) {
+        // Recalculate path to ball periodically or if stuck or no waypoint
+        if ((pathUpdateTimer >= PATH_UPDATE_INTERVAL * 0.5f) || // Update more frequently when chasing
+            (stuckTimer >= STUCK_THRESHOLD) ||
+            (!hasWaypoint)) {
+
+            pathUpdateTimer = 0.0f;
+            stuckTimer = 0.0f;
+
+            Vector3 currentPos = GetTransform().GetPosition();
+            Vector3 targetPos = targetObject->GetTransform().GetPosition();
+
+            std::cout << "\n=== AngryGoose Chase ===" << std::endl;
+            std::cout << "Chasing ball at: (" << targetPos.x << ", " << targetPos.z << ")" << std::endl;
+
+            currentPath.Clear();
+            hasWaypoint = false;
+
+            if (navMap->FindPath(currentPos, targetPos, currentPath)) {
                 hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
+
+                if (hasWaypoint && !IsValidPosition(currentWaypoint)) {
+                    hasWaypoint = false;
+                    currentPath.Clear();
+                }
+            }
+            else {
+                std::cout << "Chase path FAILED!" << std::endl;
             }
         }
 
@@ -168,13 +208,9 @@ void AngryGoose::AnnoyingBehavior(float dt) {
         }
     }
 
-    if (annoyingTimer >= ANNOYING_DURATION) {
-        if (heldObject) {
-            ReleaseObject();
-        }
-    }
-    if (annoyingTimer > ANNOYING_DURATION + 1.0f) {
-        annoyingTimer = 0.0f;
+    // Release object when annoying duration expires
+    if (annoyingTimer >= ANNOYING_DURATION && heldObject) {
+        ReleaseObject();
     }
 }
 
@@ -194,25 +230,53 @@ void AngryGoose::UpdatePathfinding(float dt) {
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
-        if (distance < 3.0f) {  // Increased from 1.5f for more reliable waypoint detection
+    // Check if we've reached current waypoint
+    if (distance < 2.0f) {  // Smaller threshold for more precise waypoint following
+        // Pop next waypoint from path
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
 
         if (hasWaypoint && !IsValidPosition(currentWaypoint)) {
             hasWaypoint = false;
             currentPath.Clear();
         }
+
+        // If no more waypoints, we've completed the path
+        if (!hasWaypoint) {
+            std::cout << "AngryGoose reached destination!" << std::endl;
+            stuckTimer = 0.0f;
+        }
+        else {
+            std::cout << "AngryGoose reached waypoint, moving to next" << std::endl;
+        }
     }
-    else {
-                // Update rotation to face current waypoint
+
+    // Always move toward CURRENT waypoint if we have one
+    if (hasWaypoint) {
         Vector3 moveDir = currentWaypoint - currentPos;
         moveDir.y = 0;
 
         if (Vector::Length(moveDir) > 0.01f) {
             UpdateRotation(moveDir, dt);
+            MoveTowardsTarget(currentWaypoint, dt, distance);
         }
-
-        MoveTowardsTarget(currentWaypoint, dt, distance);
     }
+}
+
+void AngryGoose::CheckIfStuck(float dt) {
+    Vector3 currentPos = GetTransform().GetPosition();
+    Vector3 diff = currentPos - lastPosition;
+    diff.y = 0; // Ignore Y axis
+    float distanceMoved = Vector::Length(diff);
+
+    // If we haven't moved much, increment stuck timer
+    if (distanceMoved < 0.5f && hasWaypoint) { // 0.5 units per check
+        stuckTimer += dt;
+    }
+    else {
+        stuckTimer = 0.0f;
+    }
+
+    lastPosition = currentPos;
 }
 
 void AngryGoose::UpdateRotation(const Vector3& direction, float dt) {
@@ -262,8 +326,8 @@ void AngryGoose::MoveTowardsTarget(const Vector3& target, float dt, float distan
 }
 
 Vector3 AngryGoose::GetRandomWanderPoint() {
-    float x = -30.0f + (rand() % 90); 
-    float z = -60.0f + (rand() % 110); 
+    float x = -30.0f + (rand() % 90);
+    float z = -60.0f + (rand() % 110);
     return Vector3(x, 0.05f, z);
 }
 
@@ -282,6 +346,8 @@ void AngryGoose::GrabObject() {
     heldObject = targetObject;
     holdConstraint = new PositionConstraint(this, heldObject, 4.0f);
     gameWorld->AddConstraint(holdConstraint);
+
+    std::cout << "AngryGoose grabbed the ball!" << std::endl;
 }
 
 void AngryGoose::ReleaseObject() {
@@ -290,6 +356,8 @@ void AngryGoose::ReleaseObject() {
     gameWorld->RemoveConstraint(holdConstraint, true);
     holdConstraint = nullptr;
     heldObject = nullptr;
+
+    std::cout << "AngryGoose released the ball!" << std::endl;
 }
 
 void AngryGoose::DrawDebugPath() {
@@ -345,4 +413,3 @@ void AngryGoose::DrawDebugPath() {
 void AngryGoose::SetDebugPathVisible(bool visible) {
     showDebugPath = visible;
 }
-

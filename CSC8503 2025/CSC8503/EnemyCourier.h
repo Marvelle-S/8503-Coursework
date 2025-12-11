@@ -30,6 +30,7 @@ namespace NCL {
             void UpdateRotation(const Vector3& direction, float dt);
             Vector3 GetNextPatrolPoint();
             bool IsPlayerNearby(float range);
+            void CheckIfStuck(float dt);
             
             NavigationMap* navMap;
             NavigationPath currentPath;
@@ -37,6 +38,8 @@ namespace NCL {
             bool hasWaypoint;
             float pathUpdateTimer;
             bool showDebugPath;
+            float stuckTimer;
+            Vector3 lastPosition;
 
             GameObject* playerObject;
             GameWorld* gameWorld;
@@ -58,6 +61,7 @@ namespace NCL {
             State* chaseState;
             const float CHASE_DURATION = 10.0f;
             float COLLISION_RANGE = 5.0f;
+            const float STUCK_THRESHOLD = 10.0f;
         };
     }
 }
