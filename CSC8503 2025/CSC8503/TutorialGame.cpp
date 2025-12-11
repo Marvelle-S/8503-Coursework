@@ -31,13 +31,13 @@ using namespace NCL;
 using namespace CSC8503;
 
 TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRenderer, PhysicsSystem& inPhysics)
-	:	world(inWorld),
-		renderer(inRenderer),
-		physics(inPhysics)
+	: world(inWorld),
+	renderer(inRenderer),
+	physics(inPhysics)
 {
 
-	forceMagnitude	= 10.0f;
-	useGravity		= true;
+	forceMagnitude = 10.0f;
+	useGravity = true;
 	physics.UseGravity(useGravity);
 	inSelectionMode = false;
 
@@ -52,6 +52,7 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	playerYaw = 0.0f;
 	cameraOffset = Vector3(0, 10, 20);
 	subObjectiveManager = nullptr;
+	highScoreManager = new HighScoreManager("highscores.txt");
 
 
 	multiplayerManager = new MultiplayerGameManager();
@@ -72,29 +73,29 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 	controller->MapAxis(3, "XLook");
 	controller->MapAxis(4, "YLook");
 
-	cubeMesh	= renderer.LoadMesh("cube.msh");
-	sphereMesh	= renderer.LoadMesh("sphere.msh");
-	catMesh		= renderer.LoadMesh("ORIGAMI_Chat.msh");
-	kittenMesh	= renderer.LoadMesh("Kitten.msh");
+	cubeMesh = renderer.LoadMesh("cube.msh");
+	sphereMesh = renderer.LoadMesh("sphere.msh");
+	catMesh = renderer.LoadMesh("ORIGAMI_Chat.msh");
+	kittenMesh = renderer.LoadMesh("Kitten.msh");
 
-	enemyMesh	= renderer.LoadMesh("Keeper.msh");
+	enemyMesh = renderer.LoadMesh("Keeper.msh");
 	gooseMesh = renderer.LoadMesh("goose.msh");
 
-	bonusMesh	= renderer.LoadMesh("19463_Kitten_Head_v1.msh");
+	bonusMesh = renderer.LoadMesh("19463_Kitten_Head_v1.msh");
 	capsuleMesh = renderer.LoadMesh("capsule.msh");
 
-	defaultTex	= renderer.LoadTexture("Default.png");
-	checkerTex	= renderer.LoadTexture("checkerboardCustom.png");
-	glassTex	= renderer.LoadTexture("stainedglass.tga");
+	defaultTex = renderer.LoadTexture("Default.png");
+	checkerTex = renderer.LoadTexture("checkerboardCustom.png");
+	glassTex = renderer.LoadTexture("stainedglass.tga");
 
-	checkerMaterial.type		= MaterialType::Opaque;
-	checkerMaterial.diffuseTex	= checkerTex;
+	checkerMaterial.type = MaterialType::Opaque;
+	checkerMaterial.diffuseTex = checkerTex;
 
-	glassMaterial.type			= MaterialType::Transparent;
-	glassMaterial.diffuseTex	= glassTex;
+	glassMaterial.type = MaterialType::Transparent;
+	glassMaterial.diffuseTex = glassTex;
 
 	navGrid = new NavigationGrid("LevelGrid.txt");
-	navGridMap = new NavigationGrid("NavMeshMap.txt");
+	navGridMap = new NavigationMesh("NavMeshMap.txt");
 	angryGoose = nullptr;
 	enemyCourier = nullptr;
 
@@ -103,13 +104,17 @@ TutorialGame::TutorialGame(GameWorld& inWorld, GameTechRendererInterface& inRend
 
 	lockedObject = playerObject;
 	lockedOffset = Vector3(0, 5, 15);
+
+	// Initialize high score flag
+	scoreSaved = false;
 }
 
-TutorialGame::~TutorialGame()	{
+TutorialGame::~TutorialGame() {
 	delete navGrid;
 	delete navGridMap;
 	delete subObjectiveManager;
 	delete multiplayerManager;
+	delete highScoreManager;
 }
 
 void TutorialGame::UpdateGame(float dt) {
@@ -131,7 +136,7 @@ void TutorialGame::UpdateGame(float dt) {
 
 	HandleObjectInteraction();
 	UpdateObjective(dt);
-	UpdateCarryObjectDamage(dt);  // NEW: Check for object damage
+	UpdateCarryObjectDamage(dt);  // May be deprecated
 
 	UpdateSubObjectives(dt);
 
@@ -145,24 +150,40 @@ void TutorialGame::UpdateGame(float dt) {
 
 	UpdateMultiplayer(dt);
 
+	// Check and save high score when game ends
+	if ((objectiveFailed || objectiveComplete) && !scoreSaved) {
+		CheckAndSaveHighScore();
+	}
+
 	// Display objective info with timer
-	// MODIFY: Display objective info with NEW SCORE SYSTEM
 	if (objectiveFailed) {
-		// GAME OVER - Show only failure message
+		// GAME OVER - Show failure message and high scores
 		Debug::Print("GAME OVER - TIME'S UP!", Vector2(35, 40), Debug::RED);
-		Debug::Print("Press F2 to restart", Vector2(38, 45), Debug::WHITE);
+
+		// Display high scores
+		DisplayHighScores(45);
+
+		Debug::Print("Press F2 to restart", Vector2(38, 90), Debug::WHITE);
 	}
 	else if (objectiveComplete) {
-		// VICTORY - Show only completion message
+		// VICTORY - Show completion message and high scores
 		if (subObjectiveManager) {
 			int finalScore = subObjectiveManager->GetCurrentScore();
 			Debug::Print("OBJECTIVE COMPLETE!", Vector2(35, 35), Debug::GREEN);
 			Debug::Print("Final Score: " + std::to_string(finalScore), Vector2(38, 40), Debug::YELLOW);
-			Debug::Print("Press F2 to restart", Vector2(38, 45), Debug::WHITE);
+
+			// Display high scores
+			DisplayHighScores(45);
+
+			Debug::Print("Press F2 to restart", Vector2(38, 90), Debug::WHITE);
 		}
 		else {
 			Debug::Print("OBJECTIVE COMPLETE!", Vector2(35, 40), Debug::GREEN);
-			Debug::Print("Press F2 to restart", Vector2(38, 45), Debug::WHITE);
+
+			// Display high scores
+			DisplayHighScores(45);
+
+			Debug::Print("Press F2 to restart", Vector2(38, 90), Debug::WHITE);
 		}
 	}
 	else {
@@ -237,6 +258,103 @@ void TutorialGame::UpdateGame(float dt) {
 	//	world.GetMainCamera().SetYaw(angles.y);
 	//}
 
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::V)) {
+		if (navGridMap) {
+			bool currentState = navGridMap->IsVisualizationEnabled();
+			navGridMap->SetVisualizationEnabled(!currentState);
+
+			if (!currentState) {
+				std::cout << "NavMesh visualization ENABLED (Press M to toggle)" << std::endl;
+				std::cout << "  Green lines = Triangle edges" << std::endl;
+				std::cout << "  Cyan markers = Triangle centroids" << std::endl;
+				std::cout << "  Yellow lines = Neighbor connections" << std::endl;
+				std::cout << "  Red box = NavMesh bounds" << std::endl;
+			}
+			else {
+				std::cout << "NavMesh visualization DISABLED" << std::endl;
+			}
+		}
+	}
+
+	// Draw NavMesh every frame if enabled
+	if (navGridMap && navGridMap->IsVisualizationEnabled()) {
+		navGridMap->DrawNavMesh(true, true);
+	}
+
+	// Press 'N' to toggle enemy path debug (existing functionality)
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::N)) {
+		bool newState = false;
+
+		if (angryGoose) {
+			newState = !angryGoose->IsDebugPathVisible();
+			angryGoose->SetDebugPathVisible(newState);
+		}
+		if (enemyCourier) {
+			enemyCourier->SetDebugPathVisible(newState);
+		}
+
+		if (newState) {
+			std::cout << "Enemy path debug ENABLED (Press N to toggle)" << std::endl;
+			std::cout << "  Orange/Yellow = Goose path" << std::endl;
+			std::cout << "  Red/Magenta = Courier path" << std::endl;
+			std::cout << "  Cyan = Patrol points" << std::endl;
+		}
+		else {
+			std::cout << "Enemy path debug DISABLED" << std::endl;
+		}
+	}
+
+	// Press 'B' for position/bounds diagnostics (existing functionality)
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::B)) {
+		std::cout << "\n=== MAP GEOMETRY vs NAVMESH ===" << std::endl;
+
+		std::cout << "Map Floor:" << std::endl;
+		std::cout << "  Position: (14.46, -1.35, 18.24)" << std::endl;
+		std::cout << "  Size: (53.55, 0.35, 52.5)" << std::endl;
+		std::cout << "  Bounds: X[-39 to +68], Z[-34 to +70]" << std::endl;
+
+		if (playerObject) {
+			Vector3 playerPos = playerObject->GetTransform().GetPosition();
+			std::cout << "\nPlayer Position: (" << playerPos.x << ", "
+				<< playerPos.y << ", " << playerPos.z << ")" << std::endl;
+		}
+
+		if (angryGoose) {
+			Vector3 goosePos = angryGoose->GetTransform().GetPosition();
+			std::cout << "Goose Position: (" << goosePos.x << ", "
+				<< goosePos.y << ", " << goosePos.z << ")" << std::endl;
+		}
+
+		if (enemyCourier) {
+			Vector3 courierPos = enemyCourier->GetTransform().GetPosition();
+			std::cout << "Courier Position: (" << courierPos.x << ", "
+				<< courierPos.y << ", " << courierPos.z << ")" << std::endl;
+		}
+
+		std::cout << "\nObjective Zone: (60, -1, 55)" << std::endl;
+		std::cout << "================================\n" << std::endl;
+	}
+
+	// Display current visualization status in HUD
+	if (navGridMap && navGridMap->IsVisualizationEnabled()) {
+		Debug::Print("NavMesh Visible (M to toggle)", Vector2(5, 85), Debug::GREEN);
+	}
+	else {
+		Debug::Print("Press M to show NavMesh", Vector2(5, 85), Debug::WHITE);
+	}
+
+	if ((angryGoose && angryGoose->IsDebugPathVisible()) ||
+		(enemyCourier && enemyCourier->IsDebugPathVisible())) {
+		Debug::Print("Enemy Paths Visible (N to toggle)", Vector2(5, 90), Debug::YELLOW);
+	}
+	else {
+		Debug::Print("Press N to show enemy paths", Vector2(5, 90), Debug::WHITE);
+	}
+
+	Debug::Print("Press B for diagnostics", Vector2(5, 95), Debug::CYAN);
+
+	//dggggggggggggggggggggggggebugging options!
+
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F1)) {
 		selectionObject = nullptr;
 		InitWorld(); //We can reset the simulation at any time with F1
@@ -244,6 +362,9 @@ void TutorialGame::UpdateGame(float dt) {
 
 	if (Window::GetKeyboard()->KeyPressed(KeyCodes::F2)) {
 		std::cout << "F2 pressed - Restarting level..." << std::endl;
+
+		// Reset score saved flag
+		scoreSaved = false;
 
 		// Stop following player during restart
 		cameraFollowPlayer = false;
@@ -281,7 +402,7 @@ void TutorialGame::UpdateGame(float dt) {
 			subObjectiveManager = nullptr;
 		}
 
-		// Delete and recreate enemies (making sure since this is apparently a loadbearer on if this code evn works or not, im tired)
+		// Delete and recreate enemies
 		angryGoose = nullptr;
 		enemyCourier = nullptr;
 
@@ -379,7 +500,7 @@ void TutorialGame::UpdateGame(float dt) {
 
 	//This year we can draw debug textures as well!
 	// Debug::DrawTex(*defaultTex, Vector2(10, 10), Vector2(5, 5), Debug::WHITE);
-	
+
 	/*Debug::DrawLine(Vector3(), Vector3(0, 100, 0), Vector4(1, 0, 0, 1));
 	if (useGravity) {
 		Debug::Print("(G)ravity on", Vector2(5, 95), Debug::RED);
@@ -387,18 +508,6 @@ void TutorialGame::UpdateGame(float dt) {
 	else {
 		Debug::Print("(G)ravity off", Vector2(5, 95), Debug::RED);
 	}*/
-
-	if (Window::GetKeyboard()->KeyPressed(KeyCodes::N)) {
-		bool newState = false;
-
-		if (angryGoose) {
-			newState = !angryGoose->IsDebugPathVisible();
-			angryGoose->SetDebugPathVisible(newState);
-		}
-		if (enemyCourier) {
-			enemyCourier->SetDebugPathVisible(newState);
-		}
-	}
 
 	// Display navigation debug status
 
@@ -414,13 +523,65 @@ void TutorialGame::UpdateGame(float dt) {
 	}*/
 
 	SelectObject();
-	MoveSelectedObject();	
-	
+	MoveSelectedObject();
+
 	world.OperateOnContents(
 		[dt](GameObject* o) {
 			o->Update(dt);
 		}
 	);
+}
+
+void TutorialGame::CheckAndSaveHighScore() {
+	if (!subObjectiveManager) return;
+
+	int finalScore = subObjectiveManager->GetCurrentScore();
+
+	// Calculate time bonus (more time remaining = higher bonus)
+	float timeBonus = gameTimer * 10; // 10 points per second remaining
+	finalScore += (int)timeBonus;
+
+	// Add delivery bonus
+	finalScore += deliveryCount * 50;
+
+	// Check if it's a high score
+	if (highScoreManager->IsHighScore(finalScore)) {
+		// Save the high score
+		highScoreManager->AddScore(finalScore);
+		Debug::Print("NEW HIGH SCORE! " + std::to_string(finalScore), Vector2(35, 85), Debug::YELLOW);
+	}
+	else {
+		Debug::Print("Final Score: " + std::to_string(finalScore), Vector2(35, 85), Debug::WHITE);
+	}
+
+	scoreSaved = true;
+}
+
+void TutorialGame::DisplayHighScores(int startY) {
+	if (!highScoreManager) return;
+
+	auto topScores = highScoreManager->GetTopScores(3);
+
+	Debug::Print("=== HIGH SCORES ===", Vector2(35, startY), Debug::CYAN);
+
+	if (topScores.empty()) {
+		Debug::Print("No high scores yet!", Vector2(35, startY + 5), Debug::WHITE);
+		return;
+	}
+
+	for (size_t i = 0; i < topScores.size(); i++) {
+		std::string rank;
+		switch (i) {
+		case 0: rank = "1st: "; break;
+		case 1: rank = "2nd: "; break;
+		case 2: rank = "3rd: "; break;
+		default: rank = std::to_string(i + 1) + "th: ";
+		}
+
+		Debug::Print(rank + std::to_string(topScores[i].score),
+			Vector2(35, startY + 5 + (int)i * 5),
+			i == 0 ? Debug::YELLOW : Debug::WHITE);
+	}
 }
 
 void TutorialGame::InitCamera() {
@@ -461,7 +622,7 @@ void TutorialGame::InitWorld() {
 }
 
 void TutorialGame::InitLevel_01() {
-	std::cout << "=== Initializing Level 01 ===" << std::endl;
+	std::cout << "<== Initializing Level 01 ==>" << std::endl;
 
 	world.ClearAndErase();
 	physics.Clear();
@@ -507,10 +668,9 @@ void TutorialGame::InitLevel_01() {
 		}
 	}
 
-	// trying and catching to avoid hard crash
 	std::cout << "Spawning enemies..." << std::endl;
 	try {
-		angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(61.5679f, 5.9611f, 36.4935f));
+		angryGoose = (AngryGoose*)AddAngryGooseToWorld(Vector3(60.0f, 0.05f, 30.0f));
 		std::cout << "Angry Goose spawned" << std::endl;
 	}
 	catch (const std::exception& e) {
@@ -518,7 +678,7 @@ void TutorialGame::InitLevel_01() {
 	}
 
 	try {
-		enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(-4.42105f, 7.84825f, 38.1152f));
+		enemyCourier = (EnemyCourier*)AddEnemyCourierToWorld(Vector3(-5.0f, 0.05f, 35.0f));
 		std::cout << "Enemy Courier spawned" << std::endl;
 	}
 	catch (const std::exception& e) {
@@ -531,6 +691,17 @@ void TutorialGame::InitLevel_01() {
 	cameraFollowPlayer = true;
 
 	std::cout << "=== Level 01 initialization complete ===" << std::endl;
+
+	NavigationPath testPath;
+	Vector3 start(-5, 6, -29);
+	Vector3 end(60, 5, 55);
+
+	if (navGridMap->FindPath(start, end, testPath)) {
+		std::cout << "NavMesh pathfinding SUCCESS!" << std::endl;
+	}
+	else {
+		std::cout << "NavMesh pathfinding FAILED!" << std::endl;
+	}
 }
 
 /*
@@ -1023,7 +1194,6 @@ void TutorialGame::CheckObjectiveCompletion() {
 	if (distance < zoneRadius && heldObject == carryObject) {
 		deliveryCount++;
 
-		// NEW: Add score for delivery (3 points)
 		if (subObjectiveManager) {
 			subObjectiveManager->AddScore(3);
 		}
@@ -1218,7 +1388,7 @@ void TutorialGame::UpdateCarryObjectDamage(float dt) {
 }
 
 GameObject* TutorialGame::AddAngryGooseToWorld(const Vector3& position) {
-	AngryGoose* goose = new AngryGoose(navGrid, carryObject, &world);
+	AngryGoose* goose = new AngryGoose(navGridMap, carryObject, &world);
 
 	float meshSize = 2.0f;
 	float inverseMass = 0.5f;
@@ -1226,19 +1396,24 @@ GameObject* TutorialGame::AddAngryGooseToWorld(const Vector3& position) {
 	SphereVolume* volume = new SphereVolume(1.5f);
 	goose->SetBoundingVolume(volume);
 
+	// Spawn at NavMesh height + radius to sit on surface
+	Vector3 spawnPos = position;
+	spawnPos.y = 0.05f + 1.5f;  // NavMesh height + sphere radius
+
 	goose->GetTransform()
 		.SetScale(Vector3(meshSize, meshSize, meshSize))
-		.SetPosition(position);
+		.SetPosition(spawnPos);
 
-	// Use enemy mesh (or you can create a custom goose mesh)
 	goose->SetRenderObject(new RenderObject(goose->GetTransform(), gooseMesh, notexMaterial));
 	goose->SetPhysicsObject(new PhysicsObject(goose->GetTransform(), goose->GetBoundingVolume()));
 
-	// Making goose orange/yellow to distinguish from other enemies
 	goose->GetRenderObject()->SetColour(Vector4(1.0f, 0.8f, 0.0f, 1.0f));
 
 	goose->GetPhysicsObject()->SetInverseMass(inverseMass);
 	goose->GetPhysicsObject()->InitSphereInertia();
+
+	// Lock Y movement to keep on NavMesh plane
+	goose->GetPhysicsObject()->SetLinearVelocity(Vector3(0, 0, 0));
 
 	world.AddGameObject(goose);
 
@@ -1246,26 +1421,32 @@ GameObject* TutorialGame::AddAngryGooseToWorld(const Vector3& position) {
 }
 
 GameObject* TutorialGame::AddEnemyCourierToWorld(const Vector3& position) {
-	EnemyCourier* courier = new EnemyCourier(navGrid, playerObject, &world);
+	EnemyCourier* courier = new EnemyCourier(navGridMap, playerObject, &world);
 
 	float meshSize = 3.0f;
-	float inverseMass = 0.3f;  // Heavier than player
+	float inverseMass = 0.3f;
 
 	AABBVolume* volume = new AABBVolume(Vector3(0.3f, 0.9f, 0.3f) * meshSize);
 	courier->SetBoundingVolume(volume);
 
+	// Spawn at NavMesh height + half height to sit on surface
+	Vector3 spawnPos = position;
+	spawnPos.y = 0.05f + (0.9f * meshSize);  // NavMesh height + half height
+
 	courier->GetTransform()
 		.SetScale(Vector3(meshSize, meshSize, meshSize))
-		.SetPosition(position);
+		.SetPosition(spawnPos);
 
 	courier->SetRenderObject(new RenderObject(courier->GetTransform(), enemyMesh, notexMaterial));
 	courier->SetPhysicsObject(new PhysicsObject(courier->GetTransform(), courier->GetBoundingVolume()));
 
-	// Make courier red to show danger
 	courier->GetRenderObject()->SetColour(Vector4(0.8f, 0.1f, 0.1f, 1.0f));
 
 	courier->GetPhysicsObject()->SetInverseMass(inverseMass);
 	courier->GetPhysicsObject()->InitCubeInertia();
+
+	// Lock Y movement
+	courier->GetPhysicsObject()->SetLinearVelocity(Vector3(0, 0, 0));
 
 	world.AddGameObject(courier);
 

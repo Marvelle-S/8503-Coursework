@@ -1,6 +1,7 @@
 #pragma once
 #include "GameObject.h"
 #include "NavigationGrid.h"
+#include "NavigationMesh.h"
 #include "RenderObject.h"
 #include "AABBVolume.h"
 #include "SphereVolume.h"
@@ -52,6 +53,8 @@ namespace NCL {
             bool IsPlayerInZone(GameObject* player);
             void StartInteraction();
             void StopInteraction();
+			bool IsInteracting() const { return isInteracting; }
+			float GetProgress() const { return interactionProgress; }
             bool IsCompleted() const { return completed; }
             float GetMultiplier() const { return scoreMultiplier; }
             float GetInteractionProgress() const { return interactionProgress / interactionDuration; }
@@ -68,6 +71,9 @@ namespace NCL {
         public:
             SubObjectiveManager(GameWorld* world, NavigationGrid* navGrid, GameObject* player);
             ~SubObjectiveManager();
+
+            // Exposing to cut down on some lengthy code workarounds (I would replace all points of use of HasActiveMultiplierZone() but im not going to do that.)
+            MultiplierZone* activeMultiplierZone;
 
             void Update(float dt);
             void Cleanup();
@@ -90,6 +96,10 @@ namespace NCL {
 
             void SetPlayer2(GameObject* player2);
 
+            void SetScore(int score) { currentScore = score; }
+            void SetMultiplier(float multiplier) { currentMultiplier = multiplier; }
+
+
         protected:
             GameWorld* gameWorld;
             NavigationGrid* navGrid;
@@ -98,7 +108,6 @@ namespace NCL {
 
             std::vector<MovingObstacle*> obstacles;
             std::vector<CollectibleBall*> collectibles;
-            MultiplierZone* activeMultiplierZone;
             std::vector<MultiplierZone*> completedZones;
             std::vector<CollectibleBall*> collectedBalls;
 

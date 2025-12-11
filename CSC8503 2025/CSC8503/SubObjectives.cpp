@@ -9,9 +9,6 @@
 using namespace NCL;
 using namespace CSC8503;
 
-// ============================================================================
-// MovingObstacle Implementation
-// ============================================================================
 
 MovingObstacle::MovingObstacle(const Vector3& center, float radius, float speed)
     : GameObject(), circleCenter(center), circleRadius(radius), rotationSpeed(speed) {
@@ -329,9 +326,6 @@ void SubObjectiveManager::AddScore(int points) {
     int actualPoints = (int)(points * currentMultiplier);
     currentScore += actualPoints;
 
-    if (currentMultiplier > 1.0f) {
-        currentMultiplier = 1.0f;
-    }
 }
 
 int SubObjectiveManager::GetCollectiblesRemaining() const {
@@ -356,11 +350,12 @@ Vector3 SubObjectiveManager::GetRandomNavGridPosition() {
     int gridHeight = navGrid->GetGridHeight();
     Vector3 offset = navGrid->GetWorldOffset();
 
-    float maxX = (gridWidth - 1) * nodeSize;
-    float maxZ = (gridHeight - 1) * nodeSize;
+    // FIX: Add explicit float casts to prevent warnings
+    float maxX = (float)((gridWidth - 1) * nodeSize);
+    float maxZ = (float)((gridHeight - 1) * nodeSize);
 
-    float x = (rand() % (int)maxX);
-    float z = (rand() % (int)maxZ);
+    float x = (float)(rand() % (int)maxX);
+    float z = (float)(rand() % (int)maxZ);
 
     return Vector3(x, 0, z) + offset;
 }

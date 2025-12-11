@@ -14,7 +14,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <ProjectGuid>{8FA2DA60-982A-3366-8E89-FFB68E282359}</ProjectGuid>
+    <ProjectGuid>{1B8ADF71-5544-335D-9103-355589D77D39}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
     <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
     <Platform>x64</Platform>
@@ -42,13 +42,13 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
     <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\x64\Debug\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\x64\Debug\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">CSC8503.dir\Debug\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">CSC8503</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
     <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
     <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
-    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\x64\Release\</OutDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\x64\Release\</OutDir>
     <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">CSC8503.dir\Release\</IntDir>
     <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">CSC8503</TargetName>
     <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.exe</TargetExt>
@@ -57,7 +57,7 @@
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <BufferSecurityCheck></BufferSecurityCheck>
@@ -72,8 +72,8 @@
       <MinimalRebuild></MinimalRebuild>
       <Optimization>Disabled</Optimization>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <PrecompiledHeaderFile>C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx</PrecompiledHeaderFile>
-      <PrecompiledHeaderOutputFile>C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CSC8503.dir/Debug//cmake_pch.pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CSC8503.dir/Debug//cmake_pch.pch</PrecompiledHeaderOutputFile>
       <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
@@ -82,16 +82,16 @@
       <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;_WINSOCKAPI_;_WINSOCK2API_;_WINSOCK_DEPRECATED_NO_WARNINGS;ASSETROOTLOCATION="C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/Assets/";USEOPENGL;NOMINMAX;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;_WINSOCKAPI_;_WINSOCK2API_;_WINSOCK_DEPRECATED_NO_WARNINGS;ASSETROOTLOCATION="C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/Assets/";USEOPENGL;NOMINMAX;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
     </ClCompile>
     <ResourceCompile>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;_WINSOCKAPI_;_WINSOCK2API_;_WINSOCK_DEPRECATED_NO_WARNINGS;ASSETROOTLOCATION=\"C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/Assets/\";USEOPENGL;NOMINMAX;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;_WINSOCKAPI_;_WINSOCK2API_;_WINSOCK_DEPRECATED_NO_WARNINGS;ASSETROOTLOCATION=\"C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/Assets/\";USEOPENGL;NOMINMAX;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -106,9 +106,9 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
-      <ImportLibrary>C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/x64/Debug/CSC8503.lib</ImportLibrary>
+      <ImportLibrary>C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/x64/Debug/CSC8503.lib</ImportLibrary>
       <LinkErrorReporting></LinkErrorReporting>
-      <ProgramDataBaseFile>C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/x64/Debug/CSC8503.pdb</ProgramDataBaseFile>
+      <ProgramDataBaseFile>C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/x64/Debug/CSC8503.pdb</ProgramDataBaseFile>
       <RandomizedBaseAddress></RandomizedBaseAddress>
       <SubSystem>Console</SubSystem>
     </Link>
@@ -118,7 +118,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <BufferSecurityCheck></BufferSecurityCheck>
@@ -135,8 +135,8 @@
       <MinimalRebuild></MinimalRebuild>
       <Optimization>MaxSpeed</Optimization>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
-      <PrecompiledHeaderFile>C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx</PrecompiledHeaderFile>
-      <PrecompiledHeaderOutputFile>C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CSC8503.dir/Release//cmake_pch.pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile>C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CSC8503.dir/Release//cmake_pch.pch</PrecompiledHeaderOutputFile>
       <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
@@ -145,16 +145,16 @@
       <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
       <UseFullPaths>false</UseFullPaths>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;_WINSOCKAPI_;_WINSOCK2API_;_WINSOCK_DEPRECATED_NO_WARNINGS;ASSETROOTLOCATION="C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/Assets/";USEOPENGL;NOMINMAX;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;_WINSOCKAPI_;_WINSOCK2API_;_WINSOCK_DEPRECATED_NO_WARNINGS;ASSETROOTLOCATION="C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/Assets/";USEOPENGL;NOMINMAX;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
       <ObjectFileName>$(IntDir)</ObjectFileName>
       <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
     </ClCompile>
     <ResourceCompile>
-      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;_WINSOCKAPI_;_WINSOCK2API_;_WINSOCK_DEPRECATED_NO_WARNINGS;ASSETROOTLOCATION=\"C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/Assets/\";USEOPENGL;NOMINMAX;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
-      <AdditionalIncludeDirectories>C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;_WINSOCKAPI_;_WINSOCK2API_;_WINSOCK_DEPRECATED_NO_WARNINGS;ASSETROOTLOCATION=\"C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/Assets/\";USEOPENGL;NOMINMAX;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Midl>
-      <AdditionalIncludeDirectories>C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\CSC8503CoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\..\OpenGLRendering;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\NCLCoreClasses;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
       <HeaderFileName>%(Filename).h</HeaderFileName>
       <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
@@ -170,10 +170,10 @@
       <GenerateDebugInformation>false</GenerateDebugInformation>
       <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
-      <ImportLibrary>C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/x64/Release/CSC8503.lib</ImportLibrary>
+      <ImportLibrary>C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/x64/Release/CSC8503.lib</ImportLibrary>
       <LinkErrorReporting></LinkErrorReporting>
       <OptimizeReferences>true</OptimizeReferences>
-      <ProgramDataBaseFile>C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/x64/Release/CSC8503.pdb</ProgramDataBaseFile>
+      <ProgramDataBaseFile>C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/x64/Release/CSC8503.pdb</ProgramDataBaseFile>
       <RandomizedBaseAddress></RandomizedBaseAddress>
       <SubSystem>Console</SubSystem>
     </Link>
@@ -182,11 +182,11 @@
     </ProjectReference>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <CustomBuild Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\CMakeLists.txt">
+    <CustomBuild Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\CMakeLists.txt">
       <UseUtf8Encoding>Always</UseUtf8Encoding>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025" "-BC:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025" --check-stamp-file "C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025" "-BC:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025" --check-stamp-file "C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -194,12 +194,12 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMake\Default.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMake\DefaultCXX.cmake;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMake\Default.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMake\DefaultCXX.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeLists.txt</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeLists.txt</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
-"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025" "-BC:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025" --check-stamp-file "C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/generate.stamp"
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025" "-BC:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025" --check-stamp-file "C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/generate.stamp"
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -207,113 +207,118 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMake\Default.cmake;C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CMake\DefaultCXX.cmake;%(AdditionalInputs)</AdditionalInputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\generate.stamp</Outputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMake\Default.cmake;C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CMake\DefaultCXX.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\CSC8503.dir\cmake_pch.cxx">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\CSC8503.dir\cmake_pch.cxx">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
-      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx</PrecompiledHeaderFile>
-      <PrecompiledHeaderOutputFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CSC8503.dir/Debug//cmake_pch.pch</PrecompiledHeaderOutputFile>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CSC8503.dir/Debug//cmake_pch.pch</PrecompiledHeaderOutputFile>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
-      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx</PrecompiledHeaderFile>
-      <PrecompiledHeaderOutputFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CSC8503.dir/Release//cmake_pch.pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CSC8503.dir/Release//cmake_pch.pch</PrecompiledHeaderOutputFile>
     </ClCompile>
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\AngryGoose.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\EnemyCourier.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\GameState.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\GameStatePackets.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\GameTechRenderer.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\GameTechRendererInterface.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\MainMenuState.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\MapCollisionData.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\MultiplayerGameManager.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\NetworkPlayer.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\NetworkedGame.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\StateGameObject.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\SubObjectives.h" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\TutorialGame.h" />
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\AngryGoose.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\AngryGoose.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\EnemyCourier.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameState.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameStatePackets.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameTechRenderer.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameTechRendererInterface.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\HighScoreManager.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MainMenuState.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MapCollisionData.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MultiplayerGameManager.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\NetworkPlayer.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\NetworkedGame.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\StateGameObject.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\SubObjectives.h" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\TutorialGame.h" />
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\AngryGoose.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\EnemyCourier.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\EnemyCourier.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\GameState.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameState.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\GameTechRenderer.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameTechRenderer.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\GameTechRendererInterface.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\GameTechRendererInterface.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\Main.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\HighScoreManager.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\MainMenuState.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\Main.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\MultiplayerGameManager.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MainMenuState.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\NetworkPlayer.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\MultiplayerGameManager.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\NetworkedGame.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\NetworkPlayer.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\StateGameObject.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\NetworkedGame.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\SubObjectives.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\StateGameObject.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClCompile Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\TutorialGame.cpp">
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/c1022792/Documents/Github/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\SubObjectives.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\CSC8503.dir\Debug\cmake_pch.hxx" />
-    <ClInclude Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\CSC8503.dir\Release\cmake_pch.hxx" />
+    <ClCompile Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\TutorialGame.cpp">
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Debug/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:/Users/Cetus/source/repos/MarvelleNewcastle/8503-Coursework/CSC8503 2025/CSC8503/CMakeFiles/CSC8503.dir/Release/cmake_pch.hxx;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\CSC8503.dir\Debug\cmake_pch.hxx" />
+    <ClInclude Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503\CMakeFiles\CSC8503.dir\Release\cmake_pch.hxx" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <ProjectReference Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\ZERO_CHECK.vcxproj">
-      <Project>{1B02F1AB-9C21-3922-93F5-7EE3AB44B572}</Project>
+    <ProjectReference Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\ZERO_CHECK.vcxproj">
+      <Project>{51202D99-52D5-3B2A-BBEE-A8ED4ACB8B69}</Project>
       <Name>ZERO_CHECK</Name>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CSC8503CoreClasses.vcxproj">
-      <Project>{4AF5B3C1-4867-3CDE-A82B-7A695C417E4F}</Project>
+    <ProjectReference Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\CSC8503CoreClasses\CSC8503CoreClasses.vcxproj">
+      <Project>{078A1759-6926-3A7F-818B-5C3665EAD3AC}</Project>
       <Name>CSC8503CoreClasses</Name>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\GLTFLoader\GLTFLoader.vcxproj">
-      <Project>{DE5CBF1F-443D-3B3E-A8E4-6BFCE0751550}</Project>
+    <ProjectReference Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\GLTFLoader\GLTFLoader.vcxproj">
+      <Project>{C47DB603-1D09-3B95-81EE-C6245BCFE274}</Project>
       <Name>GLTFLoader</Name>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\NCLCoreClasses\NCLCoreClasses.vcxproj">
-      <Project>{9AAF666B-4A7D-33CF-BF23-CF8A9E24791E}</Project>
+    <ProjectReference Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\NCLCoreClasses\NCLCoreClasses.vcxproj">
+      <Project>{ED134023-B9E4-3B05-BC1E-2DF2B42893EE}</Project>
       <Name>NCLCoreClasses</Name>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\c1022792\Documents\Github\8503-Coursework\CSC8503 2025\OpenGLRendering\OpenGLRendering.vcxproj">
-      <Project>{4D54A0D5-06E3-3A2D-A834-07B77828F41D}</Project>
+    <ProjectReference Include="C:\Users\Cetus\source\repos\MarvelleNewcastle\8503-Coursework\CSC8503 2025\OpenGLRendering\OpenGLRendering.vcxproj">
+      <Project>{F7F53E18-E94C-353D-B500-3ABCE4831BE8}</Project>
       <Name>OpenGLRendering</Name>
     </ProjectReference>
   </ItemGroup>

@@ -16,8 +16,8 @@ static bool IsValidPosition(const Vector3& v) {
         && fabs(v.x) < 10000 && fabs(v.y) < 10000 && fabs(v.z) < 10000;
 }
 
-AngryGoose::AngryGoose(NavigationGrid* grid, GameObject* target, GameWorld* world)
-    : GameObject(), navGrid(grid), targetObject(target), gameWorld(world) {
+AngryGoose::AngryGoose(NavigationMap* nav, GameObject* target, GameWorld* world)
+    : GameObject(), navMap(nav), targetObject(target), gameWorld(world) {
 
     annoyingTimer = 0.0f;
     wanderTimer = 0.0f;
@@ -26,16 +26,14 @@ AngryGoose::AngryGoose(NavigationGrid* grid, GameObject* target, GameWorld* worl
     heldObject = nullptr;
     holdConstraint = nullptr;
     pathUpdateTimer = 0.0f;
+    showDebugPath = false;
 
-    // Create state machine
     stateMachine = new StateMachine();
 
-    // Wandering state
     wanderState = new State([&](float dt) -> void {
-        WanderBehavior(dt); 
+        WanderBehavior(dt);
         });
 
-    // Annoying state (chasing and grabbing object)
     annoyingState = new State([&](float dt) -> void {
         AnnoyingBehavior(dt);
         });
@@ -43,7 +41,6 @@ AngryGoose::AngryGoose(NavigationGrid* grid, GameObject* target, GameWorld* worl
     stateMachine->AddState(wanderState);
     stateMachine->AddState(annoyingState);
 
-    // Transition: Wander -> Annoying (when object is nearby)
     stateMachine->AddTransition(new StateTransition(
         wanderState,
         annoyingState,
@@ -52,7 +49,6 @@ AngryGoose::AngryGoose(NavigationGrid* grid, GameObject* target, GameWorld* worl
         }
     ));
 
-    // Transition: Annoying -> Wander (after timer expires)
     stateMachine->AddTransition(new StateTransition(
         annoyingState,
         wanderState,
@@ -73,69 +69,83 @@ void AngryGoose::Update(float dt) {
     stateMachine->Update(dt);
 
     if (showDebugPath) {
-		DrawDebugPath();
+        DrawDebugPath();
     }
 }
 
 void AngryGoose::WanderBehavior(float dt) {
     wanderTimer += dt;
-
-	// std::cout << "Wander Timer: " << wanderTimer << std::endl;
-
-    /*if (!hasWaypoint) {
-		std::cout << "No Waypoint" << std::endl;
-    }*/
-
-    // Update pathfinding periodically
     pathUpdateTimer += dt;
+
     if (pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
         pathUpdateTimer = 0.0f;
 
-        // Get a new random wander point every so often
         if (wanderTimer >= wanderDuration) {
             wanderTimer = 0.0f;
             wanderDuration = MIN_WANDER_TIME + (rand() % (int)(MAX_WANDER_TIME - MIN_WANDER_TIME));
-			std::cout << "Timer" << wanderTimer << std::endl;
 
+            Vector3 currentPos = GetTransform().GetPosition();
             Vector3 randomPoint = GetRandomWanderPoint();
+
+            std::cout << "\n=== AngryGoose Pathfinding ===" << std::endl;
+            std::cout << "Current pos: (" << currentPos.x << ", " << currentPos.y << ", " << currentPos.z << ")" << std::endl;
+            std::cout << "Target pos: (" << randomPoint.x << ", " << randomPoint.y << ", " << randomPoint.z << ")" << std::endl;
+
             currentPath.Clear();
 
-            if (navGrid->FindPath(GetTransform().GetPosition(), randomPoint, currentPath)) {
+            if (navMap->FindPath(currentPos, randomPoint, currentPath)) {
                 hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
 
-                // NEW SAFETY CHECK
+                if (hasWaypoint) {
+                    std::cout << "Path found! First waypoint: ("
+                        << currentWaypoint.x << ", "
+                        << currentWaypoint.y << ", "
+                        << currentWaypoint.z << ")" << std::endl;
+                }
+                else {
+                    std::cout << "Path empty after pop!" << std::endl;
+                }
+
                 if (!hasWaypoint || !IsValidPosition(currentWaypoint)) {
+                    std::cout << "Invalid waypoint position" << std::endl;
                     hasWaypoint = false;
                     currentPath.Clear();
                 }
             }
+            else {
+                std::cout << "FindPath FAILED!" << std::endl;
+            }
         }
     }
 
-    // Move along path
     if (hasWaypoint) {
         UpdatePathfinding(dt);
     }
+    else {
+        // Move randomly if no path
+        Vector3 randomForce = Vector3(
+            (rand() % 200 - 100) / 100.0f * MOVEMENT_FORCE * 0.5f,
+            0,
+            (rand() % 200 - 100) / 100.0f * MOVEMENT_FORCE * 0.5f
+        );
+        GetPhysicsObject()->AddForce(randomForce);
+    }
 }
+
 
 void AngryGoose::AnnoyingBehavior(float dt) {
     annoyingTimer += dt;
-
-	// std::cout << "Annoying Timer: " << annoyingTimer << std::endl;
 
     if (!targetObject) {
         annoyingTimer = ANNOYING_DURATION;
         return;
     }
 
-    // Try to grab object if close enough and not already holding
     if (!heldObject && IsObjectNearby(targetObject, GRAB_RANGE)) {
         GrabObject();
     }
 
-    // If holding object, just move randomly to annoy player
     if (heldObject) {
-        // Move in random directions while holding
         Vector3 randomDir = Vector3(
             (rand() % 200 - 100) / 100.0f,
             0,
@@ -144,13 +154,12 @@ void AngryGoose::AnnoyingBehavior(float dt) {
         GetPhysicsObject()->AddForce(randomDir * MOVEMENT_FORCE * 2.0f);
     }
     else {
-        // Chase the object
         pathUpdateTimer += dt;
         if (pathUpdateTimer >= PATH_UPDATE_INTERVAL) {
             pathUpdateTimer = 0.0f;
             currentPath.Clear();
 
-            if (navGrid->FindPath(GetTransform().GetPosition(), targetObject->GetTransform().GetPosition(), currentPath)) {
+            if (navMap->FindPath(GetTransform().GetPosition(), targetObject->GetTransform().GetPosition(), currentPath)) {
                 hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
             }
         }
@@ -160,15 +169,14 @@ void AngryGoose::AnnoyingBehavior(float dt) {
         }
     }
 
-    // Release object when timer expires
     if (annoyingTimer >= ANNOYING_DURATION) {
         if (heldObject) {
             ReleaseObject();
         }
     }
-    if (annoyingTimer > ANNOYING_DURATION +1.0f) {
+    if (annoyingTimer > ANNOYING_DURATION + 1.0f) {
         annoyingTimer = 0.0f;
-	}
+    }
 }
 
 void AngryGoose::UpdatePathfinding(float dt) {
@@ -177,22 +185,19 @@ void AngryGoose::UpdatePathfinding(float dt) {
     Vector3 currentPos = GetTransform().GetPosition();
 
     if (!IsValidPosition(currentPos)) {
-        // Goose is outside bounds: stop movement and reset path
         hasWaypoint = false;
         currentPath.Clear();
         return;
     }
 
     Vector3 direction = currentWaypoint - currentPos;
-    direction.y = 0;  // Keep movement horizontal
+    direction.y = 0;
 
     float distance = sqrt(direction.x * direction.x + direction.z * direction.z);
 
-    // Switch to next waypoint if close enough
-    if (distance < 1.5f) {  // tighter tolerance for more accurate stopping
+    if (distance < 1.5f) {
         hasWaypoint = currentPath.PopWaypoint(currentWaypoint);
 
-        // Safety check for new waypoint
         if (hasWaypoint && !IsValidPosition(currentWaypoint)) {
             hasWaypoint = false;
             currentPath.Clear();
@@ -201,16 +206,47 @@ void AngryGoose::UpdatePathfinding(float dt) {
     else {
         Vector3 lookAheadTarget = GetLookAheadWaypoint();
         if (!IsValidPosition(lookAheadTarget)) {
-            // Target is invalid, stop movement and pick a new wander point
             hasWaypoint = false;
             currentPath.Clear();
         }
         else {
+            // Update rotation to face movement direction
+            Vector3 moveDir = lookAheadTarget - currentPos;
+            moveDir.y = 0;
+            if (Vector::Length(moveDir) > 0.01f) {
+                UpdateRotation(moveDir, dt);
+            }
+
             MoveTowardsTarget(lookAheadTarget, dt, distance);
         }
     }
 }
 
+void AngryGoose::UpdateRotation(const Vector3& direction, float dt) {
+    Vector3 normalizedDir = Vector::Normalise(direction);
+
+    // Calculate target yaw angle
+    float targetYaw = atan2(normalizedDir.x, normalizedDir.z);
+
+    // Get current yaw
+    Vector3 currentEuler = GetTransform().GetOrientation().ToEuler();
+    float currentYaw = Maths::DegreesToRadians(currentEuler.y);
+
+    // Smoothly interpolate to target yaw
+    float angleDiff = targetYaw - currentYaw;
+
+    // Normalize angle difference to [-PI, PI]
+    while (angleDiff > Maths::PI) angleDiff -= 2.0f * Maths::PI;
+    while (angleDiff < -Maths::PI) angleDiff += 2.0f * Maths::PI;
+
+    // Apply rotation speed
+    float rotationAmount = angleDiff * ROTATION_SPEED * dt;
+    float newYaw = currentYaw + rotationAmount;
+
+    // Convert back to quaternion
+    Quaternion newOrientation = Quaternion::EulerAnglesToQuaternion(0, Maths::RadiansToDegrees(newYaw), 0);
+    GetTransform().SetOrientation(newOrientation);
+}
 
 void AngryGoose::MoveTowardsTarget(const Vector3& target, float dt, float distance) {
     if (!IsValidPosition(target)) return;
@@ -220,17 +256,15 @@ void AngryGoose::MoveTowardsTarget(const Vector3& target, float dt, float distan
     float length = sqrt(direction.x * direction.x + direction.z * direction.z);
     if (length < 0.01f) return;
 
-    direction = direction / length; // normalize
+    direction = direction / length;
     float forceMultiplier = distance < 5.0f ? distance / 5.0f : 1.0f;
     GetPhysicsObject()->AddForce(direction * MOVEMENT_FORCE * forceMultiplier);
 }
 
-
 Vector3 AngryGoose::GetRandomWanderPoint() {
-    // Generate random point within reasonable bounds
-    float x = (rand() % 150) - 75.0f;  // Range: -75 to 75
-    float z = (rand() % 150) - 75.0f;
-    return Vector3(x, 0, z);
+    float x = -30.0f + (rand() % 90);  // Range: -30 to +60
+    float z = -60.0f + (rand() % 110); // Range: -60 to +50
+    return Vector3(x, 0.05f, z);  // Use NavMesh height
 }
 
 bool AngryGoose::IsObjectNearby(GameObject* obj, float range) {
@@ -259,55 +293,59 @@ void AngryGoose::ReleaseObject() {
 }
 
 void AngryGoose::DrawDebugPath() {
+    // Safety check: Don't draw if no render object
     if (!GetRenderObject()) {
+        std::cout << "WARNING: Cannot draw debug path - no render object" << std::endl;
         return;
-    }
-
-    if (!hasWaypoint || !IsValidPosition(currentWaypoint)) {
-		return;
     }
 
     Vector3 goosePos = GetTransform().GetPosition();
 
+    // Validate goose position
     if (!IsValidPosition(goosePos)) {
-		return;
+        std::cout << "WARNING: Invalid goose position for debug draw" << std::endl;
+        return;
     }
 
-    // Draw line from goose position to current waypoint (bright orange)
-    if (hasWaypoint) {
+    // Draw current waypoint
+    if (hasWaypoint && IsValidPosition(currentWaypoint)) {
         Debug::DrawLine(goosePos, currentWaypoint, Vector4(1, 0.5f, 0, 1), 0.0f);
 
-        // Draw vertical marker at current waypoint
-        Debug::DrawLine(currentWaypoint, currentWaypoint + Vector3(0, 3, 0), Vector4(1, 0.5f, 0, 1), 0.0f);
+        // Draw vertical marker at waypoint
+        Vector3 waypointTop = currentWaypoint;
+        waypointTop.y += 3.0f;
+        Debug::DrawLine(currentWaypoint, waypointTop, Vector4(1, 0.5f, 0, 1), 0.0f);
     }
 
-    // Copy the current path to preserve it while we iterate
+    // Draw remaining path
     NavigationPath tempPath = currentPath;
     std::vector<Vector3> pathWaypoints;
+    pathWaypoints.reserve(50); // Pre-allocate to avoid reallocation
 
-    // Collect all remaining waypoints
     Vector3 waypoint;
-    while (tempPath.PopWaypoint(waypoint)) {
-        pathWaypoints.push_back(waypoint);
+    int waypointCount = 0;
+    const int MAX_WAYPOINTS = 100; // Safety limit
+
+    while (tempPath.PopWaypoint(waypoint) && waypointCount < MAX_WAYPOINTS) {
+        if (IsValidPosition(waypoint)) {
+            pathWaypoints.push_back(waypoint);
+            waypointCount++;
+        }
     }
 
-    // Draw lines between consecutive waypoints (yellow)
-    if (hasWaypoint && !pathWaypoints.empty()) {
-        // Line from current waypoint to first remaining waypoint
-        Debug::DrawLine(currentWaypoint, pathWaypoints[0], Vector4(1, 1, 0, 1), 0.0f);
-    }
+    // Draw path segments
+    Vector3 prevPoint = hasWaypoint ? currentWaypoint : goosePos;
 
-    for (size_t i = 0; i < pathWaypoints.size() - 1; ++i) {
-        Debug::DrawLine(pathWaypoints[i], pathWaypoints[i + 1], Vector4(1, 1, 0, 1), 0.0f);
+    for (size_t i = 0; i < pathWaypoints.size(); ++i) {
+        if (IsValidPosition(prevPoint) && IsValidPosition(pathWaypoints[i])) {
+            Debug::DrawLine(prevPoint, pathWaypoints[i], Vector4(1, 1, 0, 1), 0.0f);
 
-        // Draw small vertical markers at each waypoint
-        Debug::DrawLine(pathWaypoints[i], pathWaypoints[i] + Vector3(0, 2, 0), Vector4(1, 1, 0, 0.5f), 0.0f);
-    }
-
-    // Draw final waypoint marker
-    if (!pathWaypoints.empty()) {
-        Vector3 finalWaypoint = pathWaypoints.back();
-        Debug::DrawLine(finalWaypoint, finalWaypoint + Vector3(0, 2, 0), Vector4(1, 1, 0, 0.5f), 0.0f);
+            // Draw vertical marker
+            Vector3 markerTop = pathWaypoints[i];
+            markerTop.y += 2.0f;
+            Debug::DrawLine(pathWaypoints[i], markerTop, Vector4(1, 1, 0, 0.5f), 0.0f);
+        }
+        prevPoint = pathWaypoints[i];
     }
 }
 
@@ -328,9 +366,8 @@ Vector3 AngryGoose::GetLookAheadWaypoint() {
     float accumulatedDistance = 0.0f;
     Vector3 lastPoint = goosePos;
 
-    // Step along remaining waypoints until we reach look-ahead distance
     while (tempPath.PopWaypoint(nextWaypoint)) {
-        if (!IsValidPosition(nextWaypoint)) continue; // skip invalid waypoints
+        if (!IsValidPosition(nextWaypoint)) continue;
 
         Vector3 dir = nextWaypoint - lastPoint;
         dir.y = 0;
@@ -339,7 +376,6 @@ Vector3 AngryGoose::GetLookAheadWaypoint() {
         if (accumulatedDistance + segmentLength >= LOOK_AHEAD_DISTANCE) {
             float remaining = LOOK_AHEAD_DISTANCE - accumulatedDistance;
 
-            // Manually normalize 'dir'
             if (segmentLength > 0.0001f) {
                 Vector3 normalizedDir = dir / segmentLength;
                 target = lastPoint + normalizedDir * remaining;
@@ -348,7 +384,6 @@ Vector3 AngryGoose::GetLookAheadWaypoint() {
                 target = nextWaypoint;
             }
 
-            // Clamp to safe bounds
             target.x = std::clamp(target.x, -9999.0f, 9999.0f);
             target.y = 0;
             target.z = std::clamp(target.z, -9999.0f, 9999.0f);
@@ -360,9 +395,6 @@ Vector3 AngryGoose::GetLookAheadWaypoint() {
         lastPoint = nextWaypoint;
     }
 
-    // Path shorter than look-ahead distance
     target = lastPoint;
     return target;
 }
-
-

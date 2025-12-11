@@ -28,31 +28,6 @@ struct MessagePacket : public GamePacket {
 	}
 };
 
-struct PlayerPositionPacket : public GamePacket {
-	int playerID;
-	Vector3 position;
-	Quaternion orientation;
-	Vector3 velocity;
-
-	PlayerPositionPacket() {
-		type = Player_Connected;
-		size = sizeof(int) + sizeof(Vector3) * 2 + sizeof(Quaternion);
-	}
-};
-
-struct ObjectStatePacket : public GamePacket {
-	int objectID;
-	Vector3 position;
-	Quaternion orientation;
-	Vector3 linearVelocity;
-	Vector3 angularVelocity;
-
-	ObjectStatePacket() {
-		type = Full_State;
-		size = sizeof(int) + sizeof(Vector3) * 3 + sizeof(Quaternion);
-	}
-};
-
 NetworkedGame::NetworkedGame(GameWorld& gameWorld, GameTechRendererInterface& renderer, PhysicsSystem& physics)
 	: TutorialGame(gameWorld, renderer, physics)
 {
@@ -79,7 +54,7 @@ NetworkedGame::~NetworkedGame() {
 // These changes prevent double-initialization and null pointer crashes
 
 void NetworkedGame::StartAsServer() {
-	std::cout << "\n=== Starting NetworkedGame as SERVER ===" << std::endl;
+	std::cout << "\n<== Starting NetworkedGame as SERVER ==>" << std::endl;
 
 	// CRITICAL FIX: Check if server already exists
 	if (thisServer) {
@@ -144,7 +119,7 @@ void NetworkedGame::StartAsServer() {
 }
 
 void NetworkedGame::StartAsClient(char a, char b, char c, char d) {
-	std::cout << "\n=== Starting NetworkedGame as CLIENT ===" << std::endl;
+	std::cout << "\n<== Starting NetworkedGame as CLIENT ==>" << std::endl;
 	std::cout << "Connecting to: " << (int)a << "." << (int)b << "." << (int)c << "." << (int)d << std::endl;
 
 	// CRITICAL FIX: Check if client already exists
@@ -212,6 +187,71 @@ void NetworkedGame::StartAsClient(char a, char b, char c, char d) {
 	std::cout << "NetworkedGame client initialized successfully" << std::endl;
 }
 
+// NEW METHOD: Print connected clients
+void NetworkedGame::PrintConnectedClients() {
+	std::cout << "\n<== NETWORK STATUS ==>" << std::endl;
+
+	if (thisServer) {
+		std::cout << "ROLE: SERVER (HOST)" << std::endl;
+		std::cout << "Port: " << NetworkBase::GetDefaultPort() << std::endl;
+
+		std::cout << "Connected Clients: 1 (Player 2)" << std::endl;
+		std::cout << "Max Players: 2" << std::endl;
+
+		std::cout << "\nConnected Players:" << std::endl;
+		std::cout << "1. Player 1 (HOST) - Local" << std::endl;
+		std::cout << "   Position: ";
+		if (playerObject) {
+			Vector3 pos = playerObject->GetTransform().GetPosition();
+			std::cout << "(" << pos.x << ", " << pos.y << ", " << pos.z << ")";
+		}
+		std::cout << std::endl;
+
+		std::cout << "2. Player 2 (CLIENT) - Remote" << std::endl;
+		std::cout << "   Position: ";
+		if (player2Object) {
+			Vector3 pos = player2Object->GetTransform().GetPosition();
+			std::cout << "(" << pos.x << ", " << pos.y << ", " << pos.z << ")";
+		}
+		std::cout << std::endl;
+
+		std::cout << "\nServer Stats:" << std::endl;
+		std::cout << "Packets Sent: " << packetsToSnapshot << std::endl;
+		std::cout << "Time to next packet: " << timeToNextPacket << "s" << std::endl;
+
+	}
+	else if (thisClient) {
+		std::cout << "ROLE: CLIENT" << std::endl;
+		std::cout << "Connected to Server: Yes" << std::endl;
+
+		std::cout << "\nPlayers in Game:" << std::endl;
+		std::cout << "1. Player 1 (HOST) - Remote" << std::endl;
+		std::cout << "   Position: ";
+		if (playerObject) {
+			Vector3 pos = playerObject->GetTransform().GetPosition();
+			std::cout << "(" << pos.x << ", " << pos.y << ", " << pos.z << ")";
+		}
+		std::cout << std::endl;
+
+		std::cout << "2. Player 2 (CLIENT) - Local" << std::endl;
+		std::cout << "   Position: ";
+		if (player2Object) {
+			Vector3 pos = player2Object->GetTransform().GetPosition();
+			std::cout << "(" << pos.x << ", " << pos.y << ", " << pos.z << ")";
+		}
+		std::cout << std::endl;
+
+	}
+	else {
+
+		//OLD CODE
+		std::cout << "Not connected to network" << std::endl;
+		std::cout << "Start as Server (F9) or Client (F10)" << std::endl;
+	}
+
+	std::cout << "<==================>\n" << std::endl;
+}
+
 void NetworkedGame::UpdateGame(float dt) {
 	timeToNextPacket -= dt;
 	if (timeToNextPacket < 0 && networkInitialized) {
@@ -224,17 +264,45 @@ void NetworkedGame::UpdateGame(float dt) {
 		timeToNextPacket += 1.0f / 20.0f;
 	}
 
+	if (networkInitialized && subObjectiveManager) {
+		// Sync scores more frequently for better multiplayer experience
+		static float scoreSyncTimer = 0.0f;
+		scoreSyncTimer += dt;
+
+		if (scoreSyncTimer >= 0.5f) {  // Sync every 0.5 seconds
+			ScoreUpdatePacket scorePacket;
+			scorePacket.newScore = subObjectiveManager->GetCurrentScore();
+			scorePacket.currentMultiplier = subObjectiveManager->GetCurrentMultiplier();
+			scorePacket.collectiblesRemaining = subObjectiveManager->GetCollectiblesRemaining();
+
+			if (thisServer) {
+				thisServer->SendGlobalPacket(scorePacket);
+			}
+			else if (thisClient) {
+				thisClient->SendPacket(scorePacket);
+			}
+
+			scoreSyncTimer = 0.0f;
+		}
+	}
+
+
 	// Override playerObject for base class to use correct local player
 	if (networkInitialized && localPlayer) {
 		lockedObject = localPlayer;
 		cameraFollowPlayer = true;
 
 		GameObject* originalPlayerObject = playerObject;
-		playerObject = localPlayer;
 
-		TutorialGame::UpdateGame(dt);
+		if (networkInitialized && localPlayer) {
+			playerObject = localPlayer;  // Let each player control their own object
+			lockedObject = localPlayer;
+			cameraFollowPlayer = true;
 
-		playerObject = originalPlayerObject;
+			TutorialGame::UpdateGame(dt);
+
+			playerObject = originalPlayerObject;  // Restore
+		}
 	}
 	else {
 		TutorialGame::UpdateGame(dt);
@@ -264,6 +332,12 @@ void NetworkedGame::UpdateGame(float dt) {
 				playerObject->GetRenderObject()->SetColour(Vector4(1.0f, 1.0f, 0.2f, 1.0f));
 			}
 		}
+		Debug::Print("Press M for client list", Vector2(5, 100), Debug::CYAN);
+	}
+
+	// ADD THIS: Check for 'M' key press to print connected clients
+	if (Window::GetKeyboard()->KeyPressed(KeyCodes::M)) {
+		PrintConnectedClients();
 	}
 }
 
@@ -284,6 +358,14 @@ void NetworkedGame::UpdateAsServer(float dt) {
 void NetworkedGame::UpdateAsClient(float dt) {
 	if (!thisClient) return;
 	thisClient->UpdateClient();
+
+	if (subObjectiveManager) {
+		ScoreUpdatePacket scorePacket;
+		scorePacket.newScore = subObjectiveManager->GetCurrentScore();
+		scorePacket.currentMultiplier = subObjectiveManager->GetCurrentMultiplier();
+		scorePacket.collectiblesRemaining = subObjectiveManager->GetCollectiblesRemaining();
+		thisClient->SendPacket(scorePacket);
+	}
 
 	// Send Player 2 state to server
 	if (player2Object) {
@@ -371,6 +453,29 @@ void NetworkedGame::BroadcastSnapshot(bool deltaFrame) {
 		}
 		thisServer->SendGlobalPacket(packet);
 	}
+
+	if (subObjectiveManager) {
+		ScoreUpdatePacket scorePacket;
+		scorePacket.newScore = subObjectiveManager->GetCurrentScore();
+		scorePacket.currentMultiplier = subObjectiveManager->GetCurrentMultiplier();
+		scorePacket.collectiblesRemaining = subObjectiveManager->GetCollectiblesRemaining();
+		thisServer->SendGlobalPacket(scorePacket);
+	}
+
+	if (subObjectiveManager && subObjectiveManager->HasActiveMultiplierZone()) {
+		MultiplierZone* activeMultiplierZone = subObjectiveManager->activeMultiplierZone;
+		MultiplierZonePacket zonePacket;
+		zonePacket.playerID = -1; // Or track which player is interacting
+
+		// Get zone state from subObjectiveManager
+		if (activeMultiplierZone) {
+			zonePacket.isInteracting = activeMultiplierZone->IsInteracting();
+			zonePacket.completed = activeMultiplierZone->IsCompleted();
+			zonePacket.progress = activeMultiplierZone->GetProgress();
+		}
+
+		thisServer->SendGlobalPacket(zonePacket);
+	}
 }
 
 void NetworkedGame::UpdateMinimumState() {
@@ -445,6 +550,22 @@ void NetworkedGame::ReceivePacket(int type, GamePacket* payload, int source) {
 		break;
 	}
 
+	case Objective_Update: {
+		ScoreUpdatePacket* packet = (ScoreUpdatePacket*)payload;
+
+		if (thisClient && subObjectiveManager) {
+			subObjectiveManager->SetScore(packet->newScore);
+		}
+		else if (thisServer && subObjectiveManager) {
+			int clientScore = packet->newScore;
+			int serverScore = subObjectiveManager->GetCurrentScore();
+			if (clientScore > serverScore) {
+				subObjectiveManager->SetScore(clientScore);
+			}
+		}
+		break;
+	}
+
 	default:
 		break;
 	}
@@ -461,3 +582,83 @@ void NetworkedGame::OnPlayerCollision(NetworkPlayer* a, NetworkPlayer* b) {
 		thisServer->SendGlobalPacket(newPacket);
 	}
 }
+
+void NavigationMesh::DrawNavMesh(bool drawTriangles, bool drawConnections) {
+	if (!visualizationEnabled) {
+		return;
+	}
+
+	// Calculate bounds for visualization
+	if (allVerts.empty()) {
+		return;
+	}
+
+	Vector3 minBounds = allVerts[0];
+	Vector3 maxBounds = allVerts[0];
+
+	for (const auto& vert : allVerts) {
+		minBounds.x = std::min(minBounds.x, vert.x);
+		minBounds.y = std::min(minBounds.y, vert.y);
+		minBounds.z = std::min(minBounds.z, vert.z);
+
+		maxBounds.x = std::max(maxBounds.x, vert.x);
+		maxBounds.y = std::max(maxBounds.y, vert.y);
+		maxBounds.z = std::max(maxBounds.z, vert.z);
+	}
+
+	// Draw navigation mesh bounds (red box)
+	Debug::DrawLine(Vector3(minBounds.x, 0.1f, minBounds.z), Vector3(maxBounds.x, 0.1f, minBounds.z), Vector4(1, 0, 0, 1));
+	Debug::DrawLine(Vector3(maxBounds.x, 0.1f, minBounds.z), Vector3(maxBounds.x, 0.1f, maxBounds.z), Vector4(1, 0, 0, 1));
+	Debug::DrawLine(Vector3(maxBounds.x, 0.1f, maxBounds.z), Vector3(minBounds.x, 0.1f, maxBounds.z), Vector4(1, 0, 0, 1));
+	Debug::DrawLine(Vector3(minBounds.x, 0.1f, maxBounds.z), Vector3(minBounds.x, 0.1f, minBounds.z), Vector4(1, 0, 0, 1));
+
+	// Draw triangles
+	if (drawTriangles) {
+		for (const auto& tri : allTris) {
+			if (tri.indices[0] >= 0 && tri.indices[0] < (int)allVerts.size() &&
+				tri.indices[1] >= 0 && tri.indices[1] < (int)allVerts.size() &&
+				tri.indices[2] >= 0 && tri.indices[2] < (int)allVerts.size()) {
+
+				// Draw triangle edges in green
+				Vector3 v0 = allVerts[tri.indices[0]];
+				Vector3 v1 = allVerts[tri.indices[1]];
+				Vector3 v2 = allVerts[tri.indices[2]];
+
+				// Raise slightly above ground for visibility
+				v0.y = 0.1f;
+				v1.y = 0.1f;
+				v2.y = 0.1f;
+
+				Debug::DrawLine(v0, v1, Vector4(0, 1, 0, 1));
+				Debug::DrawLine(v1, v2, Vector4(0, 1, 0, 1));
+				Debug::DrawLine(v2, v0, Vector4(0, 1, 0, 1));
+
+				// Draw small cross at triangle centroid
+				Vector3 center = tri.centroid;
+				center.y = 0.1f;
+
+				Debug::DrawLine(center - Vector3(0.2f, 0, 0), center + Vector3(0.2f, 0, 0), Vector4(0, 1, 1, 1));
+				Debug::DrawLine(center - Vector3(0, 0, 0.2f), center + Vector3(0, 0, 0.2f), Vector4(0, 1, 1, 1));
+				Debug::DrawLine(center - Vector3(0, 0.2f, 0), center + Vector3(0, 0.2f, 0), Vector4(0, 1, 1, 1));
+			}
+		}
+	}
+
+	// Draw connections between triangles
+	if (drawConnections) {
+		for (const auto& tri : allTris) {
+			for (int i = 0; i < 3; ++i) {
+				if (tri.neighbours[i]) {
+					// Draw connections in yellow (slightly above ground)
+					Vector3 start = tri.centroid;
+					Vector3 end = tri.neighbours[i]->centroid;
+					start.y = 0.2f;
+					end.y = 0.2f;
+
+					Debug::DrawLine(start, end, Vector4(1, 1, 0, 0.5f));
+				}
+			}
+		}
+	}
+}
+
